@@ -9,8 +9,6 @@ rules:
     disable: true # non-security use
   concurrency-limits:
     disable: true # n/a
-  dependabot-cooldown:
-    disable: true # explicit is fine
   excessive-permissions:
     disable: true # read-all is fine
   superfluous-actions:

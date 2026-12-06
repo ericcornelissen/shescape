@@ -1515,7 +1515,12 @@ export default [
   },
   {
     name: "JSON",
-    files: ["config/**/*.json", ".licensee.json", "package.json"],
+    files: [
+      ".github/**/*.json",
+      "config/**/*.json",
+      ".licensee.json",
+      "package.json",
+    ],
     plugins: { json },
     language: "json/json",
     linterOptions: {
