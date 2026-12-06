@@ -31,7 +31,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install tooling
@@ -63,7 +63,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Initialize CodeQL
@@ -80,7 +80,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -116,7 +116,7 @@ jobs:
       image: semgrep/semgrep@sha256:65dcd4408adda7c183a6b4550cb1e9b19f7f627a6fbb7e0559bd466bedc44d7b # 1.172.0
     steps:
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Perform Semgrep analysis
@@ -135,7 +135,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -163,7 +163,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -195,7 +195,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -235,7 +235,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -272,7 +272,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -299,7 +299,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -335,7 +335,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -373,7 +373,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
@@ -394,7 +394,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Run Zizmor
