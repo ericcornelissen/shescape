@@ -62,9 +62,8 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7.2.0
         with:
-          allow-alpha: true
           cache: npm
-          node-version: latest
+          node-version: 27
       - name: Install required shells
         run: sudo apt-get --assume-yes install csh zsh
       - name: Install dependencies
