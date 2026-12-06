@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
@@ -60,10 +60,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
+          allow-alpha: true
           cache: npm
-          node-version: latest # pending https://github.com/actions/setup-node/issues/1657
+          node-version: 27
       - name: Install required shells
         run: sudo apt-get --assume-yes install csh zsh
       - name: Install dependencies
@@ -92,7 +93,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version: ${{ matrix.node-version }}-nightly
