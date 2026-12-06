@@ -1,9 +1,9 @@
-name: Dependabot
+name: Renovate
 on:
   pull_request: ~
   push:
     branches:
-      - dependabot/github_actions/**
+      - renovate/**
 
 permissions: read-all
 
@@ -11,10 +11,7 @@ jobs:
   gha-release:
     name: GitHub Actions Release Immutability
     runs-on: ubuntu-26.04
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.actor == 'dependabot[bot]' &&
-      startsWith(github.event.pull_request.head.ref, 'dependabot/github_actions/')
+    if: github.event_name == 'pull_request' && github.actor == 'renovate[bot]'
     permissions:
       pull-requests: write # To comment on a Pull Request
     steps:
@@ -24,64 +21,76 @@ jobs:
         id: parse
         shell: bash
         env:
-          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
         run: |
-          REPO=$(echo "${TITLE}" | awk -F' ' '{print $2}')
-          OLD=$(echo "${TITLE}" | awk -F' ' '{print $4}')
-          NEW=$(echo "${TITLE}" | awk -F' ' '{print $6}')
+          ROW=$(echo "${BODY}" | grep -m1 '^| .* | action |') || true
+          REPO=$(echo "${ROW}" | cut -d'|' -f2 | sed -nE 's/.*\[([^]]+)\].*/\1/p')
+          OLD=$(echo "${ROW}" | cut -d'|' -f5 | awk -F'`' '{print $2}')
+          NEW=$(echo "${ROW}" | cut -d'|' -f5 | awk -F'`' '{print $4}')
 
           {
-            echo "repo=${REPO}"
-            echo "new=${NEW}"
-            echo "old=${OLD}"
-          } >>"${GITHUB_OUTPUT}"
+            echo "repo=$REPO"
+            echo "new=$NEW"
+            echo "old=$OLD"
+          } >>"$GITHUB_OUTPUT"
       - name: Check
+        if: steps.parse.outputs.repo != ''
         id: check
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           NEW: ${{ steps.parse.outputs.new }}
+          NUMBER: ${{ github.event.pull_request.number }}
           OLD: ${{ steps.parse.outputs.old }}
-          REPO: ${{ steps.parse.outputs.repo }}
+          THAT_REPO: ${{ steps.parse.outputs.repo }}
+          THIS_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
 
-          WAS_IMMUTABLE=$(gh release view "v${OLD}" --repo "${REPO}" --json isImmutable | jq .isImmutable)
-          IS_IMMUTABLE=$(gh release view "v${NEW}" --repo "${REPO}" --json isImmutable | jq .isImmutable)
+          WAS_IMMUTABLE=$(gh release view "${OLD}" --repo "${THAT_REPO}" --json isImmutable | jq .isImmutable)
+          IS_IMMUTABLE=$(gh release view "${NEW}" --repo "${THAT_REPO}" --json isImmutable | jq .isImmutable)
 
           echo "::debug::was ${WAS_IMMUTABLE}; is ${IS_IMMUTABLE}"
-          {
           case "${WAS_IMMUTABLE};${IS_IMMUTABLE}" in
           'true;true')
-            echo "comment="
+            COMMENT=""
             ;;
           'false;false')
-            echo "comment=${OLD} was not an immutable release and ${NEW} still is not. :neutral_face:"
+            COMMENT="${OLD} was not an immutable release and ${NEW} still is not. :neutral_face:"
             ;;
           'true;false')
-            echo "comment=${OLD} was an immutable release but ${NEW} is not. :cry:"
+            COMMENT="${OLD} was an immutable release but ${NEW} is not. :cry:"
             ;;
           'false;true')
-            echo "comment=${OLD} was not an immutable release but ${NEW} is! :smile:"
+            COMMENT="${OLD} was not an immutable release but ${NEW} is! :smile:"
             ;;
           esac
-          } >>"${GITHUB_OUTPUT}"
+
+          exists=$(gh pr view "${NUMBER}" --repo "${THIS_REPO}" --json comments | jq --raw-output --arg comment "${COMMENT}" 'any(.comments[].body; . == $comment)')
+          if [[ ${exists} == 'true' ]]; then
+            echo '::debug::comment exists, not commenting again'
+            SKIP='true'
+          else
+            echo '::debug::comment does not yet exists'
+            SKIP='false'
+          fi
+
+          echo "comment=${COMMENT}" >>"$GITHUB_OUTPUT"
+          echo "skip=${SKIP}" >>"$GITHUB_OUTPUT"
       - name: Comment
-        if: steps.check.outputs.comment != ''
+        if: steps.parse.outputs.repo != '' && steps.check.outputs.comment != '' && steps.check.outputs.skip == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_URL: ${{ github.server_url }}
           COMMENT: ${{ steps.check.outputs.comment }}
           NUMBER: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
+          THIS_REPO: ${{ github.repository }}
         run: |
-          URL="${GH_URL}/${REPO}/pull/${NUMBER}"
-          gh pr comment "${URL}" --body "${COMMENT}"
+          gh pr comment "${NUMBER}" --repo "${THIS_REPO}" --body "${COMMENT}"
   ghasum:
     name: Update gha.sum
     runs-on: ubuntu-26.04
-    if: github.event_name == 'push' && github.actor == 'dependabot[bot]'
+    if: github.event_name == 'push' && github.actor == 'renovate[bot]'
     steps:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
