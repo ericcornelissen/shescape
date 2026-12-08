@@ -55,7 +55,7 @@
     "@arethetypeswrong/cli": "0.18.3",
     "@ericcornelissen/arbitrary-bash": "0.1.2",
     "@ericcornelissen/eslint-plugin-top": "3.6.4",
-    "@ericcornelissen/lregexp": "1.0.9",
+    "@ericcornelissen/lregexp": "1.0.13",
     "@eslint/json": "2.1.1",
     "@eslint/markdown": "9.0.0",
     "@stryker-mutator/core": "10.1.1",
