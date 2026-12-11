@@ -30,8 +30,8 @@ possible.
 The `escapeAll` function escapes an array of arguments. Always returns an array
 of strings (same length as the input array), the escaped arguments.
 
-Non-array inputs are converted to single-value arrays. Non-string arguments are
-converted to strings; an error is thrown if this is not possible.
+Non-string entries are converted to strings; an error is thrown if this is not
+possible or if the input isn't an array.
 
 ### `Shescape#quote(arg)`
 
@@ -50,8 +50,8 @@ The `quoteAll` function escapes and quotes an array of arguments. Always returns
 an array of strings (same length as the input array), the escaped and quoted
 arguments.
 
-Non-array inputs are converted to single-value arrays. Non-string arguments are
-converted to strings; an error is thrown if this is not possible.
+Non-string entries are converted to strings; an error is thrown if this is not
+possible or if the input isn't an array.
 
 When Shescape is configured with `shell: false` this function should not be
 called and will throw an error.
