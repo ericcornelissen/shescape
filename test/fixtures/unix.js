@@ -3653,6 +3653,16 @@ export const escape = {
         expected: "a\\<b\\>c",
       },
     ],
+    "0xA0 byte": [
+      {
+        input: "a b\u00A0",
+        expected: "a\\ b'\u00A0'",
+      },
+      {
+        input: "a b\u{1F620}",
+        expected: "a\\ b'\u{1F620}'",
+      },
+    ],
   },
   [binDash]: {
     "sample strings": [

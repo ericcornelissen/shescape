@@ -21,6 +21,7 @@ export function getEscapeFunction() {
   const history = new RegExp(/!/g);
   const specials = new RegExp(/(["#$&'()*;<>?[`{|])/g);
   const whitespace = new RegExp(/([\t ])/g);
+  const codePoints = /./gsu;
 
   const textEncoder = new TextEncoder();
   return (arg) =>
@@ -32,16 +33,15 @@ export function getEscapeFunction() {
       .replaceAll(history, "\\!")
       .replaceAll(specials, "\\$1")
       .replaceAll(whitespace, "\\$1")
-      .split("")
-      .map(
+      .replaceAll(
+        codePoints,
         // Due to a bug in C shell version 20110502-7, when a character whose
         // UTF-8 encoding includes the bytes 0xA0 (160 in decimal) appears in
         // an argument after an escaped character, it will hang and endlessly
         // consume memory unless the character is escaped with quotes.
         // ref: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=995013
         (char) => (textEncoder.encode(char).includes(160) ? `'${char}'` : char),
-      )
-      .join("");
+      );
 }
 
 /**

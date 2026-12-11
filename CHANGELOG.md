@@ -9,7 +9,7 @@ Versioning].
 
 ## Unreleased
 
-- _No changes yet_
+- Fix hanging of Csh on characters containing `0xA0`. ([#2856])
 
 ## 3.0.2 (2026-08-01)
 
@@ -454,6 +454,7 @@ Versioning].
 [#2676]: https://github.com/ericcornelissen/shescape/pull/2676
 [#2677]: https://github.com/ericcornelissen/shescape/pull/2677
 [#2678]: https://github.com/ericcornelissen/shescape/pull/2678
+[#2856]: https://github.com/ericcornelissen/shescape/pull/2856
 [552e8ea]: https://github.com/ericcornelissen/shescape/commit/552e8eab56861720b1d4e5474fb65741643358f9
 [keep a changelog]: https://keepachangelog.com/en/1.0.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
