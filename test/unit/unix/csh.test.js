@@ -6,37 +6,29 @@
 
 import * as assert from "node:assert/strict";
 import { suite, test } from "node:test";
-import { TextDecoder } from "node:util";
+import { TextEncoder } from "node:util";
 
 import * as fc from "fast-check";
 
 import * as csh from "../../../src/internal/unix/csh.js";
 
-const textDecoder = new TextDecoder("utf-8", { fatal: true });
+const textEncoder = new TextEncoder();
 
 suite("csh", () => {
-  test("characters with 0xA0 when utf-8 encoded", () => {
+  test("characters with 0xA0 when utf encoded", () => {
     fc.assert(
       fc.property(
         fc
           .string()
           .chain((str) => fc.tuple(fc.constant(str), fc.nat(str.length))),
         fc
-          .uint8Array({ minLength: 1, maxLength: 2 })
-          .chain((str) => fc.tuple(fc.constant(str), fc.nat(str.length)))
-          .map(([uint8Array, insertIndex]) => {
-            try {
-              const utf8EncodedCharacter = new Uint8Array([
-                ...uint8Array.slice(0, insertIndex),
-                0xa0,
-                ...uint8Array.slice(insertIndex),
-              ]);
-              return textDecoder.decode(utf8EncodedCharacter);
-            } catch {
-              return null;
-            }
-          })
-          .filter((str) => str?.length === 1),
+          .oneof(
+            fc.integer({ min: 0x80, max: 0xff_ff }),
+            fc.integer({ min: 0x1_00_00, max: 0x10_ff_ff }),
+          )
+          .filter((codePoint) => codePoint < 0xd8_00 || codePoint > 0xdf_ff)
+          .map((codePoint) => String.fromCodePoint(codePoint))
+          .filter((character) => textEncoder.encode(character).includes(0xa0)),
         ([baseString, insertIndex], testCharacter) => {
           const testStr =
             baseString.slice(0, insertIndex) +
