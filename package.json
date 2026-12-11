@@ -80,7 +80,7 @@
     "nve": "18.0.3",
     "pp-test-kit": "0.5.3",
     "prettier": "3.10.1",
-    "publint": "0.3.22",
+    "publint": "0.3.25",
     "secretlint": "14.0.1",
     "shescape-previous": "npm:shescape@3.0.1",
     "sinon": "22.1.0",
