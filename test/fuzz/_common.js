@@ -17,7 +17,12 @@ import fc from "fast-check";
  * @returns {string} Arbitrary shell arguments.
  */
 export function arbitaryArg() {
-  const arbitraries = [fc.string()];
+  const arbitraries = [
+    fc.string(),
+    fc.string({ unit: "grapheme" }),
+    fc.string({ unit: "grapheme-composite" }),
+    fc.string({ unit: "binary" }),
+  ];
 
   const shell = getFuzzShell();
   if (shell) {
