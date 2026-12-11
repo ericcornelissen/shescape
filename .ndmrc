@@ -1,2 +1,9 @@
 {
+  "+": {
+    "glob@13.0.7": {
+      "#expire": "2027-06-01",
+      "#scope": ["dev"],
+      "#ignore": "Low to no impact, updates needs to propagate across the ecosystem"
+    }
+  }
 }
