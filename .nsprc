@@ -123,5 +123,15 @@
     "active": true,
     "expiry": "2027-01-01",
     "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+  },
+  "GHSA-5qxq-cgm8-6j7r": {
+    "active": true,
+    "expiry": "2027-01-01",
+    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+  },
+  "GHSA-343g-5v7x-x325": {
+    "active": true,
+    "expiry": "2027-01-01",
+    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
   }
 }
