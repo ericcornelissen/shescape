@@ -24,6 +24,8 @@ test("fuzz", async () => {
 
   await fc.assert(
     fc.asyncProperty(common.arbitaryArg(), async (arg) => {
+      common.heartbeat();
+
       try {
         await runners.execQuote({ arg, shell });
         await runners.execEscape({ arg, shell });

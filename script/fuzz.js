@@ -52,7 +52,6 @@ function logDetails(shell, target, iterations) {
         : shell,
     "targeting",
     target,
-    "\n",
   );
 }
 

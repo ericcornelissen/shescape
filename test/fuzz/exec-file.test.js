@@ -23,6 +23,8 @@ test("fuzz", async () => {
 
   await fc.assert(
     fc.asyncProperty(common.arbitaryArg(), async (arg) => {
+      common.heartbeat();
+
       try {
         await runners.execFile({ arg, shell });
         runners.execFileSync({ arg, shell });
