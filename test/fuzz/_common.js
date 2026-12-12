@@ -105,6 +105,30 @@ export function getIterations() {
   return parsed;
 }
 
+const start = Date.now();
+let last = 0;
+let iterations = 0;
+
+/**
+ * Records a fuzz iteration and occasionally prints a status update.
+ */
+export function heartbeat() {
+  iterations += 1;
+
+  const elapsed = (Date.now() - start) / 1000;
+  if (Math.floor(elapsed) === last) {
+    return;
+  }
+
+  last = Math.floor(elapsed);
+
+  const rate = Math.round(iterations / elapsed);
+  process.stdout.write(`fuzz: `);
+  process.stdout.write(`elapsed: ${elapsed.toFixed(2)}s; `);
+  process.stdout.write(`execs: ${iterations} (${rate}/sec)`);
+  process.stdout.write("\n");
+}
+
 /**
  * Get the location of the fuzz corpus on the file system.
  *
