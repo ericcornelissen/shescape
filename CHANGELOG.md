@@ -30,13 +30,11 @@ Versioning].
 
 ## 3.0.0 (2026-06-13)
 
-- BREAKING CHANGE: Drop support for `which` versions `^3`, `^4`, `^5`, and
-  `^6`. ([#2572])
-- BREAKING CHANGE: Drop support for Node.js `^14.18.0`, `^16.13.0`, `18.0.0`
-  through `22.22.2`, `24.0.0` through `24.14.0`, and `^25`. ([#2572])
-- BREAKING CHANGE: Limit CommonJS support to loading ESModules using
-  `require()`. ([#2572])
-- BREAKING CHANGE: Remove `Shescape` export from the testing module. ([#2572])
+- BREAKING: Drop support for `which` versions `^3` through `^6`. ([#2572])
+- BREAKING: Drop support for Node.js `^14.18.0`, `^16.13.0`, `18.0.0` through
+  `22.22.2`, `24.0.0` through `24.14.0`, and `^25`. ([#2572])
+- BREAKING: Limit CJS support to loading ESM using `require()`. ([#2572])
+- BREAKING: Remove `Shescape` export from the testing module. ([#2572])
 - Add support for `which` v7. ([#2534])
 
 ## 2.1.15 (2026-08-01)
@@ -132,14 +130,14 @@ Versioning].
 
 ## 2.0.0 (2023-09-07)
 
-- BREAKING CHANGE: Change main API from an object to a class. ([#963])
-- BREAKING CHANGE: Drop support for Node.js `^10.13.0`, `^12`, `14.0.0` through
+- BREAKING: Change main API from an object to a class. ([#963])
+- BREAKING: Drop support for Node.js `^10.13.0`, `^12`, `14.0.0` through
   `14.18.0`, and `16.0.0` through `16.13.0`. ([#963])
-- BREAKING CHANGE: Drop the `interpolation` option. ([#963])
-- BREAKING CHANGE: Enable the `flagProtection` option by default. ([#963])
-- BREAKING CHANGE: Reject non-array inputs to `escapeAll` & `quoteAll`. ([#963])
-- BREAKING CHANGE: Reject unresolved shells. ([#963])
-- BREAKING CHANGE: Reject unsupported shells. ([#963])
+- BREAKING: Drop the `interpolation` option. ([#963])
+- BREAKING: Enable the `flagProtection` option by default. ([#963])
+- BREAKING: Reject non-array inputs to `escapeAll` & `quoteAll`. ([#963])
+- BREAKING: Reject unresolved shells. ([#963])
+- BREAKING: Reject unsupported shells. ([#963])
 - Bump dependency `which` from v2 to v3. ([#963])
 - Don't resolve default shell when `shell` option is falsy. ([#963])
 
@@ -331,8 +329,8 @@ Versioning].
 
 ## 1.0.0 (2020-12-10)
 
-- BREAKING CHANGE: Remove ability to call `shescape()` directly.
-- BREAKING CHANGE: Automatically convert input to array in `quoteAll()`.
+- BREAKING: Remove ability to call `shescape()` directly.
+- BREAKING: Automatically convert input to array in `quoteAll()`.
 
 ## 0.4.1 (2020-12-09)
 
@@ -341,7 +339,7 @@ Versioning].
 ## 0.4.0 (2020-12-08)
 
 - Add `quoteAll` function to quote and escape an array of arguments.
-- Create website with full documentation. _(REVERTED)_
+- REVERTED: Create website with full documentation.
 
 ## 0.3.1 (2020-12-07)
 
