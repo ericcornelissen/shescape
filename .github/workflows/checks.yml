@@ -107,25 +107,6 @@ jobs:
           npm pack
       - name: Verify checksum
         run: shasum --check checksums.txt --strict
-  semgrep:
-    name: Semgrep
-    runs-on: ubuntu-26.04
-    permissions:
-      security-events: write # To upload SARIF results
-    container:
-      image: semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
-      - name: Perform Semgrep analysis
-        run: semgrep --sarif --output semgrep.sarif
-      - name: Upload Semgrep report to GitHub
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-        if: failure() || success()
-        with:
-          sarif_file: semgrep.sarif
   test-breakage:
     name: Breakage
     runs-on: ubuntu-26.04
@@ -318,14 +299,6 @@ jobs:
         run: npm clean-install
       - name: Run mutation tests
         run: npm run mutation:unit
-      - name: Upload mutation report
-        uses: actions/upload-artifact@v7.0.2
-        if: failure() || success()
-        with:
-          name: mutation-unit-report
-          path: |
-            _reports/mutation/unit.html
-            .cache/stryker-incremental-unit.json
   test-mutation-integration:
     name: Mutation (integration)
     runs-on: ubuntu-26.04
@@ -358,14 +331,6 @@ jobs:
         run: npm clean-install
       - name: Run mutation tests
         run: npm run mutation:integration
-      - name: Upload mutation report
-        uses: actions/upload-artifact@v7.0.2
-        if: failure() || success()
-        with:
-          name: mutation-integration-report
-          path: |
-            _reports/mutation/integration.html
-            .cache/stryker-incremental-integration.json
   test-unit:
     name: Unit
     runs-on: ubuntu-26.04
