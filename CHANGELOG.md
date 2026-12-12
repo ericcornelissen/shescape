@@ -9,6 +9,10 @@ Versioning].
 
 ## Unreleased
 
+- _No changes yet_
+
+## 3.0.3 (2026-12-12)
+
 - Fix hanging of Csh on characters containing `0xA0`. ([#2856])
 
 ## 3.0.2 (2026-08-01)
