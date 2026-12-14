@@ -87,30 +87,4 @@ suite("valid inputs", () => {
       ),
     );
   });
-
-  test("non-array input", () => {
-    fc.assert(
-      fc.property(
-        arbitrary.shescapeArg(),
-        arbitrary
-          .shescapeOptions()
-          .filter((options) => options?.shell !== false),
-        (arg, options) => {
-          let shescape;
-          try {
-            shescape = new Shescape(options);
-          } catch {
-            return;
-          }
-
-          assert.throws(
-            () => {
-              shescape.quoteAll(arg);
-            },
-            { name: "TypeError" },
-          );
-        },
-      ),
-    );
-  });
 });

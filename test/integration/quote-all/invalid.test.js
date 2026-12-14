@@ -33,7 +33,7 @@ suite("invalid inputs", () => {
     );
   });
 
-  test("argument list", () => {
+  test("non-array input", () => {
     fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         let shescape;

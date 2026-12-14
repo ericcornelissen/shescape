@@ -13,7 +13,7 @@ import { Shescape } from "shescape";
 import { arbitrary, constants } from "../_.js";
 
 suite("invalid inputs", () => {
-  test("argument list", () => {
+  test("non-array input", () => {
     fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         let shescape;
