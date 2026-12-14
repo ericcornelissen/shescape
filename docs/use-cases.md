@@ -38,7 +38,7 @@ const arg = "untrusted user input";
 
 if (os.platform() === "win32") {
   // A shell is required on Windows to run scripts.
-  const shescape = new Shescape({ shell: true });
+  const shescape = new Shescape({ shell: true, rejectEmpty: true });
   cp.execSync(`${cmd} ${shescape.quote(arg)}`);
 } else {
   // No shell is preferred because it's safer.

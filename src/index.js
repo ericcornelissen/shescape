@@ -64,6 +64,7 @@ export class Shescape {
    *
    * @param {object} [options] The escape options.
    * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
+   * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
    * @param {boolean | string} [options.shell=true] The shell to escape for.
    * @throws {Error} The shell is not supported or could not be found.
    * @since 2.0.0
@@ -75,14 +76,26 @@ export class Shescape {
     });
 
     options = parseOptions({ env: process.env, options }, platform);
-    const { flagProtection, shellName } = options;
+    const { flagProtection, rejectEmpty, shellName } = options;
 
     const shell = platform.getShellHelpers(shellName);
     const flagFn = flagProtection ? platform.getFlagFunction() : undefined;
 
     {
       const escapeFn = shell.getEscapeFunction();
-      this.#escape = compose({ escapeFn, flagFn });
+      const escape = compose({ escapeFn, flagFn });
+      if (rejectEmpty) {
+        this.#escape = (arg) => {
+          const escaped = escape(arg);
+          if (escaped === "") {
+            throw new Error("An empty argument is not allowed");
+          }
+
+          return escaped;
+        };
+      } else {
+        this.#escape = escape;
+      }
     }
 
     {
@@ -99,6 +112,7 @@ export class Shescape {
    * @param {string} arg The argument to escape.
    * @returns {string} The escaped argument.
    * @throws {TypeError} The argument is not stringable.
+   * @throws {Error} The escaped argument is empty (and `rejectEmpty` is true).
    * @since 2.0.0
    */
   escape(arg) {
@@ -117,6 +131,7 @@ export class Shescape {
    * @returns {string[]} The escaped arguments.
    * @throws {TypeError} The arguments are not an array.
    * @throws {TypeError} One of the arguments is not stringable.
+   * @throws {Error} One escaped argument is empty (and `rejectEmpty` is true).
    * @since 2.0.0
    */
   escapeAll(args) {

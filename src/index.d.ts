@@ -19,6 +19,20 @@ export interface ShescapeOptions {
   readonly flagProtection?: boolean;
 
   /**
+   * Whether or not to reject empty arguments *after* escaping. Enabling this
+   * option is recommended.
+   *
+   * If you only use `execFile(Sync)`, `fork`, or `spawn(Sync)` *without* a
+   * shell you can disable this option.
+   *
+   * This option does not affect the `quote` and `quoteAll` APIs.
+   *
+   * @default false
+   * @since 3.1.0
+   */
+  readonly rejectEmpty?: boolean;
+
+  /**
    * The shell to escape for. `false` means no shell, `true` means the default
    * system shell, and any non-empty string configures a particular shell.
    *
@@ -73,6 +87,7 @@ export class Shescape {
    *
    * @param {object} [options] The escape options.
    * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
+   * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
    * @param {boolean | string} [options.shell=true] The shell to escape for.
    * @throws {Error} The shell is not supported or could not be found.
    * @since 2.0.0

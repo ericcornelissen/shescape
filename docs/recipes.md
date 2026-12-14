@@ -37,6 +37,7 @@ import { Shescape } from "shescape";
 /* 1. Set up */
 const shescape = new Shescape({
   shell: true,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -71,6 +72,7 @@ const execOptions = {
 
 const shescape = new Shescape({
   shell: execOptions.shell,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -103,6 +105,7 @@ import { Shescape } from "shescape";
 /* 1. Set up */
 const shescape = new Shescape({
   shell: true,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -136,6 +139,7 @@ const execOptions = {
 
 const shescape = new Shescape({
   shell: execOptions.shell,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -177,6 +181,7 @@ import { Shescape } from "shescape";
 /* 1. Set up */
 const shescape = new Shescape({
   shell: true,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -257,6 +262,7 @@ const execFileOptions = {
 
 const shescape = new Shescape({
   shell: execFileOptions.shell,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -339,6 +345,7 @@ const execFileOptions = {
 
 const shescape = new Shescape({
   shell: execFileOptions.shell,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -497,6 +504,7 @@ const spawnOptions = {
 
 const shescape = new Shescape({
   shell: spawnOptions.shell,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
@@ -573,6 +581,7 @@ const spawnOptions = {
 
 const shescape = new Shescape({
   shell: spawnOptions.shell,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */

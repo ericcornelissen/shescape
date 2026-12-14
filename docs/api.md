@@ -74,6 +74,20 @@ you invoke supports) the special `--` option. Also, if the program you invoke
 has a non-standard flag implementation you should disable this option and add
 program-specific protection of your own.
 
+### `rejectEmpty`
+
+| Type          | Required | Default |
+| ------------- | -------- | ------- |
+| `rejectEmpty` | No       | `false` |
+
+Whether or not to reject empty arguments _after_ escaping. An empty argument may
+not be seen by the shell, which may cause issues with positional arguments.
+
+It is recommended to enable this option unless you are sure you only use
+`execFile(Sync)`, `fork`, or `spawn(Sync)` _without_ a shell.
+
+This option does not affect the behavior of the `quote` and `quoteAll` APIs.
+
 ### `shell`
 
 | Type                  | Required | Default |

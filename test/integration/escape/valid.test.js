@@ -32,4 +32,29 @@ suite("valid inputs", () => {
       ),
     );
   });
+
+  test("rejectEmpty: true", () => {
+    fc.assert(
+      fc.property(
+        arbitrary.shescapeArg(),
+        arbitrary.shescapeOptions().filter((options) => options !== undefined),
+        (arg, options) => {
+          let shescape;
+          try {
+            shescape = new Shescape(options);
+          } catch {
+            return;
+          }
+
+          fc.pre(shescape.escape(arg) !== "");
+
+          options.rejectEmpty = true;
+          shescape = new Shescape(options);
+
+          const result = shescape.escape(arg);
+          assert.equal(typeof result, "string");
+        },
+      ),
+    );
+  });
 });

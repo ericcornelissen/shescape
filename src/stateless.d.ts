@@ -19,6 +19,7 @@ import type { ShescapeOptions } from "./index.d.ts";
  * @param {string} arg The argument to escape.
  * @param {object} [options] The options for escaping.
  * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
+ * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
  * @param {boolean | string} [options.shell=true] The shell to escape for.
  * @returns {string} The escaped argument.
  * @throws {Error} The shell is not supported or could not be found.
@@ -40,6 +41,7 @@ export function escape(arg: string, options?: ShescapeOptions): string;
  * @param {string[]} args The arguments to escape.
  * @param {object} [options] The options for escaping.
  * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
+ * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
  * @param {boolean | string} [options.shell=true] The shell to escape for.
  * @returns {string[]} The escaped arguments.
  * @throws {Error} The shell is not supported or could not be found.

@@ -105,4 +105,29 @@ suite("valid inputs", () => {
       ),
     );
   });
+
+  test("rejectEmpty: true", () => {
+    fc.assert(
+      fc.property(
+        fc.array(arbitrary.shescapeArg()),
+        arbitrary.shescapeOptions().filter((options) => options !== undefined),
+        (args, options) => {
+          let shescape;
+          try {
+            shescape = new Shescape(options);
+          } catch {
+            return;
+          }
+
+          fc.pre(shescape.escapeAll(args).every((arg) => arg !== ""));
+
+          options.rejectEmpty = true;
+          shescape = new Shescape(options);
+
+          const result = shescape.escapeAll(args);
+          assert.ok(result.every((arg) => typeof arg === "string"));
+        },
+      ),
+    );
+  });
 });
