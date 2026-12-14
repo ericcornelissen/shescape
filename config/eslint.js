@@ -745,7 +745,17 @@ export default [
       "no-regex-spaces": ["error"],
       "no-restricted-exports": ["error"],
       "no-restricted-globals": ["error"],
-      "no-restricted-imports": ["error"],
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "node:assert",
+              message: "Use `node:assert/strict` instead.",
+            },
+          ],
+        },
+      ],
       "no-restricted-properties": ["error"],
       "no-restricted-syntax": ["error"],
       "no-return-assign": ["error"],
