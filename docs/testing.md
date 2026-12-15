@@ -20,7 +20,7 @@ mocking ([for example with Jest][jest-module-mock]).
 stubs.
 
 ```javascript
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import { Stubscape, Throwscape } from "shescape/testing";
 
 // Test subject
@@ -77,7 +77,7 @@ In contrast to stubs, these values should be used in tests that invoke Shescape.
 ```javascript
 // File: my-module.test.js
 
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import { injectionStrings } from "shescape/testing";
 import { functionThatIsUsingShescape } from "./my-module.js";
 
