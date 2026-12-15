@@ -78,7 +78,7 @@ program-specific protection of your own.
 
 | Type          | Required | Default |
 | ------------- | -------- | ------- |
-| `rejectEmpty` | No       | `false` |
+| `boolean` | No       | `false` |
 
 Whether or not to reject empty arguments _after_ escaping. An empty argument may
 not be seen by the shell, which may cause issues with positional arguments.

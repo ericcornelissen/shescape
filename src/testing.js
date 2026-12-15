@@ -96,7 +96,7 @@ export class Stubscape {
    * Create a new {@link Stubscape} instance.
    *
    * @param {object} [options] The escape options.
-   * @param {boolean} [options.rejectEmpty=true] Are empty arguments rejected.
+   * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
    * @param {boolean | string} [options.shell=true] The shell to escape for.
    * @since 2.1.0
    */
