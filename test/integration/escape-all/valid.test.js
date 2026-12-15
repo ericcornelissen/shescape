@@ -119,13 +119,14 @@ suite("valid inputs", () => {
             return;
           }
 
-          fc.pre(shescape.escapeAll(args).every((arg) => arg !== ""));
+          const expected = shescape.escapeAll(args);
+          fc.pre(expected.every((arg) => arg !== ""));
 
           options.rejectEmpty = true;
           shescape = new Shescape(options);
 
           const result = shescape.escapeAll(args);
-          assert.ok(result.every((arg) => typeof arg === "string"));
+          assert.deepEqual(result, expected);
         },
       ),
     );

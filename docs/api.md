@@ -76,8 +76,8 @@ program-specific protection of your own.
 
 ### `rejectEmpty`
 
-| Type          | Required | Default |
-| ------------- | -------- | ------- |
+| Type      | Required | Default |
+| --------- | -------- | ------- |
 | `boolean` | No       | `false` |
 
 Whether or not to reject empty arguments _after_ escaping. An empty argument may

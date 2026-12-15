@@ -101,7 +101,7 @@ export class Stubscape {
    * @since 2.1.0
    */
   constructor(options = {}) {
-    this.#rejectEmpty = options.rejectEmpty;
+    this.#rejectEmpty = Boolean(options.rejectEmpty);
     this.shell = options.shell;
   }
 
