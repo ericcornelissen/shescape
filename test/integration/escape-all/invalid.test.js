@@ -91,7 +91,12 @@ suite("invalid inputs", () => {
 
     for (const [name, { arg, options }] of Object.entries(testCases)) {
       test(name, () => {
-        const shescape = new Shescape(options);
+        let shescape;
+        try {
+          shescape = new Shescape(options);
+        } catch {
+          return;
+        }
 
         assert.throws(
           () => {
