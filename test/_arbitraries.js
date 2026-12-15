@@ -236,6 +236,61 @@ export const shescapeOptions = () =>
   );
 
 /**
+ * The shescapeTestcase arbitrary generates valid (`options`, `arg`),
+ * (`options`, `args`) or (`options`-`arg`, `extra`) tuples for the Shescape
+ * API depending on the provided options.
+ *
+ * The available options are:
+ * - `escapeTestcase.array`: to generate an array of args instead of one arg.
+ * - `escapeTestcase.extra`: to generate an extra arg, availabe at the
+ *   `extraArg` property.
+ *
+ * @param {...symbol} [config] The configuration for the arbitrary.
+ * @returns {object} Arbitrary tuples.
+ */
+export const escapeTestcase = (...config) =>
+  fc
+    .record({
+      extraArg: config.includes(escapeTestcase.extra)
+        ? shescapeArg()
+        : fc.constant(null),
+      options: shescapeOptions(),
+      value: config.includes(escapeTestcase.array)
+        ? fc.array(shescapeArg())
+        : shescapeArg(),
+    })
+    .filter(({ extraArg, options, value }) => {
+      if (options?.rejectEmpty) {
+        if (extraArg !== null && extraArg.toString().length === 0) {
+          return false;
+        }
+
+        if (
+          Array.isArray(value) &&
+          value.some((arg) => arg.toString().length === 0)
+        ) {
+          return false;
+        }
+
+        if (value.toString().length === 0) {
+          return false;
+        }
+      }
+
+      return true;
+    })
+    .map(({ extraArg, options, value }) => ({
+      options,
+      ...(config.includes(escapeTestcase.array)
+        ? { args: value }
+        : { arg: value }),
+      ...(config.includes(escapeTestcase.extra) && { extraArg }),
+    }));
+
+escapeTestcase.array = Symbol();
+escapeTestcase.extra = Symbol();
+
+/**
  * The unixPath arbitrary generates absolute Unix file/folder paths.
  *
  * @returns {string} Arbitrary Unix file/folder paths.

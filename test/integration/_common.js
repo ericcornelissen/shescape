@@ -65,15 +65,3 @@ function skipForWindows(shell) {
 
   return !constants.shellsWindows.includes(shell);
 }
-
-export function valid(value, options) {
-  if (!options?.rejectEmpty) {
-    return true;
-  }
-
-  if (Array.isArray(value)) {
-    return value.every((arg) => valid(arg, options));
-  }
-
-  return value.toString().length > 0;
-}

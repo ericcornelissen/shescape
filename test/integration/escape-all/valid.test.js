@@ -10,17 +10,14 @@ import * as fc from "fast-check";
 
 import { Shescape } from "shescape";
 
-import { arbitrary, common } from "../_.js";
+import { arbitrary } from "../_.js";
 
 suite("valid inputs", () => {
   test("return value", () => {
     fc.assert(
       fc.property(
-        fc.array(arbitrary.shescapeArg()),
-        arbitrary.shescapeOptions(),
-        (args, options) => {
-          fc.pre(common.valid(args, options));
-
+        arbitrary.escapeTestcase(arbitrary.escapeTestcase.array),
+        ({ args, options }) => {
           let shescape;
           try {
             shescape = new Shescape(options);
@@ -41,11 +38,8 @@ suite("valid inputs", () => {
   test("return length", () => {
     fc.assert(
       fc.property(
-        fc.array(arbitrary.shescapeArg()),
-        arbitrary.shescapeOptions(),
-        (args, options) => {
-          fc.pre(common.valid(args, options));
-
+        arbitrary.escapeTestcase(arbitrary.escapeTestcase.array),
+        ({ args, options }) => {
           let shescape;
           try {
             shescape = new Shescape(options);
@@ -63,14 +57,11 @@ suite("valid inputs", () => {
   test("extra arguments", () => {
     fc.assert(
       fc.property(
-        fc.array(arbitrary.shescapeArg()),
-        arbitrary.shescapeArg(),
-        arbitrary.shescapeOptions(),
-        (args, extraArg, options) => {
-          fc.pre(
-            common.valid(args, options) && common.valid(extraArg, options),
-          );
-
+        arbitrary.escapeTestcase(
+          arbitrary.escapeTestcase.extra,
+          arbitrary.escapeTestcase.array,
+        ),
+        ({ args, extraArg, options }) => {
           let shescape;
           try {
             shescape = new Shescape(options);

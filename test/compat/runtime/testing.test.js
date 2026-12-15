@@ -12,34 +12,29 @@ import { arbitrary } from "./_.js";
 
 export function testStubscapeEscape() {
   fc.assert(
-    fc.property(
-      arbitrary.shescapeOptions(),
-      arbitrary.shescapeArg(),
-      (options, arg) => {
-        let stubscape;
+    fc.property(arbitrary.escapeTestcase(), ({ arg, options }) => {
+      let stubscape;
 
-        try {
-          stubscape = new Stubscape(options);
-        } catch (error) {
-          throw new Error(`Unexpected error:\n${error}`);
-        }
+      try {
+        stubscape = new Stubscape(options);
+      } catch (error) {
+        throw new Error(`Unexpected error:\n${error}`);
+      }
 
-        try {
-          stubscape.escape(arg);
-        } catch (error) {
-          throw new Error(`Unexpected error:\n${error}`);
-        }
-      },
-    ),
+      try {
+        stubscape.escape(arg);
+      } catch (error) {
+        throw new Error(`Unexpected error:\n${error}`);
+      }
+    }),
   );
 }
 
 export function testStubscapeEscapeAll() {
   fc.assert(
     fc.property(
-      arbitrary.shescapeOptions(),
-      fc.array(arbitrary.shescapeArg()),
-      (options, args) => {
+      arbitrary.escapeTestcase(arbitrary.escapeTestcase.array),
+      ({ args, options }) => {
         let stubscape;
 
         try {
