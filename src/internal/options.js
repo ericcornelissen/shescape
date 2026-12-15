@@ -37,7 +37,7 @@ function parseFlagProtection({ options }) {
  *
  * @param {object} args The arguments for this function.
  * @param {object} args.options The options for escaping.
- * @returns {object} The parsed option.
+ * @returns {boolean} The parsed option.
  */
 function parseRejectEmpty({ options }) {
   if (hasOwn(options, "rejectEmpty")) {

@@ -46,13 +46,14 @@ suite("valid inputs", () => {
             return;
           }
 
-          fc.pre(shescape.escape(arg) !== "");
+          const expected = shescape.escape(arg);
+          fc.pre(expected !== "");
 
           options.rejectEmpty = true;
           shescape = new Shescape(options);
 
           const result = shescape.escape(arg);
-          assert.equal(typeof result, "string");
+          assert.equal(result, expected);
         },
       ),
     );
