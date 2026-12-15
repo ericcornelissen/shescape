@@ -10,7 +10,7 @@ import * as fc from "fast-check";
 
 import { Shescape } from "shescape";
 
-import { arbitrary } from "../_.js";
+import { arbitrary, common } from "../_.js";
 
 suite("valid inputs", () => {
   test("return value", () => {
@@ -19,6 +19,8 @@ suite("valid inputs", () => {
         fc.array(arbitrary.shescapeArg()),
         arbitrary.shescapeOptions(),
         (args, options) => {
+          fc.pre(common.valid(args, options));
+
           let shescape;
           try {
             shescape = new Shescape(options);
@@ -42,6 +44,8 @@ suite("valid inputs", () => {
         fc.array(arbitrary.shescapeArg()),
         arbitrary.shescapeOptions(),
         (args, options) => {
+          fc.pre(common.valid(args, options));
+
           let shescape;
           try {
             shescape = new Shescape(options);
@@ -63,6 +67,10 @@ suite("valid inputs", () => {
         arbitrary.shescapeArg(),
         arbitrary.shescapeOptions(),
         (args, extraArg, options) => {
+          fc.pre(
+            common.valid(args, options) && common.valid(extraArg, options),
+          );
+
           let shescape;
           try {
             shescape = new Shescape(options);
@@ -101,32 +109,6 @@ suite("valid inputs", () => {
             },
             { name: "TypeError" },
           );
-        },
-      ),
-    );
-  });
-
-  test("rejectEmpty: true", () => {
-    fc.assert(
-      fc.property(
-        fc.array(arbitrary.shescapeArg()),
-        arbitrary.shescapeOptions().filter((options) => options !== undefined),
-        (args, options) => {
-          let shescape;
-          try {
-            shescape = new Shescape(options);
-          } catch {
-            return;
-          }
-
-          const expected = shescape.escapeAll(args);
-          fc.pre(expected.every((arg) => arg !== ""));
-
-          options.rejectEmpty = true;
-          shescape = new Shescape(options);
-
-          const result = shescape.escapeAll(args);
-          assert.deepEqual(result, expected);
         },
       ),
     );

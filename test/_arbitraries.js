@@ -221,6 +221,7 @@ export const shescapeOptions = () =>
     fc.record(
       {
         flagProtection: fc.boolean(),
+        rejectEmpty: fc.boolean(),
         shell: fc.oneof(
           fc.boolean(),
           fc.constantFrom(null, undefined),
