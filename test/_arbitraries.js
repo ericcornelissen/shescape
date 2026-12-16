@@ -17,9 +17,9 @@ import * as constants from "./_constants.js";
  * @param {string[]} [args.keys] Keys that should appear in the environment.
  * @returns {object} Arbitrary `process.env`s.
  */
-export const env = ({ keys } = {}) =>
+export const env = ({ keys = [] } = {}) =>
   fc.dictionary(
-    fc.oneof(fc.string(), ...(keys || []).map((key) => fc.constant(key))),
+    fc.oneof(fc.string(), ...keys.map((key) => fc.constant(key))),
     fc.string(),
   );
 
@@ -185,9 +185,8 @@ export const process = () =>
  * @param {number} [args.minMajor] The minimum major version.
  * @returns {string} Arbitrary semver version strings.
  */
-export const semver = ({ maxMajor, minMajor } = {}) => {
-  minMajor ||= 0;
-  return fc
+export const semver = ({ maxMajor, minMajor = 0 } = {}) =>
+  fc
     .tuple(
       fc.oneof(
         fc.constantFrom(
@@ -199,7 +198,6 @@ export const semver = ({ maxMajor, minMajor } = {}) => {
       fc.integer({ min: 0 }),
     )
     .map(([major, minor, patch]) => `${major}.${minor}.${patch}`);
-};
 
 /**
  * The shescapeArg arbitrary generates strings that could be inputs to the
