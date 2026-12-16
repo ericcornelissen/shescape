@@ -129,7 +129,8 @@ suite("testing", () => {
           ),
           arbitrary.shescapeOptions(),
           (arg, options) => {
-            let realResult, stubResult, realError, stubError;
+            let actual, actualError;
+            let expected, expectedError;
 
             let shescape;
             try {
@@ -141,19 +142,19 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              realResult = shescape.escape(arg);
+              expected = shescape.escape(arg);
             } catch (error) {
-              realError = error;
+              expectedError = error;
             }
 
             try {
-              stubResult = stubscape.escape(arg);
+              actual = stubscape.escape(arg);
             } catch (error) {
-              stubError = error;
+              actualError = error;
             }
 
-            assert.deepEqual(realError, stubError);
-            assert.equal(typeof realResult, typeof stubResult);
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
         {
@@ -174,7 +175,8 @@ suite("testing", () => {
           ),
           arbitrary.shescapeOptions(),
           (args, options) => {
-            let realResult, stubResult, realError, stubError;
+            let actual, actualError;
+            let expected, expectedError;
 
             let shescape;
             try {
@@ -186,19 +188,19 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              realResult = shescape.escapeAll(args);
+              expected = shescape.escapeAll(args);
             } catch (error) {
-              realError = error;
+              expectedError = error;
             }
 
             try {
-              stubResult = stubscape.escapeAll(args);
+              actual = stubscape.escapeAll(args);
             } catch (error) {
-              stubError = error;
+              actualError = error;
             }
 
-            assert.deepEqual(realError, stubError);
-            assert.equal(typeof realResult, typeof stubResult);
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
         {
@@ -218,7 +220,8 @@ suite("testing", () => {
           ),
           arbitrary.shescapeOptions(),
           (arg, options) => {
-            let result, stubResult, errored, stubErrored;
+            let actual, actualErrored;
+            let expected, expectedErrored;
 
             let shescape;
             try {
@@ -230,19 +233,19 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              result = shescape.quote(arg);
+              expected = shescape.quote(arg);
             } catch {
-              errored = true;
+              expectedErrored = true;
             }
 
             try {
-              stubResult = stubscape.quote(arg);
+              actual = stubscape.quote(arg);
             } catch {
-              stubErrored = true;
+              actualErrored = true;
             }
 
-            assert.equal(errored, stubErrored);
-            assert.equal(typeof result, typeof stubResult);
+            assert.equal(expectedErrored, actualErrored);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
       );
@@ -272,7 +275,8 @@ suite("testing", () => {
           ),
           arbitrary.shescapeOptions(),
           (args, options) => {
-            let result, stubResult, errored, stubErrored;
+            let actual, actualErrored;
+            let expected, expectedErrored;
 
             let shescape;
             try {
@@ -284,19 +288,19 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              result = shescape.quoteAll(args);
+              expected = shescape.quoteAll(args);
             } catch {
-              errored = true;
+              expectedErrored = true;
             }
 
             try {
-              stubResult = stubscape.quoteAll(args);
+              actual = stubscape.quoteAll(args);
             } catch {
-              stubErrored = true;
+              actualErrored = true;
             }
 
-            assert.equal(errored, stubErrored);
-            assert.equal(typeof result, typeof stubResult);
+            assert.equal(expectedErrored, actualErrored);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
       );

@@ -5,6 +5,8 @@
 
 import * as fc from "fast-check";
 
+import { Shescape } from "shescape";
+
 import * as constants from "./_constants.js";
 
 /**
@@ -234,9 +236,9 @@ export const shescapeOptions = () =>
   );
 
 /**
- * The shescapeTestcase arbitrary generates valid (`options`, `arg`),
- * (`options`, `args`) or (`options`-`arg`, `extra`) tuples for the Shescape
- * API depending on the provided options.
+ * The escapeTestcase arbitrary generates valid (`options`, `arg`), (`options`,
+ * `args`) or (`options`-`arg`, `extra`) tuples for the Shescape API depending
+ * on the provided options.
  *
  * The available options are:
  * - `escapeTestcase.array`: to generate an array of args instead of one arg.
@@ -252,25 +254,28 @@ export const escapeTestcase = (...config) =>
       extraArg: config.includes(escapeTestcase.extra)
         ? shescapeArg()
         : fc.constant(null),
-      options: shescapeOptions(),
+      options: fc.oneof(fc.constant({ rejectEmpty: true }), shescapeOptions()),
       value: config.includes(escapeTestcase.array)
-        ? fc.array(shescapeArg())
-        : shescapeArg(),
+        ? fc.oneof(fc.constant(["-"]), fc.array(shescapeArg()))
+        : fc.oneof(fc.constant("-"), shescapeArg()),
     })
     .filter(({ extraArg, options, value }) => {
       if (options?.rejectEmpty) {
-        if (extraArg !== null && extraArg.toString().length === 0) {
+        let shescape;
+        try {
+          shescape = new Shescape({ ...options, rejectEmpty: false });
+        } catch {
           return false;
         }
 
-        if (
-          Array.isArray(value) &&
-          value.some((arg) => arg.toString().length === 0)
-        ) {
+        const result = Array.isArray(value)
+          ? shescape.escapeAll(value)
+          : [shescape.escape(value)];
+        if (result.includes("")) {
           return false;
         }
 
-        if (value.toString().length === 0) {
+        if (extraArg !== null && shescape.escape(extraArg) === "") {
           return false;
         }
       }
