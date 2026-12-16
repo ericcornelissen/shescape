@@ -134,7 +134,7 @@ suite("testing", () => {
             try {
               shescape = new Shescape(options);
             } catch {
-              return;
+              fc.pre(false);
             }
 
             const stubscape = new Stubscape(options);
@@ -175,7 +175,7 @@ suite("testing", () => {
             try {
               shescape = new Shescape(options);
             } catch {
-              return;
+              fc.pre(false);
             }
 
             const stubscape = new Stubscape(options);
@@ -216,7 +216,7 @@ suite("testing", () => {
             try {
               shescape = new Shescape(options);
             } catch {
-              return;
+              fc.pre(false);
             }
 
             const stubscape = new Stubscape(options);
@@ -270,7 +270,7 @@ suite("testing", () => {
             try {
               shescape = new Shescape(options);
             } catch {
-              return;
+              fc.pre(false);
             }
 
             const stubscape = new Stubscape(options);

@@ -23,7 +23,7 @@ suite("valid inputs", () => {
           try {
             shescape = new Shescape(options);
           } catch {
-            return;
+            fc.pre(false);
           }
 
           const result = shescape.escapeAll(args);
@@ -46,7 +46,7 @@ suite("valid inputs", () => {
           try {
             shescape = new Shescape(options);
           } catch {
-            return;
+            fc.pre(false);
           }
 
           const result = shescape.escapeAll(args);
@@ -67,7 +67,7 @@ suite("valid inputs", () => {
           try {
             shescape = new Shescape(options);
           } catch {
-            return;
+            fc.pre(false);
           }
 
           const r1 = shescape.escapeAll(args);
