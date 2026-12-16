@@ -17,10 +17,7 @@ import { arbitrary } from "./_.js";
 const arbitraryInput = () =>
   fc
     .tuple(arbitrary.env(), arbitrary.shescapeOptions())
-    .map(([env, options]) => {
-      options ||= {};
-      return { env, options };
-    });
+    .map(([env, options = {}]) => ({ env, options }));
 
 suite("parseOptions", () => {
   const deps = {};
