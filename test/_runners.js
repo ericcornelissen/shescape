@@ -114,14 +114,11 @@ export function execQuote({ arg, shell }) {
       if (error) {
         reject(error);
       } else {
-        const result = stdout;
+        const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, false);
-        try {
-          assert.strictEqual(result, expected);
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
+        assert.ok(Number(count) === 1 || isShellCmd(shell));
+        assert.strictEqual(result, expected);
+        resolve();
       }
     },
   );
@@ -159,8 +156,9 @@ export function execSyncQuote({ arg, shell }) {
     assert.fail(`an unexpected error occurred: ${error}`);
   }
 
-  const result = stdout;
+  const [, count, result] = stdout.split(/^(\d+) /, 3);
   const expected = getExpectedOutput(arg, shescapeOptions, false);
+  assert.ok(Number(count) === 1 || isShellCmd(shell));
   assert.strictEqual(result, expected);
 }
 
@@ -192,14 +190,11 @@ export function execEscape({ arg, shell }) {
       if (error) {
         reject(error);
       } else {
-        const result = stdout;
+        const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, true);
-        try {
-          assert.strictEqual(result, expected);
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
+        assert.ok(Number(count) <= 1 || isShellCmd(shell));
+        assert.strictEqual(result, expected);
+        resolve();
       }
     },
   );
@@ -237,8 +232,9 @@ export function execSyncEscape({ arg, shell }) {
     assert.fail(`an unexpected error occurred: ${error}`);
   }
 
-  const result = stdout;
+  const [, count, result] = stdout.split(/^(\d+) /, 3);
   const expected = getExpectedOutput(arg, shescapeOptions, true);
+  assert.ok(Number(count) <= 1 || isShellCmd(shell));
   assert.strictEqual(result, expected);
 }
 
@@ -274,14 +270,11 @@ export function execFile({ arg, shell }) {
       if (error) {
         reject(error);
       } else {
-        const result = stdout;
+        const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, false);
-        try {
-          assert.strictEqual(result, expected);
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
+        assert.ok(Number(count) === 1 || isShellCmd(shell));
+        assert.strictEqual(result, expected);
+        resolve();
       }
     },
   );
@@ -323,8 +316,9 @@ export function execFileSync({ arg, shell }) {
     assert.fail(`an unexpected error occurred: ${error}`);
   }
 
-  const result = stdout;
+  const [, count, result] = stdout.split(/^(\d+) /, 3);
   const expected = getExpectedOutput(arg, shescapeOptions, false);
+  assert.ok(Number(count) === 1 || isShellCmd(shell));
   assert.strictEqual(result, expected);
 }
 
@@ -354,9 +348,10 @@ export function fork(arg) {
   });
 
   echo.stdout.on("data", (data) => {
-    const result = data.toString();
+    const [, count, result] = data.toString().split(/^(\d+) /, 3);
     const expected = getExpectedOutput(arg, shescapeOptions, false);
     try {
+      assert.strictEqual(Number(count), 1);
       assert.strictEqual(result, expected);
       resolve();
     } catch (error) {
@@ -398,14 +393,11 @@ export function spawn({ arg, shell }) {
   });
 
   child.stdout.on("data", (data) => {
-    const result = data.toString();
+    const [, count, result] = data.toString().split(/^(\d+) /, 3);
     const expected = getExpectedOutput(arg, shescapeOptions, false);
-    try {
-      assert.strictEqual(result, expected);
-      resolve();
-    } catch (error) {
-      reject(error);
-    }
+    assert.ok(Number(count) === 1 || isShellCmd(shell));
+    assert.strictEqual(result, expected);
+    resolve();
   });
 
   return promise;
@@ -443,8 +435,9 @@ export function spawnSync({ arg, shell }) {
   if (child.error) {
     assert.fail(`an unexpected error occurred: ${child.error}`);
   } else {
-    const result = child.stdout;
+    const [, count, result] = child.stdout.split(/^(\d+) /, 3);
     const expected = getExpectedOutput(arg, shescapeOptions, false);
+    assert.ok(Number(count) === 1 || isShellCmd(shell));
     assert.strictEqual(result, expected);
   }
 }
@@ -492,7 +485,7 @@ export function execAsAssignment({ arg, shell }) {
       if (error) {
         reject(error);
       } else {
-        const result = stdout;
+        const result = stdout.split(/^(\d+) /, 3).at(2);
         const expected = getExpectedOutput(
           arg,
           shescapeOptions,
