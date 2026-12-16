@@ -242,7 +242,7 @@ export const shescapeOptions = () =>
  *
  * The available options are:
  * - `escapeTestcase.array`: to generate an array of args instead of one arg.
- * - `escapeTestcase.extra`: to generate an extra arg, availabe at the
+ * - `escapeTestcase.extra`: to generate an extra arg, available at the
  *   `extraArg` property.
  *
  * @param {...symbol} [config] The configuration for the arbitrary.
@@ -254,10 +254,10 @@ export const escapeTestcase = (...config) =>
       extraArg: config.includes(escapeTestcase.extra)
         ? shescapeArg()
         : fc.constant(null),
-      options: fc.oneof(fc.constant({ rejectEmpty: true }), shescapeOptions()),
+      options: shescapeOptions(),
       value: config.includes(escapeTestcase.array)
-        ? fc.oneof(fc.constant(["-"]), fc.array(shescapeArg()))
-        : fc.oneof(fc.constant("-"), shescapeArg()),
+        ? fc.array(shescapeArg())
+        : shescapeArg(),
     })
     .filter(({ extraArg, options, value }) => {
       if (options?.rejectEmpty) {

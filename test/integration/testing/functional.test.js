@@ -157,9 +157,47 @@ suite("testing", () => {
             assert.equal(typeof expected, typeof actual);
           },
         ),
-        {
-          examples: [["", { rejectEmpty: true }]],
-        },
+      );
+    });
+
+    test("escape, rejectEmpty", () => {
+      fc.assert(
+        fc.property(
+          fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg()),
+          arbitrary
+            .shescapeOptions()
+            .filter((options) => typeof options === "object"),
+          (arg, options) => {
+            options.rejectEmpty = true;
+
+            let actual, actualError;
+            let expected, expectedError;
+
+            let shescape;
+            try {
+              shescape = new Shescape(options);
+            } catch {
+              fc.pre(false);
+            }
+
+            const stubscape = new Stubscape(options);
+
+            try {
+              expected = shescape.escape(arg);
+            } catch (error) {
+              expectedError = error;
+            }
+
+            try {
+              actual = stubscape.escape(arg);
+            } catch (error) {
+              actualError = error;
+            }
+
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
+          },
+        ),
       );
     });
 
@@ -203,9 +241,47 @@ suite("testing", () => {
             assert.equal(typeof expected, typeof actual);
           },
         ),
-        {
-          examples: [["", { rejectEmpty: true }]],
-        },
+      );
+    });
+
+    test("escapeAll, rejectEmpty", () => {
+      fc.assert(
+        fc.property(
+          fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg()),
+          arbitrary
+            .shescapeOptions()
+            .filter((options) => typeof options === "object"),
+          (args, options) => {
+            options.rejectEmpty = true;
+
+            let actual, actualError;
+            let expected, expectedError;
+
+            let shescape;
+            try {
+              shescape = new Shescape(options);
+            } catch {
+              fc.pre(false);
+            }
+
+            const stubscape = new Stubscape(options);
+
+            try {
+              expected = shescape.escapeAll(args);
+            } catch (error) {
+              expectedError = error;
+            }
+
+            try {
+              actual = stubscape.escapeAll(args);
+            } catch (error) {
+              actualError = error;
+            }
+
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
+          },
+        ),
       );
     });
 
