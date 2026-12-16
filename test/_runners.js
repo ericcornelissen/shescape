@@ -116,13 +116,9 @@ export function execQuote({ arg, shell }) {
       } else {
         const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, false);
-        try {
-          assert.ok(Number(count) === 1 || isShellCmd(shell));
-          assert.strictEqual(result, expected);
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
+        assert.ok(Number(count) === 1 || isShellCmd(shell));
+        assert.strictEqual(result, expected);
+        resolve();
       }
     },
   );
@@ -196,13 +192,9 @@ export function execEscape({ arg, shell }) {
       } else {
         const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, true);
-        try {
-          assert.ok(Number(count) <= 1 || isShellCmd(shell));
-          assert.strictEqual(result, expected);
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
+        assert.ok(Number(count) <= 1 || isShellCmd(shell));
+        assert.strictEqual(result, expected);
+        resolve();
       }
     },
   );
@@ -280,13 +272,9 @@ export function execFile({ arg, shell }) {
       } else {
         const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, false);
-        try {
-          assert.ok(Number(count) === 1 || isShellCmd(shell));
-          assert.strictEqual(result, expected);
-          resolve();
-        } catch (error) {
-          reject(error);
-        }
+        assert.ok(Number(count) === 1 || isShellCmd(shell));
+        assert.strictEqual(result, expected);
+        resolve();
       }
     },
   );
@@ -407,13 +395,9 @@ export function spawn({ arg, shell }) {
   child.stdout.on("data", (data) => {
     const [, count, result] = data.toString().split(/^(\d+) /, 3);
     const expected = getExpectedOutput(arg, shescapeOptions, false);
-    try {
-      assert.ok(Number(count) === 1 || isShellCmd(shell));
-      assert.strictEqual(result, expected);
-      resolve();
-    } catch (error) {
-      reject(error);
-    }
+    assert.ok(Number(count) === 1 || isShellCmd(shell));
+    assert.strictEqual(result, expected);
+    resolve();
   });
 
   return promise;
