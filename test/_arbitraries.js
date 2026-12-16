@@ -6,6 +6,7 @@
 import * as fc from "fast-check";
 
 import { Shescape } from "shescape";
+import { Stubscape } from "shescape/testing";
 
 import * as constants from "./_constants.js";
 
@@ -265,7 +266,7 @@ export const escapeTestcase = (...config) =>
         try {
           shescape = new Shescape({ ...options, rejectEmpty: false });
         } catch {
-          return false;
+          shescape = new Stubscape({ ...options, rejectEmpty: false });
         }
 
         const result = Array.isArray(value)

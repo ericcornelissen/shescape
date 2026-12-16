@@ -247,7 +247,7 @@ suite("testing", () => {
     test("escapeAll, rejectEmpty", () => {
       fc.assert(
         fc.property(
-          fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg()),
+          fc.array(fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg())),
           arbitrary
             .shescapeOptions()
             .filter((options) => typeof options === "object"),
