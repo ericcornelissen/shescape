@@ -22,6 +22,8 @@ suite("stateless.js", () => {
           options: arbitrary.shescapeOptions(),
         }),
         ({ arg, options }) => {
+          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
+
           let result, errored;
           let previousResult, previousErrored;
 
@@ -52,6 +54,8 @@ suite("stateless.js", () => {
           options: arbitrary.shescapeOptions(),
         }),
         ({ args, options }) => {
+          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
+
           let result, errored;
           let previousResult, previousErrored;
 

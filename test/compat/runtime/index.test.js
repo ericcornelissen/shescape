@@ -12,48 +12,43 @@ import { arbitrary } from "./_.js";
 
 export function testShescapeEscape() {
   fc.assert(
-    fc.property(
-      arbitrary.shescapeOptions(),
-      arbitrary.shescapeArg(),
-      (options, arg) => {
-        let shescape;
+    fc.property(arbitrary.escapeTestcase(), ({ arg, options }) => {
+      let shescape;
 
-        try {
-          shescape = new Shescape(options);
-        } catch (error) {
-          const known = [
-            "No executable could be found for ",
-            "Shescape does not support the shell ",
-          ];
+      try {
+        shescape = new Shescape(options);
+      } catch (error) {
+        const known = [
+          "No executable could be found for ",
+          "Shescape does not support the shell ",
+        ];
 
-          if (!known.some((knownError) => error.message.includes(knownError))) {
-            throw new Error(`Unexpected error:\n${error}`);
-          }
+        if (!known.some((knownError) => error.message.includes(knownError))) {
+          throw new Error(`Unexpected error:\n${error}`);
         }
+      }
 
-        try {
-          shescape.escape(arg);
-        } catch (error) {
-          const known = [
-            "Cannot read property 'escape' of undefined",
-            "Cannot read properties of undefined (reading 'escape')",
-          ];
+      try {
+        shescape.escape(arg);
+      } catch (error) {
+        const known = [
+          "Cannot read property 'escape' of undefined",
+          "Cannot read properties of undefined (reading 'escape')",
+        ];
 
-          if (!known.some((knownError) => error.message.includes(knownError))) {
-            throw new Error(`Unexpected error:\n${error}`);
-          }
+        if (!known.some((knownError) => error.message.includes(knownError))) {
+          throw new Error(`Unexpected error:\n${error}`);
         }
-      },
-    ),
+      }
+    }),
   );
 }
 
 export function testShescapeEscapeAll() {
   fc.assert(
     fc.property(
-      arbitrary.shescapeOptions(),
-      fc.array(arbitrary.shescapeArg()),
-      (options, args) => {
+      arbitrary.escapeTestcase(arbitrary.escapeTestcase.array),
+      ({ args, options }) => {
         let shescape;
 
         try {

@@ -5,6 +5,9 @@
 
 import * as fc from "fast-check";
 
+import { Shescape } from "shescape";
+import { Stubscape } from "shescape/testing";
+
 import * as constants from "./_constants.js";
 
 /**
@@ -219,6 +222,7 @@ export const shescapeOptions = () =>
     fc.record(
       {
         flagProtection: fc.boolean(),
+        rejectEmpty: fc.boolean(),
         shell: fc.oneof(
           fc.boolean(),
           fc.constantFrom(null, undefined),
@@ -231,6 +235,64 @@ export const shescapeOptions = () =>
     ),
     { nil: undefined },
   );
+
+/**
+ * The escapeTestcase arbitrary generates valid (`options`, `arg`), (`options`,
+ * `args`) or (`options`-`arg`, `extra`) tuples for the Shescape API depending
+ * on the provided options.
+ *
+ * The available options are:
+ * - `escapeTestcase.array`: to generate an array of args instead of one arg.
+ * - `escapeTestcase.extra`: to generate an extra arg, available at the
+ *   `extraArg` property.
+ *
+ * @param {...symbol} [config] The configuration for the arbitrary.
+ * @returns {object} Arbitrary tuples.
+ */
+export const escapeTestcase = (...config) =>
+  fc
+    .record({
+      extraArg: config.includes(escapeTestcase.extra)
+        ? shescapeArg()
+        : fc.constant(null),
+      options: shescapeOptions(),
+      value: config.includes(escapeTestcase.array)
+        ? fc.array(shescapeArg())
+        : shescapeArg(),
+    })
+    .filter(({ extraArg, options, value }) => {
+      if (options?.rejectEmpty) {
+        let shescape;
+        try {
+          shescape = new Shescape({ ...options, rejectEmpty: false });
+        } catch {
+          shescape = new Stubscape({ ...options, rejectEmpty: false });
+        }
+
+        const result = Array.isArray(value)
+          ? shescape.escapeAll(value)
+          : [shescape.escape(value)];
+        if (result.includes("")) {
+          return false;
+        }
+
+        if (extraArg !== null && shescape.escape(extraArg) === "") {
+          return false;
+        }
+      }
+
+      return true;
+    })
+    .map(({ extraArg, options, value }) => ({
+      options,
+      ...(config.includes(escapeTestcase.array)
+        ? { args: value }
+        : { arg: value }),
+      ...(config.includes(escapeTestcase.extra) && { extraArg }),
+    }));
+
+escapeTestcase.array = Symbol();
+escapeTestcase.extra = Symbol();
 
 /**
  * The unixPath arbitrary generates absolute Unix file/folder paths.

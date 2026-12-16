@@ -63,6 +63,71 @@ suite("parseOptions", () => {
     );
   });
 
+  test("flag protection is not inherited", () => {
+    fc.assert(
+      fc.property(arbitraryInput(), fc.boolean(), (args, inherited) => {
+        delete args.options.flagProtection;
+
+        args.options = Object.assign(
+          Object.create({ flagProtection: inherited }),
+          args.options,
+        );
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.flagProtection, true);
+      }),
+    );
+  });
+
+  test("reject empty not specified", () => {
+    fc.assert(
+      fc.property(arbitraryInput(), (args) => {
+        delete args.options.rejectEmpty;
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectEmpty, false);
+      }),
+    );
+  });
+
+  test("reject empty set to true", () => {
+    fc.assert(
+      fc.property(arbitraryInput(), (args) => {
+        args.options.rejectEmpty = true;
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectEmpty, true);
+      }),
+    );
+  });
+
+  test("reject empty set to false", () => {
+    fc.assert(
+      fc.property(arbitraryInput(), (args) => {
+        args.options.rejectEmpty = false;
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectEmpty, false);
+      }),
+    );
+  });
+
+  test("reject empty is not inherited", () => {
+    fc.assert(
+      fc.property(arbitraryInput(), fc.boolean(), (args, inherited) => {
+        delete args.options.rejectEmpty;
+
+        args.options = Object.assign(
+          Object.create({ rejectEmpty: inherited }),
+          args.options,
+        );
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectEmpty, false);
+      }),
+    );
+  });
+
   test("shell is false", () => {
     fc.assert(
       fc.property(

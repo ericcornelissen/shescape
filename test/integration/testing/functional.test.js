@@ -121,14 +121,16 @@ suite("testing", () => {
       fc.assert(
         fc.property(
           fc.oneof(
-            fc.anything(),
+            arbitrary.shescapeArg(),
             fc.constantFrom(
               ...constants.illegalArguments.map((arg) => arg.value),
             ),
+            fc.anything(),
           ),
           arbitrary.shescapeOptions(),
           (arg, options) => {
-            let result, stubResult, errored, stubErrored;
+            let actual, actualError;
+            let expected, expectedError;
 
             let shescape;
             try {
@@ -140,19 +142,60 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              result = shescape.escape(arg);
-            } catch {
-              errored = true;
+              expected = shescape.escape(arg);
+            } catch (error) {
+              expectedError = error;
             }
 
             try {
-              stubResult = stubscape.escape(arg);
-            } catch {
-              stubErrored = true;
+              actual = stubscape.escape(arg);
+            } catch (error) {
+              actualError = error;
             }
 
-            assert.equal(errored, stubErrored);
-            assert.equal(typeof result, typeof stubResult);
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
+          },
+        ),
+      );
+    });
+
+    test("escape, rejectEmpty", () => {
+      fc.assert(
+        fc.property(
+          fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg()),
+          arbitrary
+            .shescapeOptions()
+            .filter((options) => typeof options === "object"),
+          (arg, options) => {
+            options.rejectEmpty = true;
+
+            let actual, actualError;
+            let expected, expectedError;
+
+            let shescape;
+            try {
+              shescape = new Shescape(options);
+            } catch {
+              fc.pre(false);
+            }
+
+            const stubscape = new Stubscape(options);
+
+            try {
+              expected = shescape.escape(arg);
+            } catch (error) {
+              expectedError = error;
+            }
+
+            try {
+              actual = stubscape.escape(arg);
+            } catch (error) {
+              actualError = error;
+            }
+
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
       );
@@ -162,14 +205,16 @@ suite("testing", () => {
       fc.assert(
         fc.property(
           fc.oneof(
-            fc.anything(),
+            fc.array(arbitrary.shescapeArg()),
             fc.constantFrom(
               ...constants.illegalArgumentLists.map((args) => args.value),
             ),
+            fc.anything(),
           ),
           arbitrary.shescapeOptions(),
           (args, options) => {
-            let result, stubResult, errored, stubErrored;
+            let actual, actualError;
+            let expected, expectedError;
 
             let shescape;
             try {
@@ -181,19 +226,60 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              result = shescape.escapeAll(args);
-            } catch {
-              errored = true;
+              expected = shescape.escapeAll(args);
+            } catch (error) {
+              expectedError = error;
             }
 
             try {
-              stubResult = stubscape.escapeAll(args);
-            } catch {
-              stubErrored = true;
+              actual = stubscape.escapeAll(args);
+            } catch (error) {
+              actualError = error;
             }
 
-            assert.equal(errored, stubErrored);
-            assert.equal(typeof result, typeof stubResult);
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
+          },
+        ),
+      );
+    });
+
+    test("escapeAll, rejectEmpty", () => {
+      fc.assert(
+        fc.property(
+          fc.array(fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg())),
+          arbitrary
+            .shescapeOptions()
+            .filter((options) => typeof options === "object"),
+          (args, options) => {
+            options.rejectEmpty = true;
+
+            let actual, actualError;
+            let expected, expectedError;
+
+            let shescape;
+            try {
+              shescape = new Shescape(options);
+            } catch {
+              fc.pre(false);
+            }
+
+            const stubscape = new Stubscape(options);
+
+            try {
+              expected = shescape.escapeAll(args);
+            } catch (error) {
+              expectedError = error;
+            }
+
+            try {
+              actual = stubscape.escapeAll(args);
+            } catch (error) {
+              actualError = error;
+            }
+
+            assert.deepEqual(expectedError, actualError);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
       );
@@ -210,7 +296,8 @@ suite("testing", () => {
           ),
           arbitrary.shescapeOptions(),
           (arg, options) => {
-            let result, stubResult, errored, stubErrored;
+            let actual, actualErrored;
+            let expected, expectedErrored;
 
             let shescape;
             try {
@@ -222,19 +309,19 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              result = shescape.quote(arg);
+              expected = shescape.quote(arg);
             } catch {
-              errored = true;
+              expectedErrored = true;
             }
 
             try {
-              stubResult = stubscape.quote(arg);
+              actual = stubscape.quote(arg);
             } catch {
-              stubErrored = true;
+              actualErrored = true;
             }
 
-            assert.equal(errored, stubErrored);
-            assert.equal(typeof result, typeof stubResult);
+            assert.equal(expectedErrored, actualErrored);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
       );
@@ -264,7 +351,8 @@ suite("testing", () => {
           ),
           arbitrary.shescapeOptions(),
           (args, options) => {
-            let result, stubResult, errored, stubErrored;
+            let actual, actualErrored;
+            let expected, expectedErrored;
 
             let shescape;
             try {
@@ -276,19 +364,19 @@ suite("testing", () => {
             const stubscape = new Stubscape(options);
 
             try {
-              result = shescape.quoteAll(args);
+              expected = shescape.quoteAll(args);
             } catch {
-              errored = true;
+              expectedErrored = true;
             }
 
             try {
-              stubResult = stubscape.quoteAll(args);
+              actual = stubscape.quoteAll(args);
             } catch {
-              stubErrored = true;
+              actualErrored = true;
             }
 
-            assert.equal(errored, stubErrored);
-            assert.equal(typeof result, typeof stubResult);
+            assert.equal(expectedErrored, actualErrored);
+            assert.equal(typeof expected, typeof actual);
           },
         ),
       );

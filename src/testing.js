@@ -87,16 +87,21 @@ export class Failscape {
  * - Errors on non-stringable inputs.
  * - Errors on non-array inputs where arrays are expected.
  * - Errors when trying to quote when `shell: false`.
+ * - Errors when the escaped string is empty when `rejectEmpty: true`.
  */
 export class Stubscape {
+  #rejectEmpty;
+
   /**
    * Create a new {@link Stubscape} instance.
    *
    * @param {object} [options] The escape options.
+   * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
    * @param {boolean | string} [options.shell=true] The shell to escape for.
    * @since 2.1.0
    */
   constructor(options = {}) {
+    this.#rejectEmpty = Boolean(options.rejectEmpty);
     this.shell = options.shell;
   }
 
@@ -109,7 +114,12 @@ export class Stubscape {
    * @since 2.1.0
    */
   escape(arg) {
-    return checkedToString(arg);
+    const escaped = checkedToString(arg);
+    if (escaped === "" && this.#rejectEmpty) {
+      throw new Error("An empty argument is not allowed");
+    }
+
+    return escaped;
   }
 
   /**
@@ -141,7 +151,7 @@ export class Stubscape {
       throw new Error("Shell may not be false");
     }
 
-    return this.escape(arg);
+    return checkedToString(arg);
   }
 
   /**
