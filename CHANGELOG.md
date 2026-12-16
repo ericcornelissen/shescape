@@ -9,7 +9,7 @@ Versioning].
 
 ## Unreleased
 
-- _No changes yet_
+- Add option to reject empty strings as a defense in depth. ([#2869])
 
 ## 3.0.3 (2026-12-12)
 
@@ -457,6 +457,7 @@ Versioning].
 [#2677]: https://github.com/ericcornelissen/shescape/pull/2677
 [#2678]: https://github.com/ericcornelissen/shescape/pull/2678
 [#2856]: https://github.com/ericcornelissen/shescape/pull/2856
+[#2869]: https://github.com/ericcornelissen/shescape/pull/2869
 [552e8ea]: https://github.com/ericcornelissen/shescape/commit/552e8eab56861720b1d4e5474fb65741643358f9
 [GHSA-3g7p-8qhx-mc8r]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-3g7p-8qhx-mc8r
 [GHSA-446w-rrm4-r47f]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-446w-rrm4-r47f

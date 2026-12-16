@@ -21,6 +21,7 @@ import { Shescape } from "./index.js";
  * @param {string} arg The argument to escape.
  * @param {object} [options] The options for escaping.
  * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
+ * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
  * @param {boolean | string} [options.shell=true] The shell to escape for.
  * @returns {string} The escaped argument.
  * @throws {TypeError} The argument is not stringable.
@@ -49,6 +50,7 @@ export function escape(arg, options) {
  * @param {string[]} args The arguments to escape.
  * @param {object} [options] The options for escaping.
  * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
+ * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
  * @param {boolean | string} [options.shell=true] The shell to escape for.
  * @returns {string[]} The escaped arguments.
  * @throws {TypeError} The arguments are not an array.

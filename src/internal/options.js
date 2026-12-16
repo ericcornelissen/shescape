@@ -33,6 +33,21 @@ function parseFlagProtection({ options }) {
 }
 
 /**
+ * Parses the `rejectEmpty` option.
+ *
+ * @param {object} args The arguments for this function.
+ * @param {object} args.options The options for escaping.
+ * @returns {boolean} The parsed option.
+ */
+function parseRejectEmpty({ options }) {
+  if (hasOwn(options, "rejectEmpty")) {
+    return Boolean(options.rejectEmpty);
+  }
+
+  return false;
+}
+
+/**
  * Parses the `shell` option.
  *
  * @param {object} args The arguments for this function.
@@ -82,6 +97,7 @@ function parseShell(
  */
 export function parseOptions(args, deps) {
   const flagProtection = parseFlagProtection(args);
+  const rejectEmpty = parseRejectEmpty(args);
   const shellName = parseShell(args, deps);
-  return { flagProtection, shellName };
+  return { flagProtection, rejectEmpty, shellName };
 }

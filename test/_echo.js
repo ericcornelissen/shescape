@@ -6,6 +6,7 @@
 
 import process from "node:process";
 
+const count = process.argv.length - 2;
 const stdout = process.argv
   // Slice off the "node" and "path/to/this/file.js" arguments as those
   // shouldn't be echoed.
@@ -27,4 +28,4 @@ const stdout = process.argv
   // unexpected behavior due to a partial output buffer being flushed.
   ?.join(" ");
 
-process.stdout.write(`${stdout}\n`);
+process.stdout.write(`${count} ${stdout}\n`);

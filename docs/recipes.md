@@ -177,6 +177,7 @@ import { Shescape } from "shescape";
 /* 1. Set up */
 const shescape = new Shescape({
   shell: true,
+  rejectEmpty: true,
 });
 
 /* 2. Collect user input */
