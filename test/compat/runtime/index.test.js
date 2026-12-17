@@ -12,43 +12,49 @@ import { arbitrary } from "./_.js";
 
 export function testShescapeEscape() {
   fc.assert(
-    fc.property(arbitrary.escapeTestcase(), ({ arg, options }) => {
-      let shescape;
+    fc.property(
+      arbitrary.shescapeArg(),
+      arbitrary.shescapeOptions(),
+      (arg, options) => {
+        let shescape;
 
-      try {
-        shescape = new Shescape(options);
-      } catch (error) {
-        const known = [
-          "No executable could be found for ",
-          "Shescape does not support the shell ",
-        ];
+        try {
+          shescape = new Shescape(options);
+        } catch (error) {
+          const known = [
+            "No executable could be found for ",
+            "Shescape does not support the shell ",
+          ];
 
-        if (!known.some((knownError) => error.message.includes(knownError))) {
-          throw new Error(`Unexpected error:\n${error}`);
+          if (!known.some((knownError) => error.message.includes(knownError))) {
+            throw new Error(`Unexpected error:\n${error}`);
+          }
         }
-      }
 
-      try {
-        shescape.escape(arg);
-      } catch (error) {
-        const known = [
-          "Cannot read property 'escape' of undefined",
-          "Cannot read properties of undefined (reading 'escape')",
-        ];
+        try {
+          shescape.escape(arg);
+        } catch (error) {
+          const known = [
+            "Cannot read property 'escape' of undefined",
+            "Cannot read properties of undefined (reading 'escape')",
+            "An empty argument is not allowed",
+          ];
 
-        if (!known.some((knownError) => error.message.includes(knownError))) {
-          throw new Error(`Unexpected error:\n${error}`);
+          if (!known.some((knownError) => error.message.includes(knownError))) {
+            throw new Error(`Unexpected error:\n${error}`);
+          }
         }
-      }
-    }),
+      },
+    ),
   );
 }
 
 export function testShescapeEscapeAll() {
   fc.assert(
     fc.property(
-      arbitrary.escapeTestcase(arbitrary.escapeTestcase.array),
-      ({ args, options }) => {
+      fc.array(arbitrary.shescapeArg()),
+      arbitrary.shescapeOptions(),
+      (args, options) => {
         let shescape;
 
         try {
@@ -70,6 +76,7 @@ export function testShescapeEscapeAll() {
           const known = [
             "Cannot read property 'escapeAll' of undefined",
             "Cannot read properties of undefined (reading 'escapeAll')",
+            "An empty argument is not allowed",
           ];
 
           if (!known.some((knownError) => error.message.includes(knownError))) {
