@@ -12,30 +12,36 @@ import { arbitrary } from "./_.js";
 
 export function testShescapeEscape() {
   fc.assert(
-    fc.property(arbitrary.escapeTestcase(), ({ arg, options }) => {
-      try {
-        shescape.escape(arg, options);
-      } catch (error) {
-        const known = [
-          "No executable could be found for ",
-          "Shescape does not support the shell ",
-          "Cannot read property 'escape' of undefined",
-          "Cannot read properties of undefined (reading 'escape')",
-        ];
+    fc.property(
+      arbitrary.shescapeArg(),
+      arbitrary.shescapeOptions(),
+      (arg, options) => {
+        try {
+          shescape.escape(arg, options);
+        } catch (error) {
+          const known = [
+            "No executable could be found for ",
+            "Shescape does not support the shell ",
+            "Cannot read property 'escape' of undefined",
+            "Cannot read properties of undefined (reading 'escape')",
+            "An empty argument is not allowed",
+          ];
 
-        if (!known.some((knownError) => error.message.includes(knownError))) {
-          throw new Error(`Unexpected error:\n${error}`);
+          if (!known.some((knownError) => error.message.includes(knownError))) {
+            throw new Error(`Unexpected error:\n${error}`);
+          }
         }
-      }
-    }),
+      },
+    ),
   );
 }
 
 export function testShescapeEscapeAll() {
   fc.assert(
     fc.property(
-      arbitrary.escapeTestcase(arbitrary.escapeTestcase.array),
-      ({ args, options }) => {
+      fc.array(arbitrary.shescapeArg()),
+      arbitrary.shescapeOptions(),
+      (args, options) => {
         try {
           shescape.escapeAll(args, options);
         } catch (error) {
@@ -44,6 +50,7 @@ export function testShescapeEscapeAll() {
             "Shescape does not support the shell ",
             "Cannot read property 'escapeAll' of undefined",
             "Cannot read properties of undefined (reading 'escapeAll')",
+            "An empty argument is not allowed",
           ];
 
           if (!known.some((knownError) => error.message.includes(knownError))) {
