@@ -16,11 +16,8 @@ suite("valid inputs", () => {
   test("return value", () => {
     fc.assert(
       fc.property(
-        fc.array(arbitrary.shescapeArg()),
-        arbitrary
-          .shescapeOptions()
-          .filter((options) => options?.shell !== false),
-        (args, options) => {
+        arbitrary.quoteTestcase(arbitrary.quoteTestcase.array),
+        ({ args, options }) => {
           let shescape;
           try {
             shescape = new Shescape(options);
@@ -41,11 +38,8 @@ suite("valid inputs", () => {
   test("return length", () => {
     fc.assert(
       fc.property(
-        fc.array(arbitrary.shescapeArg()),
-        arbitrary
-          .shescapeOptions()
-          .filter((options) => options?.shell !== false),
-        (args, options) => {
+        arbitrary.quoteTestcase(arbitrary.quoteTestcase.array),
+        ({ args, options }) => {
           let shescape;
           try {
             shescape = new Shescape(options);
@@ -63,12 +57,11 @@ suite("valid inputs", () => {
   test("extra arguments", () => {
     fc.assert(
       fc.property(
-        fc.array(arbitrary.shescapeArg()),
-        arbitrary.shescapeArg(),
-        arbitrary
-          .shescapeOptions()
-          .filter((options) => options?.shell !== false),
-        (args, extraArg, options) => {
+        arbitrary.quoteTestcase(
+          arbitrary.quoteTestcase.array,
+          arbitrary.quoteTestcase.extra,
+        ),
+        ({ args, extraArg, options }) => {
           let shescape;
           try {
             shescape = new Shescape(options);
