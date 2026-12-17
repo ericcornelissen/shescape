@@ -12,6 +12,7 @@ import os from "node:os";
 import process from "node:process";
 
 import { compose } from "./internal/compose.js";
+import { throwIfEmpty } from "./internal/filters.js";
 import { parseOptions } from "./internal/options.js";
 import { getHelpersByPlatform } from "./internal/platforms.js";
 import { checkedToString, ensureArray } from "./internal/reflection.js";
@@ -85,14 +86,7 @@ export class Shescape {
       const escapeFn = shell.getEscapeFunction();
       const escape = compose({ escapeFn, flagFn });
       if (rejectEmpty) {
-        this.#escape = (arg) => {
-          const escaped = escape(arg);
-          if (escaped === "") {
-            throw new Error("An empty argument is not allowed");
-          }
-
-          return escaped;
-        };
+        this.#escape = (arg) => throwIfEmpty(escape(arg));
       } else {
         this.#escape = escape;
       }
