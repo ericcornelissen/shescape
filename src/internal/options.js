@@ -19,7 +19,7 @@ export const noShell = Symbol();
  *
  * @param {object} args The arguments for this function.
  * @param {object} args.options The options for escaping.
- * @returns {object} The parsed option.
+ * @returns {boolean} The parsed option.
  */
 function parseFlagProtection({ options }) {
   const flagProtection = hasOwn(options, "flagProtection")

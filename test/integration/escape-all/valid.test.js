@@ -22,7 +22,7 @@ suite("valid inputs", () => {
           try {
             shescape = new Shescape(options);
           } catch {
-            return;
+            fc.pre(false);
           }
 
           const result = shescape.escapeAll(args);
@@ -44,7 +44,7 @@ suite("valid inputs", () => {
           try {
             shescape = new Shescape(options);
           } catch {
-            return;
+            fc.pre(false);
           }
 
           const result = shescape.escapeAll(args);
@@ -66,7 +66,7 @@ suite("valid inputs", () => {
           try {
             shescape = new Shescape(options);
           } catch {
-            return;
+            fc.pre(false);
           }
 
           const r1 = shescape.escapeAll(args);
@@ -76,30 +76,6 @@ suite("valid inputs", () => {
 
           const r3 = shescape.escapeAll([extraArg, ...args]);
           assert.deepEqual(r3, [shescape.escape(extraArg), ...r1]);
-        },
-      ),
-    );
-  });
-
-  test("non-array input", () => {
-    fc.assert(
-      fc.property(
-        arbitrary.shescapeArg(),
-        arbitrary.shescapeOptions(),
-        (arg, options) => {
-          let shescape;
-          try {
-            shescape = new Shescape(options);
-          } catch {
-            return;
-          }
-
-          assert.throws(
-            () => {
-              shescape.escapeAll(arg);
-            },
-            { name: "TypeError" },
-          );
         },
       ),
     );

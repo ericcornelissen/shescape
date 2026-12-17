@@ -20,7 +20,7 @@ suite("invalid inputs", () => {
         try {
           shescape = new Shescape(options);
         } catch {
-          return;
+          fc.pre(false);
         }
 
         for (const { value } of constants.illegalArguments) {

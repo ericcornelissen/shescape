@@ -11,7 +11,7 @@
 export interface ShescapeOptions {
   /**
    * Whether or not to protect against flag and option (such as `--verbose`)
-   * injection
+   * injection.
    *
    * @default true
    * @since 2.0.0
