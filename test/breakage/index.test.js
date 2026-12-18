@@ -46,8 +46,6 @@ suite("index.js", () => {
           options: arbitrary.shescapeOptions(),
         }),
         ({ arg, options }) => {
-          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
-
           let shescape, previouscape;
           let result, previousResult;
           let errored, previousErrored;
@@ -81,8 +79,6 @@ suite("index.js", () => {
           options: arbitrary.shescapeOptions(),
         }),
         ({ args, options }) => {
-          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
-
           let shescape, previouscape;
           let result, previousResult;
           let errored, previousErrored;
