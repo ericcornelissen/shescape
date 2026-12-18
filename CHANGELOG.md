@@ -9,6 +9,10 @@ Versioning].
 
 ## Unreleased
 
+- _No changes yet_
+
+## 3.1.0 (2026-12-18)
+
 - Add option to reject empty strings as a defense in depth. ([#2869])
 
 ## 3.0.3 (2026-12-12)
