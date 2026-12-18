@@ -139,7 +139,6 @@ your changes if applicable:
 
 | What                | Command                      |
 | :------------------ | :--------------------------- |
-| CI workflows        | `npm run check:ci`           |
 | Config files        | `npm run check:config`       |
 | Dependencies        | `npm run check:dependencies` |
 | JavaScript          | `npm run check:js`           |
