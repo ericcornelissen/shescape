@@ -100,8 +100,6 @@ To be able to contribute you need the following tooling:
 - [git];
 - [Node.js] v26.0.0 or higher and [npm] v11.10.0 or higher;
 - (Recommended) a code editor with [EditorConfig] support;
-- (Suggested) [actionlint] (see `.tool-versions` for preferred version);
-- (Suggested) [ShellCheck] (see `.tool-versions` for preferred version);
 
 ### Workflow
 
@@ -692,7 +690,6 @@ AI tools must not be the commit author or listed in a `Co-authored-by` tag.
 
 [`node:assert`]: https://nodejs.org/api/assert.html
 [`node:test`]: https://nodejs.org/api/test.html
-[actionlint]: https://github.com/rhysd/actionlint
 [cc by-sa 4.0]: https://creativecommons.org/licenses/by-sa/4.0/
 [bug report]: https://github.com/ericcornelissen/shescape/issues/new?labels=bug&template=bug_report.md
 [editorconfig]: https://editorconfig.org/
@@ -712,6 +709,5 @@ AI tools must not be the commit author or listed in a `Co-authored-by` tag.
 [open issues]: https://github.com/ericcornelissen/shescape/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee
 [prettier]: https://prettier.io/
 [security policy]: ./SECURITY.md
-[shellcheck]: https://www.shellcheck.net/
 [stryker mutator]: https://stryker-mutator.io/
 [typescript]: https://www.typescriptlang.org/
