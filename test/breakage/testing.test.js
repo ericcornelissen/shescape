@@ -49,8 +49,6 @@ suite("testing.js", () => {
           options: arbitrary.shescapeOptions(),
         }),
         ({ arg, options }) => {
-          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
-
           let stubscape, previoustub;
           let result, previousResult;
           let errored, previousErrored;
@@ -84,8 +82,6 @@ suite("testing.js", () => {
           options: arbitrary.shescapeOptions(),
         }),
         ({ args, options }) => {
-          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
-
           let stubscape, previoustub;
           let result, previousResult;
           let errored, previousErrored;
