@@ -53,7 +53,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.3",
-    "@ericcornelissen/arbitrary-bash": "0.1.2",
+    "@ericcornelissen/arbitrary-bash": "0.2.0",
     "@ericcornelissen/eslint-plugin-top": "3.6.4",
     "@ericcornelissen/lregexp": "1.0.9",
     "@eslint/json": "2.1.1",
@@ -72,7 +72,7 @@
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-unicorn": "81.0.2",
     "eslint-plugin-yml": "3.10.0",
-    "fast-check": "4.11.0",
+    "fast-check": "5.0.1",
     "licensee": "12.0.2",
     "lockfile-lint": "5.1.0",
     "ls-engines": "0.10.1",
