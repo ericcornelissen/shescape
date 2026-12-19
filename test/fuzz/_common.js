@@ -9,7 +9,7 @@ import * as path from "node:path";
 import * as process from "node:process";
 
 import { bash } from "@ericcornelissen/arbitrary-bash";
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 /**
  * Create a fast-check arbitrary that generates shell argument.
