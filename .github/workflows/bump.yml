@@ -61,7 +61,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Update tooling
-        uses: ericcornelissen/tool-versions-update-action/pr@v2.2.4
+        uses: ericcornelissen/tool-versions-update-action/pr@v2.2.6
         with:
           commit-message: Bump {{updated-tools}} from {{updated-old-versions}} to {{updated-new-versions}}
           labels: dependencies
