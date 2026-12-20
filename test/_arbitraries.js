@@ -223,6 +223,7 @@ export const shescapeOptions = () =>
       {
         flagProtection: fc.boolean(),
         rejectEmpty: fc.boolean(),
+        rejectHoles: fc.boolean(),
         shell: fc.oneof(
           fc.boolean(),
           fc.constantFrom(null, undefined),
@@ -266,9 +267,17 @@ export const escapeTestcase = (...config) =>
       if (options?.rejectEmpty) {
         let shescape;
         try {
-          shescape = new Shescape({ ...options, rejectEmpty: false });
+          shescape = new Shescape({
+            ...options,
+            rejectHoles: false,
+            rejectEmpty: false,
+          });
         } catch {
-          shescape = new Stubscape({ ...options, rejectEmpty: false });
+          shescape = new Stubscape({
+            ...options,
+            rejectHoles: false,
+            rejectEmpty: false,
+          });
         }
 
         const result = Array.isArray(value)
@@ -280,6 +289,14 @@ export const escapeTestcase = (...config) =>
 
         if (extraArg !== null && shescape.escape(extraArg) === "") {
           return false;
+        }
+      }
+
+      if (options?.rejectHoles && Array.isArray(value)) {
+        for (let index = 0; index < value.length; index += 1) {
+          if (!Object.hasOwn(value, index)) {
+            return false;
+          }
         }
       }
 
@@ -321,6 +338,17 @@ export const quoteTestcase = (...config) =>
           ? fc.array(shescapeArg())
           : fc.oneof(fc.array(shescapeArg()), fc.sparseArray(shescapeArg()))
         : shescapeArg(),
+    })
+    .filter(({ options, value }) => {
+      if (options?.rejectHoles && Array.isArray(value)) {
+        for (let index = 0; index < value.length; index += 1) {
+          if (!Object.hasOwn(value, index)) {
+            return false;
+          }
+        }
+      }
+
+      return true;
     })
     .map(({ extraArg, options, value }) => ({
       options,

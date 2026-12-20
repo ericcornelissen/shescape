@@ -110,4 +110,28 @@ suite("invalid inputs", () => {
       });
     }
   });
+
+  test("rejectHoles: true", () => {
+    fc.assert(
+      fc.property(
+        fc.sparseArray(arbitrary.shescapeArg(), { minNumElements: 1 }),
+        arbitrary.shescapeOptions(),
+        (args, options) => {
+          let shescape;
+          try {
+            shescape = new Shescape({ ...options, rejectHoles: true });
+          } catch {
+            fc.pre(false);
+          }
+
+          assert.throws(
+            () => {
+              shescape.escapeAll(args);
+            },
+            { name: "TypeError" },
+          );
+        },
+      ),
+    );
+  });
 });
