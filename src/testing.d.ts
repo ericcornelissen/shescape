@@ -34,6 +34,8 @@ export const Failscape: ShescapeType;
  * - Errors on non-stringable inputs.
  * - Errors on non-array inputs where arrays are expected.
  * - Errors when trying to quote when `shell: false`.
+ * - Errors when the escaped string is empty when `rejectEmpty: true`.
+ * - Errors when the array is sparse when `rejectHoles: true`.
  */
 export const Stubscape: ShescapeType;
 
