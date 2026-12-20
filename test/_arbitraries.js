@@ -257,7 +257,9 @@ export const escapeTestcase = (...config) =>
         : fc.constant(null),
       options: shescapeOptions(),
       value: config.includes(escapeTestcase.array)
-        ? fc.array(shescapeArg())
+        ? config.includes(escapeTestcase.extra)
+          ? fc.array(shescapeArg())
+          : fc.oneof(fc.array(shescapeArg()), fc.sparseArray(shescapeArg()))
         : shescapeArg(),
     })
     .filter(({ extraArg, options, value }) => {
@@ -315,7 +317,9 @@ export const quoteTestcase = (...config) =>
         : fc.constant(null),
       options: shescapeOptions().filter((options) => options?.shell !== false),
       value: config.includes(quoteTestcase.array)
-        ? fc.array(shescapeArg())
+        ? config.includes(escapeTestcase.extra)
+          ? fc.array(shescapeArg())
+          : fc.oneof(fc.array(shescapeArg()), fc.sparseArray(shescapeArg()))
         : shescapeArg(),
     })
     .map(({ extraArg, options, value }) => ({
