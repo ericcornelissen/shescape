@@ -23,20 +23,17 @@ suite("ensureNotSparse", () => {
 
   test("sparse arrays", async () => {
     await fc.assert(
-      fc.property(
-        arbitrary.sparseArray(fc.anything(), { minNumElements: 1 }),
-        (value) => {
-          assert.throws(
-            () => {
-              ensureNotSparse(value);
-            },
-            {
-              name: "TypeError",
-              message: "Shescape requires argument lists to not contain holes",
-            },
-          );
-        },
-      ),
+      fc.property(arbitrary.sparseArray(fc.anything()), (value) => {
+        assert.throws(
+          () => {
+            ensureNotSparse(value);
+          },
+          {
+            name: "TypeError",
+            message: "Shescape requires argument lists to not contain holes",
+          },
+        );
+      }),
     );
   });
 });

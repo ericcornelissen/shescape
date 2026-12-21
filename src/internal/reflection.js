@@ -116,7 +116,7 @@ export function ensureArray(value) {
 /**
  * Ensures an array is not sparse.
  *
- * This function assumes the value is an arrya.
+ * This function assumes the value is an array.
  *
  * @param {unknown[]} value The array of interest.
  * @throws {TypeError} The `value` is a sparse array.

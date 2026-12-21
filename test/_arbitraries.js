@@ -238,7 +238,7 @@ export const shescapeOptions = () =>
   );
 
 /**
- * The sparseArray arbitrary generates (only) sparse arrays with values from a
+ * The sparseArray arbitrary generates (only) sparse arrays with values from the
  * provided arbitrary.
  *
  * @param {fc.Arbitrary} arbitrary An arbitrary for the contents of the array.
@@ -288,14 +288,14 @@ export const escapeTestcase = (...config) =>
         try {
           shescape = new Shescape({
             ...options,
-            rejectHoles: false,
             rejectEmpty: false,
+            rejectHoles: false,
           });
         } catch {
           shescape = new Stubscape({
             ...options,
-            rejectHoles: false,
             rejectEmpty: false,
+            rejectHoles: false,
           });
         }
 
