@@ -51,9 +51,11 @@ export function escape(arg, options) {
  * @param {object} [options] The options for escaping.
  * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
  * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
+ * @param {boolean} [options.rejectHoles=false] Are sparse arrays rejected.
  * @param {boolean | string} [options.shell=true] The shell to escape for.
  * @returns {string[]} The escaped arguments.
  * @throws {TypeError} The arguments are not an array.
+ * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
  * @throws {TypeError} One of the arguments is not stringable.
  * @throws {Error} The shell is not supported or could not be found.
  * @since 2.1.0
@@ -110,9 +112,11 @@ export function quote(arg, options) {
  * @param {string[]} args The arguments to quote and escape.
  * @param {object} [options] The options for escaping.
  * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
+ * @param {boolean} [options.rejectHoles=false] Are sparse arrays rejected.
  * @param {boolean | string} [options.shell=true] The shell to escape for.
  * @returns {string[]} The quoted and escaped arguments.
  * @throws {TypeError} The arguments are not an array.
+ * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
  * @throws {TypeError} One of the arguments is not stringable.
  * @throws {Error} The shell is not supported or could not be found.
  * @throws {Error} Quoting is not supported with `shell: false`.
