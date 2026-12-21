@@ -12,6 +12,14 @@
 const typeErrorArray = "Shescape requires argument lists to be an array";
 
 /**
+ * The error message for sparse array values.
+ *
+ * @constant
+ * @type {string}
+ */
+const typeErrorSparse = "Shescape requires argument lists to not contain holes";
+
+/**
  * The error message for non-stringable values.
  *
  * @constant
@@ -102,6 +110,22 @@ export function checkedToString(value) {
 export function ensureArray(value) {
   if (!isArray(value)) {
     throw new TypeError(typeErrorArray);
+  }
+}
+
+/**
+ * Ensures an array is not sparse.
+ *
+ * This function assumes the value is an arrya.
+ *
+ * @param {unknown[]} value The array of interest.
+ * @throws {TypeError} The `value` is a sparse array.
+ */
+export function ensureNotSparse(value) {
+  for (let index = 0; index < value.length; index += 1) {
+    if (!hasOwn(value, index)) {
+      throw new TypeError(typeErrorSparse);
+    }
   }
 }
 

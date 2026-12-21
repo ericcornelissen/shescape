@@ -14,7 +14,11 @@ import process from "node:process";
 import { compose } from "./internal/compose.js";
 import { parseOptions } from "./internal/options.js";
 import { getHelpersByPlatform } from "./internal/platforms.js";
-import { checkedToString, ensureArray } from "./internal/reflection.js";
+import {
+  checkedToString,
+  ensureArray,
+  ensureNotSparse,
+} from "./internal/reflection.js";
 
 /**
  * A class to escape user-controlled inputs to shell commands to prevent shell
@@ -58,6 +62,7 @@ import { checkedToString, ensureArray } from "./internal/reflection.js";
 export class Shescape {
   #escape;
   #quote;
+  #rejectHoles;
 
   /**
    * Create a new {@link Shescape} instance.
@@ -77,7 +82,9 @@ export class Shescape {
     });
 
     options = parseOptions({ env: process.env, options }, platform);
-    const { flagProtection, rejectEmpty, shellName } = options;
+    const { flagProtection, rejectEmpty, rejectHoles, shellName } = options;
+
+    this.#rejectHoles = rejectHoles;
 
     const shell = platform.getShellHelpers(shellName);
     const flagFn = flagProtection ? platform.getFlagFunction() : undefined;
@@ -138,6 +145,11 @@ export class Shescape {
    */
   escapeAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.escape(arg));
   }
 
@@ -175,6 +187,11 @@ export class Shescape {
    */
   quoteAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.quote(arg));
   }
 }

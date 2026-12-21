@@ -3,7 +3,11 @@
  * @license MPL-2.0
  */
 
-import { checkedToString, ensureArray } from "./internal/reflection.js";
+import {
+  checkedToString,
+  ensureArray,
+  ensureNotSparse,
+} from "./internal/reflection.js";
 
 /**
  * A list of example shell injection strings to test whether or not a function
@@ -92,6 +96,7 @@ export class Failscape {
  */
 export class Stubscape {
   #rejectEmpty;
+  #rejectHoles;
 
   /**
    * Create a new {@link Stubscape} instance.
@@ -104,6 +109,7 @@ export class Stubscape {
    */
   constructor(options = {}) {
     this.#rejectEmpty = Boolean(options.rejectEmpty);
+    this.#rejectHoles = Boolean(options.rejectHoles);
     this.shell = options.shell;
   }
 
@@ -139,6 +145,11 @@ export class Stubscape {
    */
   escapeAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.escape(arg));
   }
 
@@ -173,6 +184,11 @@ export class Stubscape {
    */
   quoteAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.quote(arg));
   }
 }
