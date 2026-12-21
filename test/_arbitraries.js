@@ -238,6 +238,25 @@ export const shescapeOptions = () =>
   );
 
 /**
+ * The sparseArray arbitrary generates (only) sparse arrays with values from a
+ * provided arbitrary.
+ *
+ * @param {fc.Arbitrary} arbitrary An arbitrary for the contents of the array.
+ * @returns {unknown[]} Arbitrary valid Shescape options.
+ */
+export const sparseArray = (arbitrary) =>
+  fc.array(fc.array(arbitrary), { minLength: 2 }).map((arrays) => {
+    const result = [];
+    for (const array of arrays) {
+      result.push(...array);
+      result.length += 1; // Add a hole
+    }
+    result.length -= 1; // Remove trailing hole
+
+    return result;
+  });
+
+/**
  * The escapeTestcase arbitrary generates valid (`options`, `arg`), (`options`,
  * `args`) or (`options`, `arg`, `extra`) tuples for Shescape' escaping APIs
  * depending on the provided options.
@@ -260,7 +279,7 @@ export const escapeTestcase = (...config) =>
       value: config.includes(escapeTestcase.array)
         ? config.includes(escapeTestcase.extra)
           ? fc.array(shescapeArg())
-          : fc.oneof(fc.array(shescapeArg()), fc.sparseArray(shescapeArg()))
+          : fc.oneof(fc.array(shescapeArg()), sparseArray(shescapeArg()))
         : shescapeArg(),
     })
     .filter(({ extraArg, options, value }) => {
@@ -336,7 +355,7 @@ export const quoteTestcase = (...config) =>
       value: config.includes(quoteTestcase.array)
         ? config.includes(escapeTestcase.extra)
           ? fc.array(shescapeArg())
-          : fc.oneof(fc.array(shescapeArg()), fc.sparseArray(shescapeArg()))
+          : fc.oneof(fc.array(shescapeArg()), sparseArray(shescapeArg()))
         : shescapeArg(),
     })
     .filter(({ options, value }) => {

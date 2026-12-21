@@ -80,7 +80,7 @@ suite("invalid inputs", () => {
   test("rejectHoles: true", async () => {
     await fc.assert(
       fc.property(
-        fc.sparseArray(arbitrary.shescapeArg(), { minNumElements: 1 }),
+        arbitrary.sparseArray(arbitrary.shescapeArg()),
         arbitrary.shescapeOptions(),
         (args, options) => {
           let shescape;

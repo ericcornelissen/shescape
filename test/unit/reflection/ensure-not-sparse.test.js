@@ -8,6 +8,8 @@ import { suite, test } from "node:test";
 
 import * as fc from "fast-check";
 
+import { arbitrary } from "./_.js";
+
 import { ensureNotSparse } from "../../../src/internal/reflection.js";
 
 suite("ensureNotSparse", () => {
@@ -22,7 +24,7 @@ suite("ensureNotSparse", () => {
   test("sparse arrays", async () => {
     await fc.assert(
       fc.property(
-        fc.sparseArray(fc.anything(), { minNumElements: 1 }),
+        arbitrary.sparseArray(fc.anything(), { minNumElements: 1 }),
         (value) => {
           assert.throws(
             () => {
