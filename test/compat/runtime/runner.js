@@ -16,18 +16,18 @@ import * as index from "./index.test.js";
 import * as stateless from "./stateless.test.js";
 import * as testing from "./testing.test.js";
 
-index.testShescapeEscape();
-index.testShescapeEscapeAll();
-index.testShescapeQuote();
-index.testShescapeQuoteAll();
+await index.testShescapeEscape();
+await index.testShescapeEscapeAll();
+await index.testShescapeQuote();
+await index.testShescapeQuoteAll();
 
-stateless.testShescapeEscape();
-stateless.testShescapeEscapeAll();
-stateless.testShescapeQuote();
-stateless.testShescapeQuoteAll();
+await stateless.testShescapeEscape();
+await stateless.testShescapeEscapeAll();
+await stateless.testShescapeQuote();
+await stateless.testShescapeQuoteAll();
 
-testing.testStubscapeEscape();
-testing.testStubscapeEscapeAll();
-testing.testStubscapeQuote();
-testing.testStubscapeQuoteAll();
-testing.testThrowscapeConstructor();
+await testing.testStubscapeEscape();
+await testing.testStubscapeEscapeAll();
+await testing.testStubscapeQuote();
+await testing.testStubscapeQuoteAll();
+await testing.testThrowscapeConstructor();

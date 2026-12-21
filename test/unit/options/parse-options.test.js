@@ -30,8 +30,8 @@ suite("parseOptions", () => {
     deps.isShellSupported.returns(true);
   });
 
-  test("flag protection not specified", () => {
-    fc.assert(
+  test("flag protection not specified", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), (args) => {
         delete args.options.flagProtection;
 
@@ -41,8 +41,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("flag protection set to true", () => {
-    fc.assert(
+  test("flag protection set to true", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), (args) => {
         args.options.flagProtection = true;
 
@@ -52,8 +52,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("flag protection set to false", () => {
-    fc.assert(
+  test("flag protection set to false", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), (args) => {
         args.options.flagProtection = false;
 
@@ -63,8 +63,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("flag protection is not inherited", () => {
-    fc.assert(
+  test("flag protection is not inherited", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), fc.boolean(), (args, inherited) => {
         delete args.options.flagProtection;
 
@@ -79,8 +79,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("reject empty not specified", () => {
-    fc.assert(
+  test("reject empty not specified", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), (args) => {
         delete args.options.rejectEmpty;
 
@@ -90,8 +90,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("reject empty set to true", () => {
-    fc.assert(
+  test("reject empty set to true", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), (args) => {
         args.options.rejectEmpty = true;
 
@@ -101,8 +101,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("reject empty set to false", () => {
-    fc.assert(
+  test("reject empty set to false", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), (args) => {
         args.options.rejectEmpty = false;
 
@@ -112,8 +112,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("reject empty is not inherited", () => {
-    fc.assert(
+  test("reject empty is not inherited", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), fc.boolean(), (args, inherited) => {
         delete args.options.rejectEmpty;
 
@@ -128,8 +128,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is false", () => {
-    fc.assert(
+  test("shell is false", async () => {
+    await fc.assert(
       fc.property(
         arbitraryInput(),
         fc.constantFrom(false),
@@ -145,8 +145,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is omitted", () => {
-    fc.assert(
+  test("shell is omitted", async () => {
+    await fc.assert(
       fc.property(
         arbitraryInput(),
         fc.string(),
@@ -176,8 +176,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is nil", () => {
-    fc.assert(
+  test("shell is nil", async () => {
+    await fc.assert(
       fc.property(
         arbitraryInput(),
         fc.constantFrom(null, undefined),
@@ -208,8 +208,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is truthy", () => {
-    fc.assert(
+  test("shell is truthy", async () => {
+    await fc.assert(
       fc.property(
         arbitraryInput(),
         fc.constantFrom(true),
@@ -240,8 +240,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is specified", () => {
-    fc.assert(
+  test("shell is specified", async () => {
+    await fc.assert(
       fc.property(
         arbitraryInput(),
         fc.string(),
@@ -268,8 +268,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is not inherited", () => {
-    fc.assert(
+  test("shell is not inherited", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), fc.string(), (args, inheritedShell) => {
         deps.getShellName.resetHistory();
 
@@ -289,8 +289,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is supported", () => {
-    fc.assert(
+  test("shell is supported", async () => {
+    await fc.assert(
       fc.property(arbitraryInput(), (args) => {
         deps.isShellSupported.resetHistory();
         deps.isShellSupported.returns(true);
@@ -303,8 +303,8 @@ suite("parseOptions", () => {
     );
   });
 
-  test("shell is unsupported", () => {
-    fc.assert(
+  test("shell is unsupported", async () => {
+    await fc.assert(
       fc.property(
         arbitraryInput(),
         fc.oneof(fc.string(), fc.constantFrom(true, null, undefined)),

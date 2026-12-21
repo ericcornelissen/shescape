@@ -11,8 +11,8 @@ import * as fc from "fast-check";
 import { hasOwn } from "../../../src/internal/reflection.js";
 
 suite("hasOwn", () => {
-  test("not present", () => {
-    fc.assert(
+  test("not present", async () => {
+    await fc.assert(
       fc.property(fc.object(), fc.string(), (object, property) => {
         delete object[property];
 
@@ -23,8 +23,8 @@ suite("hasOwn", () => {
     );
   });
 
-  test("present", () => {
-    fc.assert(
+  test("present", async () => {
+    await fc.assert(
       fc.property(
         fc.object(),
         fc.string(),
@@ -40,8 +40,8 @@ suite("hasOwn", () => {
     );
   });
 
-  test("polluted", () => {
-    fc.assert(
+  test("polluted", async () => {
+    await fc.assert(
       fc.property(
         fc.object(),
         fc.string(),

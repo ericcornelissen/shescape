@@ -28,8 +28,8 @@ const shells = [
 ];
 
 suite("windows", () => {
-  test("the default shell when %COMSPEC% is defined", () => {
-    fc.assert(
+  test("the default shell when %COMSPEC% is defined", async () => {
+    await fc.assert(
       fc.property(arbitrary.env(), arbitrary.windowsPath(), (env, ComSpec) => {
         env.ComSpec = ComSpec;
 
@@ -39,8 +39,8 @@ suite("windows", () => {
     );
   });
 
-  test("the default shell when %COMSPEC% is an empty string", () => {
-    fc.assert(
+  test("the default shell when %COMSPEC% is an empty string", async () => {
+    await fc.assert(
       fc.property(arbitrary.env(), (env) => {
         env.ComSpec = "";
 
@@ -50,8 +50,8 @@ suite("windows", () => {
     );
   });
 
-  test("the default shell when %COMSPEC% is not defined", () => {
-    fc.assert(
+  test("the default shell when %COMSPEC% is not defined", async () => {
+    await fc.assert(
       fc.property(arbitrary.env(), (env) => {
         delete env.ComSpec;
 
@@ -61,8 +61,8 @@ suite("windows", () => {
     );
   });
 
-  test("the default shell when %COMSPEC% is polluted", () => {
-    fc.assert(
+  test("the default shell when %COMSPEC% is polluted", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.env({ keys: ["ComSpec"] }),
         fc.string(),
@@ -95,8 +95,8 @@ suite("windows", () => {
     });
   }
 
-  test("shell helper functions for unsupported shell", () => {
-    fc.assert(
+  test("shell helper functions for unsupported shell", async () => {
+    await fc.assert(
       fc.property(arbitrary.unsupportedWindowsShell(), (shellName) => {
         const result = win.getShellHelpers(shellName);
         assert.equal(result, undefined);
@@ -104,8 +104,8 @@ suite("windows", () => {
     );
   });
 
-  test("get shell name for supported shell", () => {
-    fc.assert(
+  test("get shell name for supported shell", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.env(),
         arbitrary.windowsPath(),
@@ -128,8 +128,8 @@ suite("windows", () => {
     );
   });
 
-  test("get shell name for unsupported shell", () => {
-    fc.assert(
+  test("get shell name for unsupported shell", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.env(),
         arbitrary.windowsPath(),
@@ -148,8 +148,8 @@ suite("windows", () => {
     );
   });
 
-  test("resolving the shell", () => {
-    fc.assert(
+  test("resolving the shell", async () => {
+    await fc.assert(
       fc.property(arbitrary.env(), fc.string(), (env, shell) => {
         const resolveExecutable = sinon.stub();
         resolveExecutable.returns("foobar");
@@ -183,8 +183,8 @@ suite("windows", () => {
     });
   }
 
-  test("is shell supported for unsupported shell", () => {
-    fc.assert(
+  test("is shell supported for unsupported shell", async () => {
+    await fc.assert(
       fc.property(arbitrary.unsupportedWindowsShell(), (shellName) => {
         const result = win.isShellSupported(shellName);
         assert.equal(result, false);
@@ -192,8 +192,8 @@ suite("windows", () => {
     );
   });
 
-  test("flag protection function return type", () => {
-    fc.assert(
+  test("flag protection function return type", async () => {
+    await fc.assert(
       fc.property(fc.string(), (arg) => {
         const flagProtect = win.getFlagFunction();
         const result = flagProtect(arg);
@@ -203,8 +203,8 @@ suite("windows", () => {
     );
   });
 
-  test("flag protection function is stateless", () => {
-    fc.assert(
+  test("flag protection function is stateless", async () => {
+    await fc.assert(
       fc.property(fc.string(), (arg) => {
         const flagProtect = win.getFlagFunction();
         const result1 = flagProtect(arg);
@@ -214,8 +214,8 @@ suite("windows", () => {
     );
   });
 
-  test("flag protection performance", () => {
-    fc.assert(
+  test("flag protection performance", async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(
           fc.string({ size: "xlarge" }),
@@ -248,8 +248,8 @@ suite("windows", () => {
     );
   });
 
-  test("flag protection result", () => {
-    fc.assert(
+  test("flag protection result", async () => {
+    await fc.assert(
       fc.property(
         fc.stringMatching(/^[-/]+$/),
         fc.string().filter((value) => !/^[-/]/.test(value)),

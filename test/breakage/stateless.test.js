@@ -14,8 +14,8 @@ import * as previouscape from "shescape-previous/stateless";
 import { arbitrary } from "./_.js";
 
 suite("stateless.js", () => {
-  test("shescape.escape", () => {
-    fc.assert(
+  test("shescape.escape", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           arg: fc.anything(),
@@ -44,8 +44,8 @@ suite("stateless.js", () => {
     );
   });
 
-  test("shescape.escapeAll", () => {
-    fc.assert(
+  test("shescape.escapeAll", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           args: fc.oneof(fc.anything(), fc.array(fc.anything())),
@@ -74,8 +74,8 @@ suite("stateless.js", () => {
     );
   });
 
-  test("shescape.quote", () => {
-    fc.assert(
+  test("shescape.quote", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           arg: fc.anything(),
@@ -104,8 +104,8 @@ suite("stateless.js", () => {
     );
   });
 
-  test("shescape.quoteAll", () => {
-    fc.assert(
+  test("shescape.quoteAll", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           args: fc.oneof(fc.anything(), fc.array(fc.anything())),

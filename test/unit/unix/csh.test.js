@@ -15,8 +15,8 @@ import * as csh from "../../../src/internal/unix/csh.js";
 const textEncoder = new TextEncoder();
 
 suite("csh", () => {
-  test("characters with 0xA0 when utf encoded", () => {
-    fc.assert(
+  test("characters with 0xA0 when utf encoded", async () => {
+    await fc.assert(
       fc.property(
         fc
           .string()

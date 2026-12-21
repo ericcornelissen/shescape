@@ -13,8 +13,8 @@ import { Shescape } from "shescape";
 import { arbitrary } from "../_.js";
 
 suite("valid inputs", () => {
-  test("return value", () => {
-    fc.assert(
+  test("return value", async () => {
+    await fc.assert(
       fc.property(arbitrary.quoteTestcase(), ({ arg, options }) => {
         let shescape;
         try {

@@ -11,8 +11,8 @@ import * as fc from "fast-check";
 import { isArray } from "../../../src/internal/reflection.js";
 
 suite("isArray", () => {
-  test("arrays", () => {
-    fc.assert(
+  test("arrays", async () => {
+    await fc.assert(
       fc.property(fc.array(fc.anything()), (value) => {
         const result = isArray(value);
         assert.equal(result, true);
@@ -20,8 +20,8 @@ suite("isArray", () => {
     );
   });
 
-  test("non-arrays", () => {
-    fc.assert(
+  test("non-arrays", async () => {
+    await fc.assert(
       fc.property(
         fc.anything().filter((value) => !Array.isArray(value)),
         (value) => {
