@@ -163,11 +163,12 @@ export class Stubscape {
    * @since 2.1.0
    */
   quote(arg) {
-    if (this.shell === false) {
-      throw new Error("Shell may not be false");
+    const result = checkedToString(arg);
+    if (this.shell !== false) {
+      return result;
     }
 
-    return checkedToString(arg);
+    throw new Error("Quoting is not supported when no shell is used");
   }
 
   /**
