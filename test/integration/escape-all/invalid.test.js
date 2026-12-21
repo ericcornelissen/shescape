@@ -111,8 +111,8 @@ suite("invalid inputs", () => {
     }
   });
 
-  test("rejectHoles: true", () => {
-    fc.assert(
+  test("rejectHoles: true", async () => {
+    await fc.assert(
       fc.property(
         fc.sparseArray(arbitrary.shescapeArg(), { minNumElements: 1 }),
         arbitrary.shescapeOptions(),
