@@ -59,7 +59,7 @@ jobs:
           PACKAGE_DIR: ${{ runner.temp }}
         run: |
           TARGET_DIR=$(mktemp -d)
-          tar -xzf "${PACKAGE_DIR}/shescape-*.tgz" -C "${TARGET_DIR}"
+          tar -xzf "${PACKAGE_DIR}"/shescape-*.tgz -C "${TARGET_DIR}"
           npx secretlint "${TARGET_DIR}"
       - name: Upload npm package
         if: steps.version.outputs.released == 'false'
