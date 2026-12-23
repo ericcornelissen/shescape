@@ -75,6 +75,7 @@ jobs:
             -o /tmp/published.tgz
       - name: Rebuild artifact
         run: |
+          rm src/index.js
           npm run package
           npm pack
           mv ./shescape-*.tgz /tmp/rebuild.tgz
