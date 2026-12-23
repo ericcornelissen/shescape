@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - main
-      - release-scan-secrets
 
 permissions: read-all
 
@@ -47,20 +46,19 @@ jobs:
             } >>"${GITHUB_OUTPUT}"
           fi
       - name: Build npm package
-        if: steps.version.outputs.released == 'false' || github.ref_name == 'release-scan-secrets'
+        if: steps.version.outputs.released == 'false'
         env:
           PACKAGE_DIR: ${{ runner.temp }}
         run: |
           npm run package
           npm pack --pack-destination "${PACKAGE_DIR}"
       - name: Check release artifact for secrets
-        if: steps.version.outputs.released == 'false' || github.ref_name == 'release-scan-secrets'
+        if: steps.version.outputs.released == 'false'
         env:
           PACKAGE_DIR: ${{ runner.temp }}
         run: |
           TARGET_DIR=$(mktemp -d)
           tar -xzf "${PACKAGE_DIR}"/shescape-*.tgz -C "${TARGET_DIR}"
-          echo ${{ github.token }} >> "${TARGET_DIR}/secret"
           npx secretlint "${TARGET_DIR}"
       - name: Upload npm package
         if: steps.version.outputs.released == 'false'
