@@ -128,6 +128,55 @@ suite("parseOptions", () => {
     );
   });
 
+  test("reject holes not specified", async () => {
+    await fc.assert(
+      fc.property(arbitraryInput(), (args) => {
+        delete args.options.rejectHoles;
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectHoles, false);
+      }),
+    );
+  });
+
+  test("reject holes set to true", async () => {
+    await fc.assert(
+      fc.property(arbitraryInput(), (args) => {
+        args.options.rejectHoles = true;
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectHoles, true);
+      }),
+    );
+  });
+
+  test("reject holes set to false", async () => {
+    await fc.assert(
+      fc.property(arbitraryInput(), (args) => {
+        args.options.rejectHoles = false;
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectHoles, false);
+      }),
+    );
+  });
+
+  test("reject holes is not inherited", async () => {
+    await fc.assert(
+      fc.property(arbitraryInput(), fc.boolean(), (args, inherited) => {
+        delete args.options.rejectHoles;
+
+        args.options = Object.assign(
+          Object.create({ rejectHoles: inherited }),
+          args.options,
+        );
+
+        const result = parseOptions(args, deps);
+        assert.equal(result.rejectHoles, false);
+      }),
+    );
+  });
+
   test("shell is false", async () => {
     await fc.assert(
       fc.property(

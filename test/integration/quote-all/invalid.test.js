@@ -76,4 +76,28 @@ suite("invalid inputs", () => {
       }),
     );
   });
+
+  test("rejectHoles: true", async () => {
+    await fc.assert(
+      fc.property(
+        arbitrary.sparseArray(arbitrary.shescapeArg()),
+        arbitrary.shescapeOptions(),
+        (args, options) => {
+          let shescape;
+          try {
+            shescape = new Shescape({ ...options, rejectHoles: true });
+          } catch {
+            fc.pre(false);
+          }
+
+          assert.throws(
+            () => {
+              shescape.quoteAll(args);
+            },
+            { name: "TypeError" },
+          );
+        },
+      ),
+    );
+  });
 });

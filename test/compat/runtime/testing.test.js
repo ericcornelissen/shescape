@@ -83,7 +83,9 @@ export async function testStubscapeQuote() {
         try {
           stubscape.quote(arg);
         } catch (error) {
-          const knownErrors = ["Shell may not be false"];
+          const knownErrors = [
+            "Quoting is not supported when no shell is used",
+          ];
 
           if (!knownErrors.includes(error.message)) {
             throw new Error(`Unexpected error:\n${error}`);
@@ -111,7 +113,9 @@ export async function testStubscapeQuoteAll() {
         try {
           stubscape.quoteAll(args);
         } catch (error) {
-          const knownErrors = ["Shell may not be false"];
+          const knownErrors = [
+            "Quoting is not supported when no shell is used",
+          ];
 
           if (!knownErrors.includes(error.message)) {
             throw new Error(`Unexpected error:\n${error}`);

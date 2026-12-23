@@ -33,6 +33,17 @@ export interface ShescapeOptions {
   readonly rejectEmpty?: boolean;
 
   /**
+   * Whether or not to reject holes in argument lists (also known as sparse
+   * arrays). Enabling this option is recommended.
+   *
+   * This option does not affect the `escape` and `quote` APIs.
+   *
+   * @default false
+   * @since 3.2.0
+   */
+  readonly rejectHoles?: boolean;
+
+  /**
    * The shell to escape for. `false` means no shell, `true` means the default
    * system shell, and any non-empty string configures a particular shell.
    *
@@ -88,6 +99,7 @@ export class Shescape {
    * @param {object} [options] The escape options.
    * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
    * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
+   * @param {boolean} [options.rejectHoles=false] Are sparse arrays rejected.
    * @param {boolean | string} [options.shell=true] The shell to escape for.
    * @throws {Error} The shell is not supported or could not be found.
    * @since 2.0.0
@@ -109,6 +121,7 @@ export class Shescape {
    *
    * @param {string[]} args The arguments to escape.
    * @returns {string[]} The escaped arguments.
+   * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
    * @since 2.0.0
    */
   escapeAll(args: string[]): string[];
@@ -131,6 +144,7 @@ export class Shescape {
    *
    * @param {string[]} args The arguments to quote and escape.
    * @returns {string[]} The quoted and escaped arguments.
+   * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
    * @throws {Error} Quoting is not supported with `shell: false`.
    * @since 2.0.0
    */

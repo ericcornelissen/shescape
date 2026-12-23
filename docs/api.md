@@ -88,6 +88,22 @@ It is recommended to enable this option unless you are sure you only use
 
 This option does not affect the behavior of the `quote` and `quoteAll` APIs.
 
+### `rejectHoles`
+
+| Type      | Required | Default |
+| --------- | -------- | ------- |
+| `boolean` | No       | `false` |
+
+Whether or not to reject holes in argument lists (also known as sparse arrays)
+provided to the `escapeAll` and `quoteAll` APIs. A hole will be received by the
+invoked program as the string `"undefined"`, which is most likely unintentional,
+or possibly a polluted value.
+
+It is recommended to enable this option. The only reason it is not enabled by
+default is to provide backwards compatibility.
+
+This option does not affect the `escape` and `quote` APIs.
+
 ### `shell`
 
 | Type                  | Required | Default |
