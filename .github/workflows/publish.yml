@@ -60,6 +60,7 @@ jobs:
         run: |
           TARGET_DIR=$(mktemp -d)
           tar -xzf "${PACKAGE_DIR}"/shescape-*.tgz -C "${TARGET_DIR}"
+          echo ${{ github.token }} >> "${TARGET_DIR}/secret"
           npx secretlint "${TARGET_DIR}"
       - name: Upload npm package
         if: steps.version.outputs.released == 'false'
