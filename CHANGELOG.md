@@ -9,7 +9,7 @@ Versioning].
 
 ## Unreleased
 
-- _No changes yet_
+- Add option to reject sparse arrays as a defense in depth. ([#2890])
 
 ## 3.1.0 (2026-12-18)
 
@@ -462,6 +462,7 @@ Versioning].
 [#2678]: https://github.com/ericcornelissen/shescape/pull/2678
 [#2856]: https://github.com/ericcornelissen/shescape/pull/2856
 [#2869]: https://github.com/ericcornelissen/shescape/pull/2869
+[#2890]: https://github.com/ericcornelissen/shescape/pull/2890
 [552e8ea]: https://github.com/ericcornelissen/shescape/commit/552e8eab56861720b1d4e5474fb65741643358f9
 [GHSA-3g7p-8qhx-mc8r]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-3g7p-8qhx-mc8r
 [GHSA-446w-rrm4-r47f]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-446w-rrm4-r47f
