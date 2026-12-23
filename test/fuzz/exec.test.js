@@ -23,7 +23,7 @@ test("fuzz", async () => {
   assert.notEqual(shell, false, "Fuzzing exec requires a shell");
 
   await fc.assert(
-    fc.asyncProperty(common.arbitaryArg(), async (arg) => {
+    fc.property(common.arbitaryArg(), async (arg) => {
       common.heartbeat();
 
       try {
