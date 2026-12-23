@@ -14,8 +14,6 @@ jobs:
       released: ${{ steps.version.outputs.released }}
       release_notes: ${{ steps.version.outputs.release_notes }}
       version: ${{ steps.version.outputs.version }}
-    env:
-      PACKAGE_DIR: ${{ runner.temp }}
     steps:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
@@ -49,11 +47,15 @@ jobs:
           fi
       - name: Build npm package
         if: steps.version.outputs.released == 'false'
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}
         run: |
           npm run package
           npm pack --pack-destination "${PACKAGE_DIR}"
       - name: Check release artifact for secrets
         if: steps.version.outputs.released == 'false'
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}
         run: |
           TARGET_DIR=$(mktemp -d)
           tar -xzf "${PACKAGE_DIR}/shescape-*.tgz" -C "${TARGET_DIR}"
