@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - release-scan-secrets
 
 permissions: read-all
 
@@ -46,14 +47,14 @@ jobs:
             } >>"${GITHUB_OUTPUT}"
           fi
       - name: Build npm package
-        if: steps.version.outputs.released == 'false'
+        if: steps.version.outputs.released == 'false' || github.ref_name == 'release-scan-secrets'
         env:
           PACKAGE_DIR: ${{ runner.temp }}
         run: |
           npm run package
           npm pack --pack-destination "${PACKAGE_DIR}"
       - name: Check release artifact for secrets
-        if: steps.version.outputs.released == 'false'
+        if: steps.version.outputs.released == 'false' || github.ref_name == 'release-scan-secrets'
         env:
           PACKAGE_DIR: ${{ runner.temp }}
         run: |
