@@ -42,3 +42,40 @@ jobs:
         run: npm run audit:vulnerabilities:runtime
       - name: Audit for deprecation warnings
         run: npm run audit:deprecations:runtime
+  reproduce:
+    name: Reproduce ${{ matrix.version }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - v3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.version }}
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Obtain published artifact
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          VERSION=$(curl -s "https://registry.npmjs.org/shescape" \
+            | jq -r '.versions | keys[]' \
+            | grep -E "^${VERSION#v}\.[0-9]+\.[0-9]+$" \
+            | sort -V \
+            | tail -1)
+          curl -L "https://registry.npmjs.org/shescape/-/shescape-${VERSION}.tgz" \
+            -o /tmp/published.tgz
+      - name: Rebuild artifact
+        run: |
+          npm run package
+          npm pack
+          mv ./shescape-*.tgz /tmp/rebuild.tgz
+      - name: Compare builds
+        run: |
+          cmp /tmp/published.tgz /tmp/rebuild.tgz
