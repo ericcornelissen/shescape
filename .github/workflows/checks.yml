@@ -208,7 +208,6 @@ jobs:
             os: ubuntu-26.04
           - name: Windows
             os: windows-2025
-    if: github.ref_name == 'main' || matrix.name != 'MacOS'
     steps:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
@@ -246,7 +245,6 @@ jobs:
             os: ubuntu-26.04
           - name: Windows
             os: windows-2025
-    if: github.ref_name == 'main' || matrix.name != 'MacOS'
     steps:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
