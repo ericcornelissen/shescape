@@ -29,8 +29,8 @@ const winOsTypes = [constants.ostypeCygwin, constants.ostypeMsys];
 
 suite("getHelpersByPlatform", () => {
   for (const platform of unixPlatforms) {
-    test(`platform is Unix for ${platform}`, () => {
-      fc.assert(
+    test(`platform is Unix for ${platform}`, async () => {
+      await fc.assert(
         fc.property(arbitrary.env(), (env) => {
           delete env.OSTYPE;
 
@@ -46,8 +46,8 @@ suite("getHelpersByPlatform", () => {
   }
 
   for (const platform of winPlatforms) {
-    test(`platform is Windows for ${platform}`, () => {
-      fc.assert(
+    test(`platform is Windows for ${platform}`, async () => {
+      await fc.assert(
         fc.property(arbitrary.env(), (env) => {
           delete env.OSTYPE;
 
@@ -63,8 +63,8 @@ suite("getHelpersByPlatform", () => {
   }
 
   for (const osType of winOsTypes) {
-    test(`platform is Windows for OS type ${osType}`, () => {
-      fc.assert(
+    test(`platform is Windows for OS type ${osType}`, async () => {
+      await fc.assert(
         fc.property(arbitrary.env(), arbitrary.platform(), (env, platform) => {
           env.OSTYPE = osType;
 
@@ -79,8 +79,8 @@ suite("getHelpersByPlatform", () => {
     });
   }
 
-  test("env.OSTYPE is polluted", () => {
-    fc.assert(
+  test("env.OSTYPE is polluted", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.env({ keys: ["OSTYPE"] }),
         fc.constantFrom(...winOsTypes),

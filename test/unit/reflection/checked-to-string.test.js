@@ -15,8 +15,8 @@ import { checkedToString } from "../../../src/internal/reflection.js";
 import { arbitrary, constants } from "./_.js";
 
 suite("checkedToString", () => {
-  test("strings", () => {
-    fc.assert(
+  test("strings", async () => {
+    await fc.assert(
       fc.property(fc.string(), (value) => {
         const result = checkedToString(value);
         assert.equal(result, value);
@@ -35,8 +35,8 @@ suite("checkedToString", () => {
     assert.equal(result, "");
   });
 
-  test("stringable values", () => {
-    fc.assert(
+  test("stringable values", async () => {
+    await fc.assert(
       fc.property(arbitrary.shescapeArg(), (value) => {
         const result = checkedToString(value);
         assert.equal(result, value.toString());

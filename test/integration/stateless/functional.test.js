@@ -14,8 +14,8 @@ import * as shescape from "shescape/stateless";
 import { arbitrary } from "../_.js";
 
 suite("stateless", () => {
-  test("shescape.escape", () => {
-    fc.assert(
+  test("shescape.escape", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.shescapeArg(),
         arbitrary.shescapeOptions(),
@@ -43,8 +43,8 @@ suite("stateless", () => {
     );
   });
 
-  test("shescape.escapeAll", () => {
-    fc.assert(
+  test("shescape.escapeAll", async () => {
+    await fc.assert(
       fc.property(
         fc.array(arbitrary.shescapeArg()),
         arbitrary.shescapeOptions(),
@@ -72,8 +72,8 @@ suite("stateless", () => {
     );
   });
 
-  test("shescape.quote", () => {
-    fc.assert(
+  test("shescape.quote", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.shescapeArg(),
         arbitrary.shescapeOptions(),
@@ -101,8 +101,8 @@ suite("stateless", () => {
     );
   });
 
-  test("shescape.quoteAll", () => {
-    fc.assert(
+  test("shescape.quoteAll", async () => {
+    await fc.assert(
       fc.property(
         fc.array(arbitrary.shescapeArg()),
         arbitrary.shescapeOptions(),

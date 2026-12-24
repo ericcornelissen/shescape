@@ -17,8 +17,8 @@ import {
 import { arbitrary } from "./_.js";
 
 suite("testing.js", () => {
-  test("Stubscape#constructor", () => {
-    fc.assert(
+  test("Stubscape#constructor", async () => {
+    await fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         let errored, previousErrored;
 
@@ -41,8 +41,8 @@ suite("testing.js", () => {
     );
   });
 
-  test("Stubscape#escape", () => {
-    fc.assert(
+  test("Stubscape#escape", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           arg: fc.anything(),
@@ -74,8 +74,8 @@ suite("testing.js", () => {
     );
   });
 
-  test("Stubscape#escapeAll", () => {
-    fc.assert(
+  test("Stubscape#escapeAll", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           args: fc.oneof(fc.anything(), fc.array(fc.anything())),
@@ -107,8 +107,8 @@ suite("testing.js", () => {
     );
   });
 
-  test("Stubscape#quote", () => {
-    fc.assert(
+  test("Stubscape#quote", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           arg: fc.anything(),
@@ -140,8 +140,8 @@ suite("testing.js", () => {
     );
   });
 
-  test("Stubscape#quoteAll", () => {
-    fc.assert(
+  test("Stubscape#quoteAll", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           args: fc.oneof(fc.anything(), fc.array(fc.anything())),
@@ -173,8 +173,8 @@ suite("testing.js", () => {
     );
   });
 
-  test("Throwscape#constructor", () => {
-    fc.assert(
+  test("Throwscape#constructor", async () => {
+    await fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         let errored, previousErrored;
 

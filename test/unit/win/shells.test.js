@@ -32,8 +32,8 @@ suite("windows shells", () => {
       });
     }
 
-    test(`${shellName} escape function return type`, () => {
-      fc.assert(
+    test(`${shellName} escape function return type`, async () => {
+      await fc.assert(
         fc.property(fc.string(), (arg) => {
           const escapeFn = shellExports.getEscapeFunction();
           const result = escapeFn(arg);
@@ -42,8 +42,8 @@ suite("windows shells", () => {
       );
     });
 
-    test(`escape function for ${shellName} is stateless`, () => {
-      fc.assert(
+    test(`escape function for ${shellName} is stateless`, async () => {
+      await fc.assert(
         fc.property(fc.string(), (arg) => {
           const escapeFn = shellExports.getEscapeFunction();
           const result1 = escapeFn(arg);
@@ -53,8 +53,8 @@ suite("windows shells", () => {
       );
     });
 
-    test(`escape performance for ${shellName}`, () => {
-      fc.assert(
+    test(`escape performance for ${shellName}`, async () => {
+      await fc.assert(
         fc.property(fc.string({ size: "xlarge" }), (arg) => {
           const escapeFn = shellExports.getEscapeFunction();
 
@@ -84,8 +84,8 @@ suite("windows shells", () => {
       });
     }
 
-    test(`${shellName} quote function return type`, () => {
-      fc.assert(
+    test(`${shellName} quote function return type`, async () => {
+      await fc.assert(
         fc.property(fc.string(), (arg) => {
           const [escapeFn, quoteFn] = shellExports.getQuoteFunction();
           const intermediate = escapeFn(arg);
@@ -96,8 +96,8 @@ suite("windows shells", () => {
       );
     });
 
-    test(`quote function for ${shellName} is stateless`, () => {
-      fc.assert(
+    test(`quote function for ${shellName} is stateless`, async () => {
+      await fc.assert(
         fc.property(fc.string(), (arg) => {
           const [escapeFn, quoteFn] = shellExports.getQuoteFunction();
           const intermediate1 = escapeFn(arg);
@@ -111,8 +111,8 @@ suite("windows shells", () => {
       );
     });
 
-    test(`quote performance for ${shellName}`, () => {
-      fc.assert(
+    test(`quote performance for ${shellName}`, async () => {
+      await fc.assert(
         fc.property(fc.string({ size: "xlarge" }), (arg) => {
           const [escapeFn, quoteFn] = shellExports.getQuoteFunction();
 

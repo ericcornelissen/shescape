@@ -13,8 +13,8 @@ import * as sinon from "sinon";
 import { compose } from "../../../src/internal/compose.js";
 
 suite("compose", () => {
-  test("escapeFn only", () => {
-    fc.assert(
+  test("escapeFn only", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),
@@ -35,8 +35,8 @@ suite("compose", () => {
     );
   });
 
-  test("escapeFn with flagFn, one fragment", () => {
-    fc.assert(
+  test("escapeFn with flagFn, one fragment", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),
@@ -67,8 +67,8 @@ suite("compose", () => {
     );
   });
 
-  test("escapeFn with flagFn, all fragments", () => {
-    fc.assert(
+  test("escapeFn with flagFn, all fragments", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),
@@ -119,8 +119,8 @@ suite("compose", () => {
     );
   });
 
-  test("escapeFn with flagFn, some fragments", () => {
-    fc.assert(
+  test("escapeFn with flagFn, some fragments", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),
@@ -178,8 +178,8 @@ suite("compose", () => {
     );
   });
 
-  test("escapeFn and quoteFn", () => {
-    fc.assert(
+  test("escapeFn and quoteFn", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),
@@ -207,8 +207,8 @@ suite("compose", () => {
     );
   });
 
-  test("escapeFn and quoteFn with flagFn, one fragment", () => {
-    fc.assert(
+  test("escapeFn and quoteFn with flagFn, one fragment", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),
@@ -247,8 +247,8 @@ suite("compose", () => {
     );
   });
 
-  test("escapeFn and quoteFn with flagFn, all fragments", () => {
-    fc.assert(
+  test("escapeFn and quoteFn with flagFn, all fragments", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),
@@ -303,8 +303,8 @@ suite("compose", () => {
     );
   });
 
-  test("escapeFn and quoteFn with flagFn, some fragments", () => {
-    fc.assert(
+  test("escapeFn and quoteFn with flagFn, some fragments", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           input: fc.string(),

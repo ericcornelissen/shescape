@@ -19,8 +19,8 @@ suite("exists", () => {
     deps.existsSync = sinon.mock();
   });
 
-  test("return value", () => {
-    fc.assert(
+  test("return value", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.boolean(), (path, returnValue) => {
         deps.existsSync.resetHistory();
         deps.existsSync.returns(returnValue);
@@ -31,8 +31,8 @@ suite("exists", () => {
     );
   });
 
-  test("fs usage", () => {
-    fc.assert(
+  test("fs usage", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.boolean(), (path, returnValue) => {
         deps.existsSync.resetHistory();
         deps.existsSync.returns(returnValue);

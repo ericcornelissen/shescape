@@ -31,8 +31,8 @@ suite("testing", () => {
   });
 
   suite("Failscape", () => {
-    test("escape", () => {
-      fc.assert(
+    test("escape", async () => {
+      await fc.assert(
         fc.property(
           fc.anything(),
           arbitrary.shescapeOptions(),
@@ -52,8 +52,8 @@ suite("testing", () => {
       );
     });
 
-    test("escapeAll", () => {
-      fc.assert(
+    test("escapeAll", async () => {
+      await fc.assert(
         fc.property(
           fc.anything(),
           arbitrary.shescapeOptions(),
@@ -73,8 +73,8 @@ suite("testing", () => {
       );
     });
 
-    test("quote", () => {
-      fc.assert(
+    test("quote", async () => {
+      await fc.assert(
         fc.property(
           fc.anything(),
           arbitrary.shescapeOptions(),
@@ -94,8 +94,8 @@ suite("testing", () => {
       );
     });
 
-    test("quoteAll", () => {
-      fc.assert(
+    test("quoteAll", async () => {
+      await fc.assert(
         fc.property(
           fc.anything(),
           arbitrary.shescapeOptions(),
@@ -117,8 +117,8 @@ suite("testing", () => {
   });
 
   suite("Stubscape", () => {
-    test("escape", () => {
-      fc.assert(
+    test("escape", async () => {
+      await fc.assert(
         fc.property(
           fc.oneof(
             arbitrary.shescapeArg(),
@@ -160,8 +160,8 @@ suite("testing", () => {
       );
     });
 
-    test("escape, rejectEmpty", () => {
-      fc.assert(
+    test("escape, rejectEmpty", async () => {
+      await fc.assert(
         fc.property(
           fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg()),
           arbitrary
@@ -201,8 +201,8 @@ suite("testing", () => {
       );
     });
 
-    test("escapeAll", () => {
-      fc.assert(
+    test("escapeAll", async () => {
+      await fc.assert(
         fc.property(
           fc.oneof(
             fc.array(arbitrary.shescapeArg()),
@@ -245,8 +245,8 @@ suite("testing", () => {
       );
     });
 
-    test("escapeAll, rejectEmpty", () => {
-      fc.assert(
+    test("escapeAll, rejectEmpty", async () => {
+      await fc.assert(
         fc.property(
           fc.array(fc.oneof(fc.constantFrom(""), arbitrary.shescapeArg())),
           arbitrary
@@ -330,8 +330,8 @@ suite("testing", () => {
       );
     });
 
-    test("quote, with shell", () => {
-      fc.assert(
+    test("quote, with shell", async () => {
+      await fc.assert(
         fc.property(
           fc.oneof(
             fc.anything(),
@@ -385,8 +385,8 @@ suite("testing", () => {
       );
     });
 
-    test("quoteAll, with shell", () => {
-      fc.assert(
+    test("quoteAll, with shell", async () => {
+      await fc.assert(
         fc.property(
           fc.oneof(
             fc.array(arbitrary.shescapeArg()),
@@ -487,8 +487,8 @@ suite("testing", () => {
     });
   });
 
-  test("Throwscape", () => {
-    fc.assert(
+  test("Throwscape", async () => {
+    await fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         assert.throws(
           () => {
