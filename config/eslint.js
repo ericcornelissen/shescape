@@ -1440,7 +1440,7 @@ export default [
       "test/prefer-mock-call-count": ["error"],
       "test/prefer-mock-method": ["error"],
       "test/prefer-strict-assert": ["error"],
-      "test/prefer-test-context-assert": ["error"],
+      "test/prefer-test-context-assert": ["off"],
       "test/prefer-todo": ["error"],
       "test/require-assertion": ["error"],
       "test/require-await-concurrent-subtests": ["error"],
