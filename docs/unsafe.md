@@ -15,21 +15,21 @@ how to improve the documentation.
 
 [open an issue]: https://github.com/ericcornelissen/shescape/issues/new?template=documentation.md
 
-## Combining Untrusted Arguments
+## Combining Arguments
 
 Combining an escaped argument with another string directly is not supported. It
 does not matter whether the other string is trusted, untrusted, or escaped. You
 must combine the components of the final argument before escaping (or quoting).
 
 ```diff
-- const example1 = `${constant}${escape(input)}`;
-+ const example1 = escape(`${constant}${input}`);
+- const example1 = `${constant}${shescape.escape(input)}`;
++ const example1 = shescape.escape(`${constant}${input}`);
 
-- const example2 = `${escape(input1)}${escape(input2)}`;
-+ const example2 = escape(`${input1}${input2}`);
+- const example2 = `${shescape.escape(input1)}${shescape.escape(input2)}`;
++ const example2 = shescape.escape(`${input1}${input2}`);
 
-- const example3 = `${escape(user)}:${escape(pass)}`;
-+ const example3 = escape(`${user}:${pass}`);
+- const example3 = `${shescape.escape(user)}:${shescape.escape(pass)}`;
++ const example3 = shescape.escape(`${user}:${pass}`);
 ```
 
 ## User-defined Command
