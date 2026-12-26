@@ -8,12 +8,11 @@ import * as assert from "node:assert/strict";
 import { suite, test } from "node:test";
 
 import * as fc from "fast-check";
-import * as sinon from "sinon";
 
 import { compose } from "../../../src/internal/compose.js";
 
 suite("compose", () => {
-  test("escapeFn only", () => {
+  test("escapeFn only", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -21,21 +20,20 @@ suite("compose", () => {
           escapeResult: fc.string(),
         }),
         ({ input, escapeResult }) => {
-          const escapeFn = sinon.stub();
-          escapeFn.returns(escapeResult);
+          const escapeFn = t.mock.fn(() => escapeResult);
 
           const fn = compose({ escapeFn });
           const result = fn(input);
           assert.equal(result, escapeResult);
 
-          assert.equal(escapeFn.callCount, 1);
-          assert.ok(escapeFn.calledWithExactly(input));
+          assert.equal(escapeFn.mock.callCount(), 1);
+          assert.deepEqual(escapeFn.mock.calls[0].arguments, [input]);
         },
       ),
     );
   });
 
-  test("escapeFn with flagFn, one fragment", () => {
+  test("escapeFn with flagFn, one fragment", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -44,30 +42,21 @@ suite("compose", () => {
           flagResult: fc.string(),
         }),
         ({ input, escapeResult, flagResult }) => {
-          const flagFn = sinon.stub();
-          flagFn.returns([flagResult]);
-
-          const escapeFn = sinon.stub();
-          escapeFn.returns(escapeResult);
+          const flagFn = t.mock.fn(() => [flagResult]);
+          const escapeFn = t.mock.fn(() => escapeResult);
 
           const fn = compose({ escapeFn, flagFn });
           const result = fn(input);
           assert.equal(result, escapeResult);
 
-          assert.deepEqual(
-            flagFn.getCalls().map((call) => call.args),
-            [[input]],
-          );
-          assert.deepEqual(
-            escapeFn.getCalls().map((call) => call.args),
-            [[flagResult]],
-          );
+          assert.deepEqual(flagFn.mock.calls[0].arguments, [input]);
+          assert.deepEqual(escapeFn.mock.calls[0].arguments, [flagResult]);
         },
       ),
     );
   });
 
-  test("escapeFn with flagFn, all fragments", () => {
+  test("escapeFn with flagFn, all fragments", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -82,44 +71,41 @@ suite("compose", () => {
         ({ input, escapeResult, flagResult }) => {
           const iterations = Math.ceil((flagResult.length - 2) / 2);
 
-          const flagFn = sinon.stub();
-          flagFn.returns(flagResult);
+          const flagFn = t.mock.fn(() => flagResult);
 
-          const escapeFn = sinon.stub();
-          let idx = 0;
-          for (; idx < iterations; idx += 1) {
-            escapeFn.onCall(idx).returns("");
-          }
-          escapeFn.onCall(idx).returns(escapeResult);
+          const escapeFn = t.mock.fn(() => {
+            if (escapeFn.mock.callCount() < iterations) {
+              return "";
+            }
+
+            return escapeResult;
+          });
 
           const fn = compose({ escapeFn, flagFn });
           const result = fn(input);
           assert.equal(result, escapeResult);
 
-          assert.equal(flagFn.callCount, 1);
-          assert.ok(flagFn.calledWithExactly(input));
+          assert.equal(flagFn.mock.callCount(), 1);
+          assert.deepEqual(flagFn.mock.calls[0].arguments, [input]);
 
           assert.deepEqual(
-            escapeFn
-              .getCalls()
+            escapeFn.mock.calls
               .slice(0, iterations)
-              .map((call) => call.args),
+              .map((call) => call.arguments),
             flagResult
               .slice(0, iterations * 2)
               .filter((_, idx) => idx % 2 === 0)
               .map((value) => [value]),
           );
-          assert.ok(
-            escapeFn
-              .getCall(iterations)
-              .calledWithExactly(flagResult.slice(iterations * 2).join("")),
-          );
+          assert.deepEqual(escapeFn.mock.calls[iterations].arguments, [
+            flagResult.slice(iterations * 2).join(""),
+          ]);
         },
       ),
     );
   });
 
-  test("escapeFn with flagFn, some fragments", () => {
+  test("escapeFn with flagFn, some fragments", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -140,45 +126,41 @@ suite("compose", () => {
         ({ input, escapeResult, flagResult }) => {
           const [emptyCnt, fragments] = flagResult;
 
-          const flagFn = sinon.stub();
-          flagFn.returns(fragments);
+          const flagFn = t.mock.fn(() => fragments);
 
-          const escapeFn = sinon.stub();
-          let idx = 0;
-          for (; idx < emptyCnt; idx += 1) {
-            escapeFn.onCall(idx).returns("");
-          }
-          escapeFn.onCall(idx).returns(escapeResult);
-          escapeFn.onCall(idx + 1).returns(escapeResult);
+          const escapeFn = t.mock.fn(() => {
+            if (escapeFn.mock.callCount() < emptyCnt) {
+              return "";
+            }
+
+            return escapeResult;
+          });
 
           const fn = compose({ escapeFn, flagFn });
           const result = fn(input);
           assert.equal(result, escapeResult);
 
-          assert.equal(flagFn.callCount, 1);
-          assert.ok(flagFn.calledWithExactly(input));
+          assert.equal(flagFn.mock.callCount(), 1);
+          assert.deepEqual(flagFn.mock.calls[0].arguments, [input]);
 
           assert.deepEqual(
-            escapeFn
-              .getCalls()
+            escapeFn.mock.calls
               .slice(0, emptyCnt + 1)
-              .map((call) => call.args),
+              .map((call) => call.arguments),
             fragments
               .slice(0, (emptyCnt + 1) * 2)
               .filter((_, idx) => idx % 2 === 0)
               .map((value) => [value]),
           );
-          assert.ok(
-            escapeFn
-              .getCall(emptyCnt + 1)
-              .calledWithExactly(fragments.slice(emptyCnt * 2).join("")),
-          );
+          assert.deepEqual(escapeFn.mock.calls[emptyCnt + 1].arguments, [
+            fragments.slice(emptyCnt * 2).join(""),
+          ]);
         },
       ),
     );
   });
 
-  test("escapeFn and quoteFn", () => {
+  test("escapeFn and quoteFn", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -187,27 +169,24 @@ suite("compose", () => {
           quoteResult: fc.string(),
         }),
         ({ input, escapeResult, quoteResult }) => {
-          const escapeFn = sinon.stub();
-          escapeFn.returns(escapeResult);
-
-          const quoteFn = sinon.stub();
-          quoteFn.returns(quoteResult);
+          const escapeFn = t.mock.fn(() => escapeResult);
+          const quoteFn = t.mock.fn(() => quoteResult);
 
           const fn = compose({ escapeFn, quoteFn });
           const result = fn(input);
           assert.equal(result, quoteResult);
 
-          assert.equal(escapeFn.callCount, 1);
-          assert.ok(escapeFn.calledWithExactly(input));
+          assert.equal(escapeFn.mock.callCount(), 1);
+          assert.deepEqual(escapeFn.mock.calls[0].arguments, [input]);
 
-          assert.equal(quoteFn.callCount, 1);
-          assert.ok(quoteFn.calledWithExactly(escapeResult));
+          assert.equal(quoteFn.mock.callCount(), 1);
+          assert.deepEqual(quoteFn.mock.calls[0].arguments, [escapeResult]);
         },
       ),
     );
   });
 
-  test("escapeFn and quoteFn with flagFn, one fragment", () => {
+  test("escapeFn and quoteFn with flagFn, one fragment", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -217,37 +196,23 @@ suite("compose", () => {
           quoteResult: fc.string(),
         }),
         ({ input, escapeResult, flagResult, quoteResult }) => {
-          const flagFn = sinon.stub();
-          flagFn.returns([flagResult]);
-
-          const escapeFn = sinon.stub();
-          escapeFn.returns(escapeResult);
-
-          const quoteFn = sinon.stub();
-          quoteFn.returns(quoteResult);
+          const flagFn = t.mock.fn(() => [flagResult]);
+          const escapeFn = t.mock.fn(() => escapeResult);
+          const quoteFn = t.mock.fn(() => quoteResult);
 
           const fn = compose({ escapeFn, flagFn, quoteFn });
           const result = fn(input);
           assert.equal(result, quoteResult);
 
-          assert.deepEqual(
-            flagFn.getCalls().map((call) => call.args),
-            [[input]],
-          );
-          assert.deepEqual(
-            escapeFn.getCalls().map((call) => call.args),
-            [[flagResult]],
-          );
-          assert.deepEqual(
-            quoteFn.getCalls().map((call) => call.args),
-            [[escapeResult]],
-          );
+          assert.deepEqual(flagFn.mock.calls[0].arguments, [input]);
+          assert.deepEqual(escapeFn.mock.calls[0].arguments, [flagResult]);
+          assert.deepEqual(quoteFn.mock.calls[0].arguments, [escapeResult]);
         },
       ),
     );
   });
 
-  test("escapeFn and quoteFn with flagFn, all fragments", () => {
+  test("escapeFn and quoteFn with flagFn, all fragments", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -263,47 +228,43 @@ suite("compose", () => {
         ({ input, escapeResult, flagResult, quoteResult }) => {
           const iterations = Math.ceil((flagResult.length - 2) / 2);
 
-          const flagFn = sinon.stub();
-          flagFn.returns(flagResult);
+          const flagFn = t.mock.fn(() => flagResult);
+          const quoteFn = t.mock.fn(() => quoteResult);
 
-          const escapeFn = sinon.stub();
-          let idx = 0;
-          for (; idx < iterations; idx += 1) {
-            escapeFn.onCall(idx).returns("");
-          }
-          escapeFn.onCall(idx).returns(escapeResult);
+          const escapeFn = t.mock.fn(() => {
+            if (escapeFn.mock.callCount() < iterations) {
+              return "";
+            }
 
-          const quoteFn = sinon.stub();
-          quoteFn.returns(quoteResult);
+            return escapeResult;
+          });
 
           const fn = compose({ escapeFn, flagFn, quoteFn });
           const result = fn(input);
           assert.equal(result, quoteResult);
 
-          assert.equal(flagFn.callCount, 1);
-          assert.ok(flagFn.calledWithExactly(input));
+          assert.equal(flagFn.mock.callCount(), 1);
+          assert.deepEqual(flagFn.mock.calls[0].arguments, [input]);
 
           assert.deepEqual(
-            escapeFn
-              .getCalls()
+            escapeFn.mock.calls
               .slice(0, iterations)
-              .map((call) => call.args),
+              .map((call) => call.arguments),
             flagResult
               .slice(0, iterations * 2)
               .filter((_, idx) => idx % 2 === 0)
               .map((value) => [value]),
           );
-          assert.ok(
-            escapeFn
-              .getCall(iterations)
-              .calledWithExactly(flagResult.slice(iterations * 2).join("")),
-          );
+          assert.deepEqual(escapeFn.mock.calls[iterations].arguments, [
+            flagResult.slice(iterations * 2).join(""),
+          ]);
+          assert.deepEqual(quoteFn.mock.calls[0].arguments, [escapeResult]);
         },
       ),
     );
   });
 
-  test("escapeFn and quoteFn with flagFn, some fragments", () => {
+  test("escapeFn and quoteFn with flagFn, some fragments", (t) => {
     fc.assert(
       fc.property(
         fc.record({
@@ -325,56 +286,48 @@ suite("compose", () => {
         ({ input, escapeResult, flagResult, quoteResult }) => {
           const [emptyCnt, fragments] = flagResult;
 
-          const flagFn = sinon.stub();
-          flagFn.returns(fragments);
+          const flagFn = t.mock.fn(() => fragments);
+          const quoteFn = t.mock.fn(() => quoteResult);
 
-          const escapeFn = sinon.stub();
-          let idx = 0;
-          for (; idx < emptyCnt; idx += 1) {
-            escapeFn.onCall(idx).returns("");
-          }
-          escapeFn.onCall(idx).returns(escapeResult);
-          escapeFn.onCall(idx + 1).returns(escapeResult);
+          const escapeFn = t.mock.fn(() => {
+            if (escapeFn.mock.callCount() < emptyCnt) {
+              return "";
+            }
 
-          const quoteFn = sinon.stub();
-          quoteFn.returns(quoteResult);
+            return escapeResult;
+          });
 
           const fn = compose({ escapeFn, flagFn, quoteFn });
           const result = fn(input);
           assert.equal(result, quoteResult);
 
-          assert.equal(flagFn.callCount, 1);
-          assert.ok(flagFn.calledWithExactly(input));
+          assert.equal(flagFn.mock.callCount(), 1);
+          assert.deepEqual(flagFn.mock.calls[0].arguments, [input]);
 
           assert.deepEqual(
-            escapeFn
-              .getCalls()
+            escapeFn.mock.calls
               .slice(0, emptyCnt + 1)
-              .map((call) => call.args),
+              .map((call) => call.arguments),
             fragments
               .slice(0, (emptyCnt + 1) * 2)
               .filter((_, idx) => idx % 2 === 0)
               .map((value) => [value]),
           );
-          assert.ok(
-            escapeFn
-              .getCall(emptyCnt + 1)
-              .calledWithExactly(fragments.slice(emptyCnt * 2).join("")),
-          );
+          assert.deepEqual(escapeFn.mock.calls[emptyCnt + 1].arguments, [
+            fragments.slice(emptyCnt * 2).join(""),
+          ]);
+          assert.deepEqual(quoteFn.mock.calls[0].arguments, [escapeResult]);
         },
       ),
     );
   });
 
-  test("large number of flag fragments (GHSA-gm3r-q2wp-hw87)", () => {
+  test("large number of flag fragments (GHSA-gm3r-q2wp-hw87)", (t) => {
     const fragments = [];
     fragments.length = 100_000;
 
-    const flagFn = sinon.stub();
-    flagFn.returns(fragments);
-
-    const escapeFn = sinon.stub();
-    escapeFn.returns("");
+    const flagFn = t.mock.fn(() => fragments);
+    const escapeFn = t.mock.fn(() => "");
 
     const start = Date.now();
     const fn = compose({ escapeFn, flagFn });
