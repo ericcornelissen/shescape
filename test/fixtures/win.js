@@ -750,33 +750,119 @@ export const escape = {
     "percentage signs ('%')": [
       {
         input: "a%b",
-        expected: "a^%b",
+        expected: 'a"%"b',
       },
       {
         input: "a%b%c",
-        expected: "a^%b^%c",
+        expected: 'a"%"b"%"c',
       },
       {
         input: "a%",
-        expected: "a^%",
+        expected: 'a"%"',
       },
       {
         input: "%a",
-        expected: "^%a",
+        expected: '"%"a',
+      },
+      {
+        input: "a%%b",
+        expected: 'a"%%"b',
+      },
+      {
+        input: "a%%b%c",
+        expected: 'a"%%"b"%"c',
+      },
+      {
+        input: "a%b%%c",
+        expected: 'a"%"b"%%"c',
+      },
+      {
+        input: "a%%b%%c",
+        expected: 'a"%%"b"%%"c',
+      },
+      {
+        input: "a%%",
+        expected: 'a"%%"',
+      },
+      {
+        input: "%%a",
+        expected: '"%%"a',
       },
     ],
     "percentage signs ('%') + double quotes ('\"')": [
       {
         input: 'a"b%c',
-        expected: 'a\\^"b^%c',
+        expected: 'a\\^"b\"%\"c',
       },
       {
         input: 'a"b"c%d',
-        expected: 'a\\^"b\\^"c^%d',
+        expected: 'a\\^"b\\^"c\"%\"d',
       },
       {
         input: 'a%b"c',
-        expected: 'a^%b\\^"c',
+        expected: 'a\"%\"b\\^"c',
+      },
+      {
+        input: 'a"%b',
+        expected: 'a\\^""%"b',
+      },
+    ],
+    "percentage signs ('%') + carets ('^')": [
+      {
+        input: "a%^b",
+        expected: 'a"%"^^b',
+      },
+      {
+        input: "a%^b%^c",
+        expected: 'a"%"^^b"%"^^c',
+      },
+      {
+        input: "a%^b%^",
+        expected: 'a"%"^^b"%"^^',
+      },
+      {
+        input: "a%^b%",
+        expected: 'a"%"^^b"%"',
+      },
+    ],
+    "percentage signs ('%') + backslashes ('\\')": [
+      {
+        input: "a\\b%c",
+        expected: 'a\\b\"%\"c',
+      },
+      {
+        input: "a%b\\c",
+        expected: 'a\"%\"b\\c',
+      },
+      {
+        input: "a\\%b",
+        expected: 'a\\\\"%"b',
+      },
+    ],
+    "percentage signs ('%') + colons (':') + equals ('=')": [
+      {
+        input: "a%b:c%d",
+        expected: 'a"%"b:c"%"d',
+      },
+      {
+        input: "a%b:c%",
+        expected: 'a"%"b:c"%"',
+      },
+      {
+        input: "a%b:c=%e",
+        expected: 'a"%"b:c="%"e',
+      },
+      {
+        input: "a%b:c=%",
+        expected: 'a"%"b:c="%"',
+      },
+      {
+        input: "a%b:c=d%e",
+        expected: 'a"%"b:c=d"%"e',
+      },
+      {
+        input: "a%b:c=d%",
+        expected: 'a"%"b:c=d"%"',
       },
     ],
     "ampersands ('&')": [
