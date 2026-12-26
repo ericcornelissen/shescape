@@ -5,25 +5,26 @@
  */
 
 import * as assert from "node:assert/strict";
-import { before, suite, test } from "node:test";
+import { beforeEach, suite, test } from "node:test";
 
 import * as fc from "fast-check";
-import * as sinon from "sinon";
 
 import { existsSync } from "../../../src/internal/fs.js";
 
 suite("exists", () => {
   const deps = {};
 
-  before(() => {
-    deps.existsSync = sinon.mock();
+  beforeEach((t) => {
+    /* eslint-disable test/prefer-mock-method */
+    deps.existsSync = t.mock.fn();
+    /* eslint-enable test/prefer-mock-method */
   });
 
   test("return value", () => {
     fc.assert(
       fc.property(fc.string(), fc.boolean(), (path, returnValue) => {
-        deps.existsSync.resetHistory();
-        deps.existsSync.returns(returnValue);
+        deps.existsSync.mock.resetCalls();
+        deps.existsSync.mock.mockReturnValue(returnValue);
 
         const result = existsSync(path, deps);
         assert.equal(result, returnValue);
@@ -34,12 +35,12 @@ suite("exists", () => {
   test("fs usage", () => {
     fc.assert(
       fc.property(fc.string(), fc.boolean(), (path, returnValue) => {
-        deps.existsSync.resetHistory();
-        deps.existsSync.returns(returnValue);
+        deps.existsSync.mock.resetCalls();
+        deps.existsSync.mock.mockReturnValue(returnValue);
 
         existsSync(path, deps);
-        assert.equal(deps.existsSync.callCount, 1);
-        assert.ok(deps.existsSync.calledWithExactly(path));
+        assert.equal(deps.existsSync.mock.callCount(), 1);
+        assert.deepEqual(deps.existsSync.mock.calls[0].arguments, [path]);
       }),
     );
   });

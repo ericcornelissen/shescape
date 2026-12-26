@@ -266,8 +266,8 @@ suite("resolve", () => {
     assert.equal(deps.exists.mock.callCount(), 1);
   });
 
-  test("the executable exists but there is a link cycle", async () => {
-    await fc.assert(
+  test("the executable exists but there is a link cycle", () => {
+    fc.assert(
       fc.property(
         fc.array(fc.stringMatching(/^\/[a-z]{2,}$/u), {
           minLength: 1,
