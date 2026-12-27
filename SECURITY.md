@@ -108,6 +108,7 @@ publication date.
 
 | ID                    | Date       | Affected versions          | Patched versions           | Credit    |
 | :-------------------- | :--------- | :------------------------- | :------------------------- | :-------- |
+| `GHSA-pq3q-fqqg-72v9` | 2026-12-27 | `<3.1.0`                   | `>=3.2.0`                  | AGIPOO    |
 | `GHSA-j44h-fqhh-fh28` | 2026-08-01 | `<2.1.15, >=3.0.0 <3.0.2`  | `>=2.1.15 <3.0.0, >=3.0.2` | alimony   |
 | `GHSA-6v4m-fw66-8r4x` | 2026-07-23 | `<2.1.14, =3.0.0`          | `>=2.1.14 <3.0.0, >=3.0.1` | oran-s    |
 | `GHSA-gm3r-q2wp-hw87` | 2026-07-23 | `>=2.1.11 <2.1.14, =3.0.0` | `>=2.1.14 <3.0.0, >=3.0.1` | oran-s    |
@@ -136,7 +137,9 @@ We would like to publicly thank the following reporters:
 - anyzy2003
 - Oran Simhony ([@oran-s]) from [Palo Alto Networks]
 - Markus Magnuson ([@alimony])
+- Kim Jeong-hoon ([@AGIPOO])
 
+[@agipoo]: https://github.com/AGIPOO
 [@alimony]: https://github.com/alimony
 [@mowzk]: https://github.com/mowzk
 [@oran-s]: https://github.com/oran-s

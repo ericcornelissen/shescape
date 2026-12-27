@@ -13,7 +13,8 @@ Versioning].
 
 ## 3.2.0 (2026-12-27)
 
-- Harden CMD escaping against editing/replacing text in variables. ([#2904])
+- Correct escpaing of find-replace environment variables for CMD. ([#2904],
+  [GHSA-pq3q-fqqg-72v9])
 - Add option to reject sparse arrays as a defense in depth. ([#2890])
 
 ## 3.1.0 (2026-12-18)
@@ -22,12 +23,12 @@ Versioning].
 
 ## 3.0.3 (2026-12-12)
 
-- Fix hanging of Csh on characters containing `0xA0`. ([#2856])
+- Correct escaping of characters containing `0xA0` for Csh. ([#2856])
 
 ## 3.0.2 (2026-08-01)
 
 - Correct escaping of `~` for BusyBox. ([#2677], [GHSA-j44h-fqhh-fh28])
-- Harden escaping of `!` for CMD. ([#2676])
+- Correct escaping of `!` for CMD. ([#2676])
 
 ## 3.0.1 (2026-07-22)
 
@@ -483,6 +484,7 @@ Versioning].
 [GHSA-j44h-fqhh-fh28]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-j44h-fqhh-fh28
 [GHSA-j55r-787p-m549]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-j55r-787p-m549
 [GHSA-jjc5-fp7p-6f8w]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-jjc5-fp7p-6f8w
+[GHSA-pq3q-fqqg-72v9]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-pq3q-fqqg-72v9
 [GHSA-q53c-4prm-w95q]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-q53c-4prm-w95q
 [GHSA-w4hw-qcx7-56pr]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-w4hw-qcx7-56pr
 [keep a changelog]: https://keepachangelog.com/en/1.0.0/
