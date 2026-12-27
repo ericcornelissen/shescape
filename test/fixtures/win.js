@@ -792,15 +792,15 @@ export const escape = {
     "percentage signs ('%') + double quotes ('\"')": [
       {
         input: 'a"b%c',
-        expected: 'a\\^"b\"%\"c',
+        expected: 'a\\^"b"%"c',
       },
       {
         input: 'a"b"c%d',
-        expected: 'a\\^"b\\^"c\"%\"d',
+        expected: 'a\\^"b\\^"c"%"d',
       },
       {
         input: 'a%b"c',
-        expected: 'a\"%\"b\\^"c',
+        expected: 'a"%"b\\^"c',
       },
       {
         input: 'a"%b',
@@ -828,11 +828,11 @@ export const escape = {
     "percentage signs ('%') + backslashes ('\\')": [
       {
         input: "a\\b%c",
-        expected: 'a\\b\"%\"c',
+        expected: 'a\\b"%"c',
       },
       {
         input: "a%b\\c",
-        expected: 'a\"%\"b\\c',
+        expected: 'a"%"b\\c',
       },
       {
         input: "a\\%b",
