@@ -4,7 +4,7 @@
  *
  * @overview Entrypoint for the library.
  * @module shescape
- * @version 3.1.0
+ * @version 3.2.0
  * @license MPL-2.0
  */
 
