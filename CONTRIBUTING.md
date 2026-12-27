@@ -148,13 +148,15 @@ your changes if applicable:
 | `package-lock.json` | `npm run check:lockfile`     |
 | `package.json`      | `npm run check:manifest`     |
 | MarkDown            | `npm run check:md`           |
+| TypeScript          | `npm run check:types`        |
 | YAML                | `npm run check:yml`          |
 
 #### Typings
 
 Even though this project is written in JavaScript, it provides [TypeScript] type
 definitions out-of-the-box. All type definitions are specified in `*.d.ts`. Such
-files only need to change if the public API of the project changes.
+files only need to change if the public API of the project changes. The type
+definitions are checked using [tsd].
 
 #### Building
 
@@ -741,5 +743,6 @@ AI tools must not be the commit author or listed in a `Co-authored-by` tag.
 [prettier]: https://prettier.io/
 [security policy]: ./SECURITY.md
 [stryker mutator]: https://stryker-mutator.io/
+[tsd]: https://www.npmjs.com/package/tsd
 [typescript]: https://www.typescriptlang.org/
 [wine]: https://www.winehq.org/
