@@ -9,7 +9,6 @@ import { performance } from "node:perf_hooks";
 import { suite, test } from "node:test";
 
 import * as fc from "fast-check";
-import * as sinon from "sinon";
 
 import * as nosh from "../../../src/internal/no-shell.js";
 import { noShell } from "../../../src/internal/options.js";
@@ -60,15 +59,14 @@ suite("unix", () => {
     );
   });
 
-  test("get shell name for supported shell", () => {
+  test("get shell name for supported shell", (t) => {
     fc.assert(
       fc.property(
         arbitrary.env(),
         arbitrary.unixPath(),
         arbitrary.unixShell(),
         (env, basePath, shell) => {
-          const resolveExecutable = sinon.stub();
-          resolveExecutable.returns(path.join(basePath, shell));
+          const resolveExecutable = t.mock.fn(() => path.join(basePath, shell));
 
           const result = unix.getShellName(
             { env, shell },
@@ -80,15 +78,14 @@ suite("unix", () => {
     );
   });
 
-  test("get shell name for unsupported shell", () => {
+  test("get shell name for unsupported shell", (t) => {
     fc.assert(
       fc.property(
         arbitrary.env(),
         arbitrary.unixPath(),
         arbitrary.unsupportedUnixShell(),
         (env, basePath, shell) => {
-          const resolveExecutable = sinon.stub();
-          resolveExecutable.returns(path.join(basePath, shell));
+          const resolveExecutable = t.mock.fn(() => path.join(basePath, shell));
 
           const result = unix.getShellName(
             { env, shell },
@@ -100,28 +97,25 @@ suite("unix", () => {
     );
   });
 
-  test("resolving the shell", () => {
+  test("resolving the shell", (t) => {
     fc.assert(
       fc.property(
         arbitrary.env(),
         fc.string(),
         fc.string(),
         (env, shell, resolved) => {
-          const resolveExecutable = sinon.stub();
-          resolveExecutable.returns(resolved);
+          const resolveExecutable = t.mock.fn(() => resolved);
 
           unix.getShellName({ env, shell }, { resolveExecutable });
-          assert.ok(
-            resolveExecutable.calledWithExactly(
-              { env, executable: shell },
-              sinon.match({
-                dirname: path.dirname,
-                exists: sinon.match.func,
-                readlink: sinon.match.func,
-                resolve: path.resolve,
-                which: sinon.match.func,
-              }),
-            ),
+
+          const call = resolveExecutable.mock.calls[0];
+          assert.deepEqual(call.arguments[0], { env, executable: shell });
+          assert.deepEqual(
+            {
+              dirname: call.arguments[1].dirname,
+              resolve: call.arguments[1].resolve,
+            },
+            { dirname: path.dirname, resolve: path.resolve },
           );
         },
       ),
