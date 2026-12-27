@@ -60,7 +60,7 @@ suite("readlink", () => {
 
         readlinkSync(path, deps);
         assert.equal(deps.readlinkSync.mock.callCount(), 1);
-        assert.ok(deps.readlinkSync.mock.calls[0].arguments, [path]);
+        assert.deepEqual(deps.readlinkSync.mock.calls[0].arguments, [path]);
       }),
     );
   });
