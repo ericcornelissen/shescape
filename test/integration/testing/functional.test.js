@@ -121,14 +121,18 @@ suite("testing", () => {
       await fc.assert(
         fc.property(
           fc.oneof(
-            arbitrary.shescapeArg(),
-            fc.constantFrom(
-              ...constants.illegalArguments.map((arg) => arg.value),
-            ),
-            fc.anything(),
+            arbitrary.escapeTestcase(),
+            fc.record({
+              arg: fc.oneof(
+                fc.constantFrom(
+                  ...constants.illegalArguments.map((arg) => arg.value),
+                ),
+                fc.anything().filter((value) => typeof value !== "string"),
+              ),
+              options: arbitrary.shescapeOptions(),
+            }),
           ),
-          arbitrary.shescapeOptions(),
-          (arg, options) => {
+          ({ arg, options }) => {
             let actual, actualError;
             let expected, expectedError;
 
@@ -153,8 +157,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
@@ -194,8 +198,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
@@ -205,15 +209,26 @@ suite("testing", () => {
       await fc.assert(
         fc.property(
           fc.oneof(
-            fc.array(arbitrary.shescapeArg()),
-            arbitrary.sparseArray(arbitrary.shescapeArg()),
-            fc.constantFrom(
-              ...constants.illegalArgumentLists.map((args) => args.value),
-            ),
-            fc.anything(),
+            arbitrary.escapeTestcase(arbitrary.escapeTestcase.array),
+            fc.record({
+              args: fc.oneof(
+                fc.constantFrom(
+                  ...constants.illegalArgumentLists.map((args) => args.value),
+                ),
+                fc
+                  .anything()
+                  .filter(
+                    (value) =>
+                      !(
+                        Array.isArray(value) &&
+                        value.every((entry) => typeof entry === "string")
+                      ),
+                  ),
+              ),
+              options: arbitrary.shescapeOptions(),
+            }),
           ),
-          arbitrary.shescapeOptions(),
-          (args, options) => {
+          ({ args, options }) => {
             let actual, actualError;
             let expected, expectedError;
 
@@ -238,8 +253,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
@@ -279,8 +294,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
@@ -323,8 +338,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
@@ -365,8 +380,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
@@ -422,8 +437,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
@@ -479,8 +494,8 @@ suite("testing", () => {
               actualError = error;
             }
 
-            assert.deepEqual(expectedError, actualError);
-            assert.equal(typeof expected, typeof actual);
+            assert.deepEqual(actualError, expectedError);
+            assert.equal(typeof actual, typeof expected);
           },
         ),
       );
