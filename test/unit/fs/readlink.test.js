@@ -5,25 +5,26 @@
  */
 
 import * as assert from "node:assert/strict";
-import { before, suite, test } from "node:test";
+import { beforeEach, suite, test } from "node:test";
 
 import * as fc from "fast-check";
-import * as sinon from "sinon";
 
 import { readlinkSync } from "../../../src/internal/fs.js";
 
 suite("readlink", () => {
   const deps = {};
 
-  before(() => {
-    deps.readlinkSync = sinon.mock();
+  beforeEach((t) => {
+    /* eslint-disable test/prefer-mock-method */
+    deps.readlinkSync = t.mock.fn();
+    /* eslint-enable test/prefer-mock-method */
   });
 
   test("return value", () => {
     fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
-        deps.readlinkSync.resetHistory();
-        deps.readlinkSync.returns(returnValue);
+        deps.readlinkSync.mock.resetCalls();
+        deps.readlinkSync.mock.mockReturnValue(returnValue);
 
         const result = readlinkSync(path, deps);
         assert.equal(result, returnValue);
@@ -37,8 +38,8 @@ suite("readlink", () => {
         fc.string(),
         fc.string().map((message) => new Error(message)),
         (path, error) => {
-          deps.readlinkSync.resetHistory();
-          deps.readlinkSync.throws(error);
+          deps.readlinkSync.mock.resetCalls();
+          deps.readlinkSync.mock.mockThrownValue(error);
 
           assert.throws(
             () => {
@@ -54,12 +55,12 @@ suite("readlink", () => {
   test("fs usage", () => {
     fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
-        deps.readlinkSync.resetHistory();
-        deps.readlinkSync.returns(returnValue);
+        deps.readlinkSync.mock.resetCalls();
+        deps.readlinkSync.mock.mockReturnValue(returnValue);
 
         readlinkSync(path, deps);
-        assert.equal(deps.readlinkSync.callCount, 1);
-        assert.ok(deps.readlinkSync.calledWithExactly(path));
+        assert.equal(deps.readlinkSync.mock.callCount(), 1);
+        assert.ok(deps.readlinkSync.mock.calls[0].arguments, [path]);
       }),
     );
   });
