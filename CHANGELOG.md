@@ -9,6 +9,10 @@ Versioning].
 
 ## Unreleased
 
+- _No changes yet_
+
+## 3.2.0 (2026-12-27)
+
 - Harden CMD escaping against editing/replacing text in variables. ([#2904])
 - Add option to reject sparse arrays as a defense in depth. ([#2890])
 
