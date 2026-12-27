@@ -27,6 +27,7 @@ relevant sections of this document.
 - [Documentation](#documentation)
   - [Package Documentation](#package-documentation)
   - [Code Documentation](#code-documentation)
+- [Guides](#guides)
 - [AI Use Policy](#ai-use-policy)
 
 ---
@@ -671,6 +672,37 @@ const john = "John Doe";
 
 ---
 
+## Guides
+
+This section provides suggestion to help with the development of this library.
+
+### CMD on Linux
+
+For testing purposes, it is possible to use [Wine] to run CMD. Wine ships with
+CMD included so all that is necessary is to install it. Note that this should
+only be used for testing and must not be considered ground truth.
+
+For example, with `apt`:
+
+```shell
+apt install -y wine
+```
+
+Then, you can invoke CMD as shown below. Import the escaping logic for CMD
+directly from the internals to bypass the system-dependent shell resolution.
+
+```javascript
+import { exec } from "node:child_process";
+import { getEscapeFunction } from "./src/internal/win/cmd.js";
+const escape = getEscapeFunction();
+const escaped = escape("&& ls");
+exec(`wine cmd.exe /d /s /c 'echo ${escaped}'`, (error, stdout) => {
+  console.log(error || stdout);
+});
+```
+
+---
+
 ## AI Use Policy
 
 This project accepts contributions made with the help of AI, but the commit
@@ -710,3 +742,4 @@ AI tools must not be the commit author or listed in a `Co-authored-by` tag.
 [security policy]: ./SECURITY.md
 [stryker mutator]: https://stryker-mutator.io/
 [typescript]: https://www.typescriptlang.org/
+[wine]: https://www.winehq.org/
