@@ -108,7 +108,7 @@
     "check:md:code": "npm run _eslint -- \"**/*.md**\"",
     "check:md:text": "npm run _eslint -- \"**/*.md\"",
     "check:secrets": "secretlint \"**/*\"",
-    "check:types": "tsd",
+    "check:types": "tsd --files \"test/types/*.test-d.ts\" .",
     "check:yml": "npm run _eslint -- \"**/*.yml\"",
     "clean": "git clean --force -X .cache/ .temp/ _reports/",
     "coverage": "npm-run-all coverage:*",

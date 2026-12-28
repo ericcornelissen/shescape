@@ -156,7 +156,7 @@ your changes if applicable:
 Even though this project is written in JavaScript, it provides [TypeScript] type
 definitions out-of-the-box. All type definitions are specified in `*.d.ts`. Such
 files only need to change if the public API of the project changes. The type
-definitions are checked using [tsd].
+definitions are checked using [tsd] with tests defined at `test/types`.
 
 #### Building
 
