@@ -9,8 +9,6 @@ import * as shescape from "../../src/stateless.js";
 
 const options = { shell: "eshample" };
 
-/* API */
-
 // escape
 expectType<string>(shescape.escape("foobar"));
 expectType<string>(shescape.escape("foobar", options));

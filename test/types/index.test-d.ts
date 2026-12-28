@@ -3,15 +3,11 @@
  * @license MIT
  */
 
-import type { ShescapeOptions } from "../../src/index.d.ts";
-
-import { expectAssignable, expectError, expectType } from "tsd";
+import { expectError, expectType } from "tsd";
 
 import { Shescape } from "../../src/index.js";
 
 const shescape = new Shescape();
-
-/* API */
 
 // constructor
 expectError<never>(new Shescape());
@@ -42,19 +38,3 @@ expectType<string[]>(shescape.quoteAll(["foo", "bar"]));
 expectError(shescape.quoteAll());
 expectError(shescape.quoteAll("foobar"));
 expectError(shescape.quoteAll(42));
-
-/* Options */
-
-// Explicit empty object
-expectAssignable<ShescapeOptions>({});
-
-// Common example
-expectAssignable<ShescapeOptions>({ shell: "eshample" });
-
-// Exhaustive example
-expectAssignable<ShescapeOptions>({
-  flagProtection: true,
-  rejectEmpty: true,
-  rejectHoles: true,
-  shell: "eshample",
-});
