@@ -104,7 +104,7 @@ export class Shescape {
    * @throws {Error} The shell is not supported or could not be found.
    * @since 2.0.0
    */
-  constructor(options: ShescapeOptions);
+  constructor(options?: ShescapeOptions);
 
   /**
    * Take a single value, the argument, and escape any dangerous characters.

@@ -9,7 +9,7 @@ Versioning].
 
 ## Unreleased
 
-- _No changes yet_
+- Improve TypeScript type definitions. ([#2908])
 
 ## 3.2.0 (2026-12-27)
 
@@ -470,6 +470,7 @@ Versioning].
 [#2869]: https://github.com/ericcornelissen/shescape/pull/2869
 [#2890]: https://github.com/ericcornelissen/shescape/pull/2890
 [#2904]: https://github.com/ericcornelissen/shescape/pull/2904
+[#2908]: https://github.com/ericcornelissen/shescape/pull/2908
 [552e8ea]: https://github.com/ericcornelissen/shescape/commit/552e8eab56861720b1d4e5474fb65741643358f9
 [GHSA-3g7p-8qhx-mc8r]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-3g7p-8qhx-mc8r
 [GHSA-446w-rrm4-r47f]: https://github.com/ericcornelissen/shescape/security/advisories/GHSA-446w-rrm4-r47f
