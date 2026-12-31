@@ -67,7 +67,7 @@
     "eslint": "10.17.0",
     "eslint-node-test": "1.0.1",
     "eslint-plugin-depend": "1.5.0",
-    "eslint-plugin-jsdoc": "65.10.3",
+    "eslint-plugin-jsdoc": "65.10.4",
     "eslint-plugin-perfectionist": "5.13.0",
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-unicorn": "81.0.2",
