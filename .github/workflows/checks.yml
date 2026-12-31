@@ -25,6 +25,7 @@ jobs:
           - manifest
           - md
           - secrets
+          - types
           - yml
     steps:
       - name: Verify action checksums
