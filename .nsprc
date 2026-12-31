@@ -4,6 +4,16 @@
     "expiry": "2027-06-01",
     "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6361, https://github.com/istanbuljs/test-exclude/issues/78; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
   },
+  "GHSA-ph72-6qx5-m2gq": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6361, https://github.com/istanbuljs/test-exclude/issues/78, https://github.com/jslicense/licensee.js/pull/112; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-w4g8-mp59-hhc3": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6361, https://github.com/istanbuljs/test-exclude/issues/78, https://github.com/jslicense/licensee.js/pull/112; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
   "GHSA-238p-pmpm-9mq7": {
     "active": true,
     "expiry": "2027-06-01",
@@ -125,6 +135,61 @@
     "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
   },
   "GHSA-9239-v992-p74f": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-hjrx-998g-jwmr": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-9pfw-68pj-348w": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-2h56-6pjq-xv8m": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-5vw7-xqq4-x9hg": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-5mp5-f8vr-fwgg": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-qm2x-gh7j-rqqf": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-8282-h5g3-523j": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-844h-fxvq-x544": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-p4w4-63wp-74wq": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-fv35-hr65-fh5c": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
+  },
+  "GHSA-q375-c72j-q2hj": {
     "active": true,
     "expiry": "2027-06-01",
     "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
