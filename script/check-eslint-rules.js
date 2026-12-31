@@ -45,6 +45,7 @@ if (unconfigured.size > 0) {
     const link = links.has(rule) ? `(<${links.get(rule)}>)` : "";
     console.log(`${text} ${link}`);
   }
+
   console.log("");
   console.log(
     unconfigured.size,
@@ -64,6 +65,7 @@ if (overconfigured.length > 0) {
   for (const rule of overconfigured) {
     console.log(`'${rule}'`);
   }
+
   console.log("");
   console.log(
     overconfigured.length,
