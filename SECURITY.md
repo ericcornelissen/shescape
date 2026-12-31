@@ -106,7 +106,7 @@ disclosure.
 All advisories are listed in the table below, ordered most to least recent by
 publication date.
 
-| ID                    | Date       | Affected versions          | Patched versions           | Credit    |
+| ID                    | Date       | Affected version(s)        | Patched version(s)         | Credit    |
 | :-------------------- | :--------- | :------------------------- | :------------------------- | :-------- |
 | `GHSA-pq3q-fqqg-72v9` | 2026-12-27 | `<3.2.0`                   | `>=3.2.0`                  | AGIPOO    |
 | `GHSA-j44h-fqhh-fh28` | 2026-08-01 | `<2.1.15, >=3.0.0 <3.0.2`  | `>=2.1.15 <3.0.0, >=3.0.2` | alimony   |
