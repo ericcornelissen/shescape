@@ -3,6 +3,6 @@
 * text=auto
 
 # don't diff machine generated files
-.github/workflows/gha.sum -diff
 test/fuzz/corpus/* -diff
+gha.sum -diff
 package-lock.json -diff

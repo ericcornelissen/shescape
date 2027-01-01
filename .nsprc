@@ -193,5 +193,5 @@
     "active": true,
     "expiry": "2027-06-01",
     "notes": "Tracked in https://github.com/npm/pacote/issues/556; Pending https://github.com/ljharb/get-dep-tree/commit/83248f779e687cf67d0937c5ef6fd9e436c22da2"
-  },
+  }
 }
