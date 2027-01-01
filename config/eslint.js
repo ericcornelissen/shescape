@@ -1367,7 +1367,7 @@ export default [
       "test/max-assertions": [
         "error",
         {
-          max: 6,
+          max: 7,
         },
       ],
       "test/max-nested-describe": ["error"],

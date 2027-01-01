@@ -9,7 +9,9 @@ import { performance } from "node:perf_hooks";
 import { suite, test } from "node:test";
 
 import * as fc from "fast-check";
+import which from "which";
 
+import * as fs from "../../../src/internal/fs.js";
 import * as nosh from "../../../src/internal/no-shell.js";
 import { noShell } from "../../../src/internal/options.js";
 import * as bash from "../../../src/internal/unix/bash.js";
@@ -108,15 +110,14 @@ suite("unix", () => {
 
           unix.getShellName({ env, shell }, { resolveExecutable });
 
-          const call = resolveExecutable.mock.calls[0];
-          assert.deepEqual(call.arguments[0], { env, executable: shell });
-          assert.deepEqual(
+          assert.deepEqual(resolveExecutable.mock.calls[0].arguments, [
+            { env, executable: shell },
             {
-              dirname: call.arguments[1].dirname,
-              resolve: call.arguments[1].resolve,
+              exists: fs.existsSync,
+              followLinks: fs.followLinks,
+              which: which.sync,
             },
-            { dirname: path.dirname, resolve: path.resolve },
-          );
+          ]);
         },
       ),
     );

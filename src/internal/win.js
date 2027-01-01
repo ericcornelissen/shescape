@@ -97,10 +97,8 @@ export function getShellName({ env, shell }, { resolveExecutable }) {
   shell = resolveExecutable(
     { env, executable: shell },
     {
-      dirname: path.dirname,
       exists: fs.existsSync,
-      readlink: fs.readlinkSync,
-      resolve: path.resolve,
+      followLinks: fs.followLinks,
       which: which.sync,
     },
   );
