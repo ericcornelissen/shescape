@@ -14,8 +14,8 @@ import { Shescape as Previouscape } from "shescape-previous";
 import { arbitrary } from "./_.js";
 
 suite("index.js", () => {
-  test("Shescape#constructor", () => {
-    fc.assert(
+  test("Shescape#constructor", async () => {
+    await fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         let errored, previousErrored;
 
@@ -38,16 +38,14 @@ suite("index.js", () => {
     );
   });
 
-  test("Shescape#escape", () => {
-    fc.assert(
+  test("Shescape#escape", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           arg: fc.anything(),
           options: arbitrary.shescapeOptions(),
         }),
         ({ arg, options }) => {
-          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
-
           let shescape, previouscape;
           let result, previousResult;
           let errored, previousErrored;
@@ -73,16 +71,14 @@ suite("index.js", () => {
     );
   });
 
-  test("Shescape#escapeAll", () => {
-    fc.assert(
+  test("Shescape#escapeAll", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           args: fc.oneof(fc.anything(), fc.array(fc.anything())),
           options: arbitrary.shescapeOptions(),
         }),
         ({ args, options }) => {
-          fc.pre(!Object.hasOwn(options || {}, "rejectEmpty"));
-
           let shescape, previouscape;
           let result, previousResult;
           let errored, previousErrored;
@@ -108,8 +104,8 @@ suite("index.js", () => {
     );
   });
 
-  test("Shescape#quote", () => {
-    fc.assert(
+  test("Shescape#quote", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           arg: fc.anything(),
@@ -141,8 +137,8 @@ suite("index.js", () => {
     );
   });
 
-  test("Shescape#quoteAll", () => {
-    fc.assert(
+  test("Shescape#quoteAll", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           args: fc.oneof(fc.anything(), fc.array(fc.anything())),

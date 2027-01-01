@@ -3,7 +3,7 @@
  * @license MPL-2.0
  */
 
-import type { Shescape as ShescapeType } from "./index.d.ts";
+import type { Shescape } from "./index.d.ts";
 
 /**
  * A list of example shell injection strings to test whether or not a function
@@ -22,7 +22,7 @@ export const injectionStrings: string[];
  * A test stub of Shescape that can be instantiated but all methods always fail.
  * This can be used to simulate a failure when using Shescape in your code.
  */
-export const Failscape: ShescapeType;
+export class Failscape extends Shescape {}
 
 /**
  * An optimistic test stub of Shescape that has the same input-output profile as
@@ -34,11 +34,13 @@ export const Failscape: ShescapeType;
  * - Errors on non-stringable inputs.
  * - Errors on non-array inputs where arrays are expected.
  * - Errors when trying to quote when `shell: false`.
+ * - Errors when the escaped string is empty when `rejectEmpty: true`.
+ * - Errors when the array is sparse when `rejectHoles: true`.
  */
-export const Stubscape: ShescapeType;
+export class Stubscape extends Shescape {}
 
 /**
  * A test stub of Shescape that can't be instantiated. This can be used to
  * simulate a failure to instantiate Shescape in your code.
  */
-export const Throwscape: ShescapeType;
+export class Throwscape extends Shescape {}

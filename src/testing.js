@@ -3,7 +3,11 @@
  * @license MPL-2.0
  */
 
-import { checkedToString, ensureArray } from "./internal/reflection.js";
+import {
+  checkedToString,
+  ensureArray,
+  ensureNotSparse,
+} from "./internal/reflection.js";
 
 /**
  * A list of example shell injection strings to test whether or not a function
@@ -88,20 +92,24 @@ export class Failscape {
  * - Errors on non-array inputs where arrays are expected.
  * - Errors when trying to quote when `shell: false`.
  * - Errors when the escaped string is empty when `rejectEmpty: true`.
+ * - Errors when the array is sparse when `rejectHoles: true`.
  */
 export class Stubscape {
   #rejectEmpty;
+  #rejectHoles;
 
   /**
    * Create a new {@link Stubscape} instance.
    *
    * @param {object} [options] The escape options.
    * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
+   * @param {boolean} [options.rejectHoles=false] Are sparse arrays rejected.
    * @param {boolean | string} [options.shell=true] The shell to escape for.
    * @since 2.1.0
    */
   constructor(options = {}) {
     this.#rejectEmpty = Boolean(options.rejectEmpty);
+    this.#rejectHoles = Boolean(options.rejectHoles);
     this.shell = options.shell;
   }
 
@@ -111,6 +119,7 @@ export class Stubscape {
    * @param {string} arg The argument to escape.
    * @returns {string} The escaped argument.
    * @throws {TypeError} The argument is not stringable.
+   * @throws {Error} One escaped argument is empty (and `rejectEmpty` is true).
    * @since 2.1.0
    */
   escape(arg) {
@@ -129,11 +138,18 @@ export class Stubscape {
    * @param {string[]} args The arguments to escape.
    * @returns {string[]} The escaped arguments.
    * @throws {TypeError} The arguments are not an array.
+   * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
    * @throws {TypeError} One of the arguments is not stringable.
+   * @throws {Error} One escaped argument is empty (and `rejectEmpty` is true).
    * @since 2.1.0
    */
   escapeAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.escape(arg));
   }
 
@@ -147,11 +163,12 @@ export class Stubscape {
    * @since 2.1.0
    */
   quote(arg) {
-    if (this.shell === false) {
-      throw new Error("Shell may not be false");
+    const result = checkedToString(arg);
+    if (this.shell !== false) {
+      return result;
     }
 
-    return checkedToString(arg);
+    throw new Error("Quoting is not supported when no shell is used");
   }
 
   /**
@@ -161,12 +178,18 @@ export class Stubscape {
    * @param {string[]} args The arguments to quote and escape.
    * @returns {string[]} The quoted and escaped arguments.
    * @throws {TypeError} The arguments are not an array.
+   * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
    * @throws {TypeError} One of the arguments is not stringable.
    * @throws {Error} Quoting is not supported with `shell: false`.
    * @since 2.1.0
    */
   quoteAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.quote(arg));
   }
 }

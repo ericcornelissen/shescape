@@ -167,8 +167,8 @@ function retry(callback) {
   for (let i = 1; i < 4; i++) {
     try {
       return callback();
-    } catch (error) {
-      console.warn(`::warning::${error.message}`);
+    } catch {
+      console.warn(`::warning::operation failed, waiting ${5 ** i} (${i}/3)`);
       wait(5 ** i);
     }
   }

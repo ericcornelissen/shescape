@@ -17,6 +17,9 @@ jobs:
   initiate:
     name: Initiate
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write # To push a commit
+      pull-requests: write # To open a Pull Request
     steps:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
@@ -29,14 +32,6 @@ jobs:
         with:
           cache: npm
           node-version-file: .nvmrc
-      - name: Create automation token
-        uses: actions/create-github-app-token@v3.4.0
-        id: automation-token
-        with:
-          client-id: ${{ secrets.AUTOMATION_APP_ID }}
-          permission-contents: write # To push a commit
-          permission-pull-requests: write # To open a Pull Request
-          private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
       - name: Install dependencies
         run: npm clean-install
       - name: Bump version
@@ -50,10 +45,9 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8.1.3
         with:
-          token: ${{ steps.automation-token.outputs.token }}
           title: New ${{ github.event.inputs.update_type }} release
           body: |
-            _This Pull Request was created automatically_
+            _This Pull Request was created automatically._
 
             ---
 

@@ -7,7 +7,7 @@
 import * as assert from "node:assert/strict";
 import { test } from "node:test";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { common, runners } from "./_.js";
 
@@ -23,7 +23,7 @@ test("fuzz", async () => {
   assert.notEqual(shell, false, "Fuzzing exec requires a shell");
 
   await fc.assert(
-    fc.asyncProperty(common.arbitaryArg(), async (arg) => {
+    fc.property(common.arbitaryArg(), async (arg) => {
       common.heartbeat();
 
       try {

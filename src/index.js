@@ -4,7 +4,7 @@
  *
  * @overview Entrypoint for the library.
  * @module shescape
- * @version 3.0.3
+ * @version 3.2.0
  * @license MPL-2.0
  */
 
@@ -15,7 +15,11 @@ import { compose } from "./internal/compose.js";
 import { throwIfEmpty } from "./internal/filters.js";
 import { parseOptions } from "./internal/options.js";
 import { getHelpersByPlatform } from "./internal/platforms.js";
-import { checkedToString, ensureArray } from "./internal/reflection.js";
+import {
+  checkedToString,
+  ensureArray,
+  ensureNotSparse,
+} from "./internal/reflection.js";
 
 /**
  * A class to escape user-controlled inputs to shell commands to prevent shell
@@ -59,6 +63,7 @@ import { checkedToString, ensureArray } from "./internal/reflection.js";
 export class Shescape {
   #escape;
   #quote;
+  #rejectHoles;
 
   /**
    * Create a new {@link Shescape} instance.
@@ -66,6 +71,7 @@ export class Shescape {
    * @param {object} [options] The escape options.
    * @param {boolean} [options.flagProtection=true] Is flag protection enabled.
    * @param {boolean} [options.rejectEmpty=false] Are empty arguments rejected.
+   * @param {boolean} [options.rejectHoles=false] Are sparse arrays rejected.
    * @param {boolean | string} [options.shell=true] The shell to escape for.
    * @throws {Error} The shell is not supported or could not be found.
    * @since 2.0.0
@@ -77,7 +83,9 @@ export class Shescape {
     });
 
     options = parseOptions({ env: process.env, options }, platform);
-    const { flagProtection, rejectEmpty, shellName } = options;
+    const { flagProtection, rejectEmpty, rejectHoles, shellName } = options;
+
+    this.#rejectHoles = rejectHoles;
 
     const shell = platform.getShellHelpers(shellName);
     const flagFn = flagProtection ? platform.getFlagFunction() : undefined;
@@ -124,12 +132,18 @@ export class Shescape {
    * @param {string[]} args The arguments to escape.
    * @returns {string[]} The escaped arguments.
    * @throws {TypeError} The arguments are not an array.
+   * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
    * @throws {TypeError} One of the arguments is not stringable.
    * @throws {Error} One escaped argument is empty (and `rejectEmpty` is true).
    * @since 2.0.0
    */
   escapeAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.escape(arg));
   }
 
@@ -161,11 +175,17 @@ export class Shescape {
    * @returns {string[]} The quoted and escaped arguments.
    * @throws {TypeError} The arguments are not an array.
    * @throws {TypeError} One of the arguments is not stringable.
+   * @throws {TypeError} The arguments are sparse (and `rejectHoles` is true).
    * @throws {Error} Quoting is not supported with `shell: false`.
    * @since 2.0.0
    */
   quoteAll(args) {
     ensureArray(args);
+
+    if (this.#rejectHoles) {
+      ensureNotSparse(args);
+    }
+
     return args.map((arg) => this.quote(arg));
   }
 }

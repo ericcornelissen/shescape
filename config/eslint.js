@@ -1758,7 +1758,6 @@ export default [
       ".github/actions/ghasum/",
       ".temp/",
       "node_modules/",
-      "script/maybe-run.js",
     ],
   },
 

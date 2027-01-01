@@ -45,6 +45,16 @@ function isShellPowerShell(shell) {
 }
 
 /**
+ * Checks if the fuzz shell is a Windows shell.
+ *
+ * @param {string} shell The configured shell.
+ * @returns {boolean} `true` if `shell` is a Windows shell, `false` otherwise.
+ */
+function isShellWindows(shell) {
+  return isShellCmd(shell) || isShellPowerShell(shell);
+}
+
+/**
  * Produces the expected echoed output.
  *
  * @param {string} arg The input argument that was echoed.
@@ -116,7 +126,7 @@ export function execQuote({ arg, shell }) {
       } else {
         const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, false);
-        assert.ok(Number(count) === 1 || isShellCmd(shell));
+        assert.ok(Number(count) === 1 || isShellWindows(shell));
         assert.equal(result, expected);
         resolve();
       }
@@ -158,7 +168,7 @@ export function execSyncQuote({ arg, shell }) {
 
   const [, count, result] = stdout.split(/^(\d+) /, 3);
   const expected = getExpectedOutput(arg, shescapeOptions, false);
-  assert.ok(Number(count) === 1 || isShellCmd(shell));
+  assert.ok(Number(count) === 1 || isShellWindows(shell));
   assert.equal(result, expected);
 }
 
@@ -192,7 +202,7 @@ export function execEscape({ arg, shell }) {
       } else {
         const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, true);
-        assert.ok(Number(count) <= 1 || isShellCmd(shell));
+        assert.ok(Number(count) <= 1 || isShellWindows(shell));
         assert.equal(result, expected);
         resolve();
       }
@@ -234,7 +244,7 @@ export function execSyncEscape({ arg, shell }) {
 
   const [, count, result] = stdout.split(/^(\d+) /, 3);
   const expected = getExpectedOutput(arg, shescapeOptions, true);
-  assert.ok(Number(count) <= 1 || isShellCmd(shell));
+  assert.ok(Number(count) <= 1 || isShellWindows(shell));
   assert.equal(result, expected);
 }
 
@@ -272,7 +282,7 @@ export function execFile({ arg, shell }) {
       } else {
         const [, count, result] = stdout.split(/^(\d+) /, 3);
         const expected = getExpectedOutput(arg, shescapeOptions, false);
-        assert.ok(Number(count) === 1 || isShellCmd(shell));
+        assert.ok(Number(count) === 1 || isShellWindows(shell));
         assert.equal(result, expected);
         resolve();
       }
@@ -318,7 +328,7 @@ export function execFileSync({ arg, shell }) {
 
   const [, count, result] = stdout.split(/^(\d+) /, 3);
   const expected = getExpectedOutput(arg, shescapeOptions, false);
-  assert.ok(Number(count) === 1 || isShellCmd(shell));
+  assert.ok(Number(count) === 1 || isShellWindows(shell));
   assert.equal(result, expected);
 }
 
@@ -395,7 +405,7 @@ export function spawn({ arg, shell }) {
   child.stdout.on("data", (data) => {
     const [, count, result] = data.toString().split(/^(\d+) /, 3);
     const expected = getExpectedOutput(arg, shescapeOptions, false);
-    assert.ok(Number(count) === 1 || isShellCmd(shell));
+    assert.ok(Number(count) === 1 || isShellWindows(shell));
     assert.equal(result, expected);
     resolve();
   });
@@ -437,7 +447,7 @@ export function spawnSync({ arg, shell }) {
   } else {
     const [, count, result] = child.stdout.split(/^(\d+) /, 3);
     const expected = getExpectedOutput(arg, shescapeOptions, false);
-    assert.ok(Number(count) === 1 || isShellCmd(shell));
+    assert.ok(Number(count) === 1 || isShellWindows(shell));
     assert.equal(result, expected);
   }
 }
@@ -473,7 +483,7 @@ export function execAsAssignment({ arg, shell }) {
   }
 
   const { promise, resolve, reject } = Promise.withResolvers();
-  if (typeof shell !== "string" || isShellCmd(shell)) {
+  if (typeof shell !== "string" || isShellWindows(shell)) {
     resolve();
     return promise;
   }

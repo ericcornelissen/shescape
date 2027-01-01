@@ -27,6 +27,7 @@ relevant sections of this document.
 - [Documentation](#documentation)
   - [Package Documentation](#package-documentation)
   - [Code Documentation](#code-documentation)
+- [Guides](#guides)
 - [AI Use Policy](#ai-use-policy)
 
 ---
@@ -100,8 +101,6 @@ To be able to contribute you need the following tooling:
 - [git];
 - [Node.js] v26.0.0 or higher and [npm] v11.10.0 or higher;
 - (Recommended) a code editor with [EditorConfig] support;
-- (Suggested) [actionlint] (see `.tool-versions` for preferred version);
-- (Suggested) [ShellCheck] (see `.tool-versions` for preferred version);
 
 ### Workflow
 
@@ -141,7 +140,6 @@ your changes if applicable:
 
 | What                | Command                      |
 | :------------------ | :--------------------------- |
-| CI workflows        | `npm run check:ci`           |
 | Config files        | `npm run check:config`       |
 | Dependencies        | `npm run check:dependencies` |
 | JavaScript          | `npm run check:js`           |
@@ -150,13 +148,15 @@ your changes if applicable:
 | `package-lock.json` | `npm run check:lockfile`     |
 | `package.json`      | `npm run check:manifest`     |
 | MarkDown            | `npm run check:md`           |
+| TypeScript          | `npm run check:types`        |
 | YAML                | `npm run check:yml`          |
 
 #### Typings
 
 Even though this project is written in JavaScript, it provides [TypeScript] type
 definitions out-of-the-box. All type definitions are specified in `*.d.ts`. Such
-files only need to change if the public API of the project changes.
+files only need to change if the public API of the project changes. The type
+definitions are checked using [tsd] with tests defined at `test/types`.
 
 #### Building
 
@@ -674,6 +674,37 @@ const john = "John Doe";
 
 ---
 
+## Guides
+
+This section provides suggestion to help with the development of this library.
+
+### CMD on Linux
+
+For testing purposes, it is possible to use [Wine] to run CMD. Wine ships with
+CMD included so all that is necessary is to install it. Note that this should
+only be used for testing and must not be considered ground truth.
+
+For example, with `apt`:
+
+```shell
+apt install -y wine
+```
+
+Then, you can invoke CMD as shown below. Import the escaping logic for CMD
+directly from the internals to bypass the system-dependent shell resolution.
+
+```javascript
+import { exec } from "node:child_process";
+import { getEscapeFunction } from "./src/internal/win/cmd.js";
+const escape = getEscapeFunction();
+const escaped = escape("&& ls");
+exec(`wine cmd.exe /d /s /c 'echo ${escaped}'`, (error, stdout) => {
+  console.log(error || stdout);
+});
+```
+
+---
+
 ## AI Use Policy
 
 This project accepts contributions made with the help of AI, but the commit
@@ -692,7 +723,6 @@ AI tools must not be the commit author or listed in a `Co-authored-by` tag.
 
 [`node:assert`]: https://nodejs.org/api/assert.html
 [`node:test`]: https://nodejs.org/api/test.html
-[actionlint]: https://github.com/rhysd/actionlint
 [cc by-sa 4.0]: https://creativecommons.org/licenses/by-sa/4.0/
 [bug report]: https://github.com/ericcornelissen/shescape/issues/new?labels=bug&template=bug_report.md
 [editorconfig]: https://editorconfig.org/
@@ -712,6 +742,7 @@ AI tools must not be the commit author or listed in a `Co-authored-by` tag.
 [open issues]: https://github.com/ericcornelissen/shescape/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee
 [prettier]: https://prettier.io/
 [security policy]: ./SECURITY.md
-[shellcheck]: https://www.shellcheck.net/
 [stryker mutator]: https://stryker-mutator.io/
+[tsd]: https://www.npmjs.com/package/tsd
 [typescript]: https://www.typescriptlang.org/
+[wine]: https://www.winehq.org/

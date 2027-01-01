@@ -47,24 +47,3 @@ jobs:
           add-paths: package.json, package-lock.json
           branch: bump-transitive-dependencies
           commit-message: Bump transitive dependencies with `npm update`
-  tooling:
-    name: .tool-versions
-    runs-on: ubuntu-26.04
-    permissions:
-      contents: write # To push a commit
-      pull-requests: write # To open a Pull Request
-    steps:
-      - name: Verify action checksums
-        uses: $/.github/actions/ghasum
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.0
-        with:
-          persist-credentials: false
-      - name: Update tooling
-        uses: ericcornelissen/tool-versions-update-action/pr@v2.2.4
-        with:
-          commit-message: Bump {{updated-tools}} from {{updated-old-versions}} to {{updated-new-versions}}
-          labels: dependencies
-          max: 1
-          pr-title: Bump {{updated-tools}} from {{updated-old-versions}} to {{updated-new-versions}}
-          install-tools: false

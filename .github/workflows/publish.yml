@@ -52,6 +52,14 @@ jobs:
         run: |
           npm run package
           npm pack --pack-destination "${PACKAGE_DIR}"
+      - name: Check release artifact for secrets
+        if: steps.version.outputs.released == 'false'
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}
+        run: |
+          TARGET_DIR=$(mktemp -d)
+          tar -xzf "${PACKAGE_DIR}"/shescape-*.tgz -C "${TARGET_DIR}"
+          npx secretlint "${TARGET_DIR}"
       - name: Upload npm package
         if: steps.version.outputs.released == 'false'
         uses: actions/upload-artifact@v7.0.2

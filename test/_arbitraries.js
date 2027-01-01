@@ -223,6 +223,7 @@ export const shescapeOptions = () =>
       {
         flagProtection: fc.boolean(),
         rejectEmpty: fc.boolean(),
+        rejectHoles: fc.boolean(),
         shell: fc.oneof(
           fc.boolean(),
           fc.constantFrom(null, undefined),
@@ -235,6 +236,25 @@ export const shescapeOptions = () =>
     ),
     { nil: undefined },
   );
+
+/**
+ * The sparseArray arbitrary generates (only) sparse arrays with values from the
+ * provided arbitrary.
+ *
+ * @param {fc.Arbitrary} arbitrary An arbitrary for the contents of the array.
+ * @returns {unknown[]} Arbitrary valid Shescape options.
+ */
+export const sparseArray = (arbitrary) =>
+  fc.array(fc.array(arbitrary), { minLength: 2 }).map((arrays) => {
+    const result = [];
+    for (const array of arrays) {
+      result.push(...array);
+      result.length += 1; // Add a hole
+    }
+    result.length -= 1; // Remove trailing hole
+
+    return result;
+  });
 
 /**
  * The escapeTestcase arbitrary generates valid (`options`, `arg`), (`options`,
@@ -257,16 +277,26 @@ export const escapeTestcase = (...config) =>
         : fc.constant(null),
       options: shescapeOptions(),
       value: config.includes(escapeTestcase.array)
-        ? fc.array(shescapeArg())
+        ? config.includes(escapeTestcase.extra)
+          ? fc.array(shescapeArg())
+          : fc.oneof(fc.array(shescapeArg()), sparseArray(shescapeArg()))
         : shescapeArg(),
     })
     .filter(({ extraArg, options, value }) => {
       if (options?.rejectEmpty) {
         let shescape;
         try {
-          shescape = new Shescape({ ...options, rejectEmpty: false });
+          shescape = new Shescape({
+            ...options,
+            rejectEmpty: false,
+            rejectHoles: false,
+          });
         } catch {
-          shescape = new Stubscape({ ...options, rejectEmpty: false });
+          shescape = new Stubscape({
+            ...options,
+            rejectEmpty: false,
+            rejectHoles: false,
+          });
         }
 
         const result = Array.isArray(value)
@@ -278,6 +308,14 @@ export const escapeTestcase = (...config) =>
 
         if (extraArg !== null && shescape.escape(extraArg) === "") {
           return false;
+        }
+      }
+
+      if (options?.rejectHoles && Array.isArray(value)) {
+        for (let index = 0; index < value.length; index += 1) {
+          if (!Object.hasOwn(value, index)) {
+            return false;
+          }
         }
       }
 
@@ -315,8 +353,21 @@ export const quoteTestcase = (...config) =>
         : fc.constant(null),
       options: shescapeOptions().filter((options) => options?.shell !== false),
       value: config.includes(quoteTestcase.array)
-        ? fc.array(shescapeArg())
+        ? config.includes(escapeTestcase.extra)
+          ? fc.array(shescapeArg())
+          : fc.oneof(fc.array(shescapeArg()), sparseArray(shescapeArg()))
         : shescapeArg(),
+    })
+    .filter(({ options, value }) => {
+      if (options?.rejectHoles && Array.isArray(value)) {
+        for (let index = 0; index < value.length; index += 1) {
+          if (!Object.hasOwn(value, index)) {
+            return false;
+          }
+        }
+      }
+
+      return true;
     })
     .map(({ extraArg, options, value }) => ({
       options,

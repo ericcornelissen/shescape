@@ -9,7 +9,7 @@ import * as path from "node:path";
 import * as process from "node:process";
 
 import { bash } from "@ericcornelissen/arbitrary-bash";
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 /**
  * Create a fast-check arbitrary that generates shell argument.
@@ -27,8 +27,47 @@ export function arbitaryArg() {
   const shell = getFuzzShell();
   if (shell) {
     switch (true) {
-      case shell.endsWith("bash"): {
-        arbitraries.push(bash().filter((cmd) => cmd.length < 2 ** 15));
+      case shell.includes("cmd"): {
+        arbitraries.push(stringOf("\0\u{8}\u{1B}\u{9B}\n\r!&()<>^|\"'%\\ a"));
+        break;
+      }
+      case shell.includes("bash"): {
+        arbitraries.push(
+          stringOf("\0\u{8}\u{1B}\u{9B}\n\r\\#:=~\"$&'()*;<>?[]`{}| a"),
+          bash().filter((cmd) => cmd.length < 2 ** 15),
+        );
+        break;
+      }
+      case shell.includes("busybox"): {
+        arbitraries.push(
+          stringOf("\0\u{8}\u{1B}\u{9B}\n\r\\#:=~\"$&'()*;<>?[]`{}| a"),
+        );
+        break;
+      }
+      case shell.includes("csh"): {
+        arbitraries.push(
+          stringOf("\0\u{8}\u{1B}\u{9B}\u{A0}\n\r\\~!\"#$&'()*;<>?[]`{}| a"),
+        );
+        break;
+      }
+      case shell.includes("dash"): {
+        arbitraries.push(
+          stringOf("\0\u{8}\u{1B}\u{9B}\n\r\\#:=~\"$&'()*;<>?[]`| a"),
+        );
+        break;
+      }
+      case shell.includes("powershell"): {
+        arbitraries.push(
+          stringOf(
+            "\0\u{8}\u{1B}\u{9B}\u{85}\n\r`!*>#-:<>@]$&'(),;{}|‘’‚‛“”„\"\\ a1",
+          ),
+        );
+        break;
+      }
+      case shell.includes("zsh"): {
+        arbitraries.push(
+          stringOf("\0\u{8}\u{1B}\u{9B}\n\r\\:=\"#$&'()*;<>?[]^`{}|~ a"),
+        );
         break;
       }
     }
@@ -50,7 +89,7 @@ export function corpus() {
   for (const file of files) {
     const filepath = path.resolve(corpusDirectory, file);
     const example = fs.readFileSync(filepath, { encoding: "utf8" });
-    entries.push(example);
+    entries.push([example]);
   }
 
   return entries;
@@ -151,4 +190,15 @@ function hash(value) {
   hasher.update(value);
   const valueHash = hasher.digest("hex");
   return valueHash;
+}
+
+/**
+ * Create an arbitrary to generate strings using a fixed character set.
+ *
+ * @param {string} characters A string of characters of interest.
+ * @returns {string} Arbitrary strings consisting of `characters`.
+ */
+function stringOf(characters) {
+  const unique = new Set(characters);
+  return fc.string({ unit: fc.constantFrom(...unique) });
 }

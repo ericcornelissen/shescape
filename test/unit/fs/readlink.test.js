@@ -19,8 +19,8 @@ suite("readlink", () => {
     deps.readlinkSync = sinon.mock();
   });
 
-  test("return value", () => {
-    fc.assert(
+  test("return value", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
         deps.readlinkSync.resetHistory();
         deps.readlinkSync.returns(returnValue);
@@ -31,8 +31,8 @@ suite("readlink", () => {
     );
   });
 
-  test("error", () => {
-    fc.assert(
+  test("error", async () => {
+    await fc.assert(
       fc.property(
         fc.string(),
         fc.string().map((message) => new Error(message)),
@@ -51,8 +51,8 @@ suite("readlink", () => {
     );
   });
 
-  test("fs usage", () => {
-    fc.assert(
+  test("fs usage", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
         deps.readlinkSync.resetHistory();
         deps.readlinkSync.returns(returnValue);
