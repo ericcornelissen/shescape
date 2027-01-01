@@ -20,15 +20,13 @@ suite("index.js", () => {
         let errored, previousErrored;
 
         try {
-          // eslint-disable-next-line no-new
-          new Shescape(options);
+          const _ = new Shescape(options);
         } catch {
           errored = true;
         }
 
         try {
-          // eslint-disable-next-line no-new
-          new Previouscape(options);
+          const _ = new Previouscape(options);
         } catch {
           previousErrored = true;
         }

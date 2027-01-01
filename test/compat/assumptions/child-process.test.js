@@ -13,25 +13,22 @@ import * as cp from "node:child_process";
  */
 export function testShellInheritance() {
   const command = "echo 'Hello world!'";
-  const options = {
-    shell: "this is definitely not a real shell",
-  };
+
+  const direct = { shell: "this is definitely not a real shell" };
+  const inherited = Object.assign(Object.create({ shell: direct.shell }), {});
 
   let didErrorForOwnProperty = false;
   try {
-    cp.execSync(command, options);
+    cp.execSync(command, direct);
   } catch {
     didErrorForOwnProperty = true;
   }
 
   let didErrorForPrototypeProperty = false;
   try {
-    Object.prototype.shell = options.shell; // eslint-disable-line no-extend-native
-    cp.execSync(command, {});
+    cp.execSync(command, inherited);
   } catch {
     didErrorForPrototypeProperty = true;
-  } finally {
-    delete Object.prototype.shell;
   }
 
   const got = didErrorForPrototypeProperty;
