@@ -1367,7 +1367,7 @@ export default [
       "test/max-assertions": [
         "error",
         {
-          max: 6,
+          max: 7,
         },
       ],
       "test/max-nested-describe": ["error"],
@@ -1438,7 +1438,7 @@ export default [
       "test/prefer-lowercase-title": ["off"],
       "test/prefer-mock-accessor": ["error"],
       "test/prefer-mock-call-count": ["error"],
-      "test/prefer-mock-method": ["error"],
+      "test/prefer-mock-method": ["off"],
       "test/prefer-strict-assert": ["error"],
       "test/prefer-test-context-assert": ["error"],
       "test/prefer-todo": ["error"],
