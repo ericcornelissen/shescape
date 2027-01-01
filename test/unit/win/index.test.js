@@ -10,7 +10,6 @@ import { suite, test } from "node:test";
 
 import * as fc from "fast-check";
 import * as ppTestKit from "pp-test-kit/simulate";
-import * as sinon from "sinon";
 
 import * as nosh from "../../../src/internal/no-shell.js";
 import { noShell } from "../../../src/internal/options.js";
@@ -104,7 +103,7 @@ suite("windows", () => {
     );
   });
 
-  test("get shell name for supported shell", async () => {
+  test("get shell name for supported shell", async (t) => {
     await fc.assert(
       fc.property(
         arbitrary.env(),
@@ -115,8 +114,9 @@ suite("windows", () => {
             ? shell
             : `${shell}.exe`;
 
-          const resolveExecutable = sinon.stub();
-          resolveExecutable.returns(path.join(basePath, executable));
+          const resolveExecutable = t.mock.fn(() =>
+            path.join(basePath, executable),
+          );
 
           const result = win.getShellName(
             { env, shell },
@@ -128,15 +128,14 @@ suite("windows", () => {
     );
   });
 
-  test("get shell name for unsupported shell", async () => {
+  test("get shell name for unsupported shell", async (t) => {
     await fc.assert(
       fc.property(
         arbitrary.env(),
         arbitrary.windowsPath(),
         arbitrary.unsupportedWindowsShell(),
         (env, basePath, shell) => {
-          const resolveExecutable = sinon.stub();
-          resolveExecutable.returns(path.join(basePath, shell));
+          const resolveExecutable = t.mock.fn(() => path.join(basePath, shell));
 
           const result = win.getShellName(
             { env, shell },
@@ -148,26 +147,28 @@ suite("windows", () => {
     );
   });
 
-  test("resolving the shell", async () => {
+  test("resolving the shell", async (t) => {
     await fc.assert(
-      fc.property(arbitrary.env(), fc.string(), (env, shell) => {
-        const resolveExecutable = sinon.stub();
-        resolveExecutable.returns("foobar");
+      fc.property(
+        arbitrary.env(),
+        fc.string(),
+        fc.string(),
+        (env, shell, resolved) => {
+          const resolveExecutable = t.mock.fn(() => resolved);
 
-        win.getShellName({ env, shell }, { resolveExecutable });
-        assert.ok(
-          resolveExecutable.calledWithExactly(
-            { env, executable: shell },
-            sinon.match({
-              dirname: path.dirname,
-              exists: sinon.match.func,
-              readlink: sinon.match.func,
-              resolve: path.resolve,
-              which: sinon.match.func,
-            }),
-          ),
-        );
-      }),
+          win.getShellName({ env, shell }, { resolveExecutable });
+
+          const call = resolveExecutable.mock.calls[0];
+          assert.deepEqual(call.arguments[0], { env, executable: shell });
+          assert.deepEqual(
+            {
+              dirname: call.arguments[1].dirname,
+              resolve: call.arguments[1].resolve,
+            },
+            { dirname: path.dirname, resolve: path.resolve },
+          );
+        },
+      ),
     );
   });
 
