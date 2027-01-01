@@ -20,8 +20,8 @@ import * as unix from "./unix.test.js";
 import * as win from "./win.test.js";
 
 try {
-  // eslint-disable-next-line prefer-regex-literals, no-invalid-regexp, no-new, regexp/no-non-standard-flag
-  new RegExp("", "l");
+  // eslint-disable-next-line prefer-regex-literals, no-invalid-regexp, regexp/no-non-standard-flag
+  const _ = new RegExp("", "l");
 } catch {
   throw new Error(
     "test suite must be run with '--enable-experimental-regexp-engine'",

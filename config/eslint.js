@@ -795,7 +795,9 @@ export default [
       "no-unused-vars": [
         "error",
         {
-          argsIgnorePattern: "_.+",
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          reportUsedIgnorePattern: true,
         },
       ],
       "no-use-before-define": ["off"],

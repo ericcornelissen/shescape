@@ -507,7 +507,7 @@ suite("testing", () => {
       fc.property(arbitrary.shescapeOptions(), (options) => {
         assert.throws(
           () => {
-            new Throwscape(options); // eslint-disable-line no-new
+            const _ = new Throwscape(options);
           },
           {
             name: "Error",

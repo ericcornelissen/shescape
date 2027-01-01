@@ -23,15 +23,13 @@ suite("testing.js", () => {
         let errored, previousErrored;
 
         try {
-          // eslint-disable-next-line no-new
-          new Stubscape(options);
+          const _ = new Stubscape(options);
         } catch {
           errored = true;
         }
 
         try {
-          // eslint-disable-next-line no-new
-          new PreviousStub(options);
+          const _ = new PreviousStub(options);
         } catch {
           previousErrored = true;
         }
@@ -179,15 +177,13 @@ suite("testing.js", () => {
         let errored, previousErrored;
 
         try {
-          // eslint-disable-next-line no-new
-          new Throwscape(options);
+          const _ = new Throwscape(options);
         } catch {
           errored = true;
         }
 
         try {
-          // eslint-disable-next-line no-new
-          new PreviousThrow(options);
+          const _ = new PreviousThrow(options);
         } catch {
           previousErrored = true;
         }

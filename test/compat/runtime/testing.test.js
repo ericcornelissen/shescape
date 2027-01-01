@@ -130,8 +130,7 @@ export async function testThrowscapeConstructor() {
   await fc.assert(
     fc.property(arbitrary.shescapeOptions(), (options) => {
       try {
-        // eslint-disable-next-line no-new
-        new Throwscape(options);
+        const _ = new Throwscape(options);
       } catch (error) {
         const knownErrors = ["Can't be instantiated"];
 

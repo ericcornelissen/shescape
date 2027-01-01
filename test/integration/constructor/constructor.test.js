@@ -19,7 +19,7 @@ suite("Shescape#constructor", () => {
 
     assert.throws(
       () => {
-        new Shescape({ shell }); // eslint-disable-line no-new
+        const _ = new Shescape({ shell });
       },
       { name: "Error" },
     );
@@ -30,7 +30,7 @@ suite("Shescape#constructor", () => {
 
     assert.throws(
       () => {
-        new Shescape({ shell }); // eslint-disable-line no-new
+        const _ = new Shescape({ shell });
       },
       { name: "Error" },
     );
@@ -46,8 +46,7 @@ suite("Shescape#constructor", () => {
           .map((options) => ppTestKit.wrap(options)),
         (options) => {
           try {
-            // eslint-disable-next-line no-new
-            new Shescape(options);
+            const _ = new Shescape(options);
           } catch {
             // Not concerned about functional correctness
           }

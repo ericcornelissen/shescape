@@ -1,5 +1,3 @@
-/* eslint-disable no-extend-native */
-
 /**
  * @overview Contains unit tests for the `checkedToString` function.
  * @license MIT
@@ -25,6 +23,7 @@ suite("checkedToString", () => {
   });
 
   test("string.prototype.toString does not return a string", () => {
+    /* eslint-disable no-extend-native */
     const stringToStringBackup = String.prototype.toString;
     String.prototype.toString = () => null;
 
@@ -33,6 +32,7 @@ suite("checkedToString", () => {
     String.prototype.toString = stringToStringBackup;
 
     assert.equal(result, "");
+    /* eslint-enable no-extend-native */
   });
 
   test("stringable values", async () => {
