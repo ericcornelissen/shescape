@@ -7,7 +7,6 @@ import * as assert from "node:assert/strict";
 import { beforeEach, suite, test } from "node:test";
 
 import * as fc from "fast-check";
-import * as sinon from "sinon";
 
 import { resolveExecutable } from "../../../src/internal/executables.js";
 import { noShell, parseOptions } from "../../../src/internal/options.js";
@@ -22,12 +21,10 @@ const arbitraryInput = () =>
 suite("parseOptions", () => {
   const deps = {};
 
-  beforeEach(() => {
-    deps.getDefaultShell = sinon.stub();
-    deps.getShellName = sinon.stub();
-    deps.isShellSupported = sinon.stub();
-
-    deps.isShellSupported.returns(true);
+  beforeEach((t) => {
+    deps.getDefaultShell = t.mock.fn();
+    deps.getShellName = t.mock.fn();
+    deps.isShellSupported = t.mock.fn(() => true);
   });
 
   test("flag protection not specified", async () => {
@@ -186,11 +183,20 @@ suite("parseOptions", () => {
           args.options.shell = providedShell;
 
           const result = parseOptions(args, deps);
-          assert.equal(deps.getDefaultShell.callCount, 0);
-          assert.equal(deps.getShellName.callCount, 0);
           assert.equal(result.shellName, noShell);
+
+          assert.equal(deps.getDefaultShell.mock.callCount(), 0);
+          assert.equal(deps.getShellName.mock.callCount(), 0);
         },
       ),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.getDefaultShell.mock.resetCalls();
+            deps.getShellName.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 
@@ -201,27 +207,35 @@ suite("parseOptions", () => {
         fc.string(),
         fc.string(),
         (args, defaultShell, shellName) => {
-          deps.getDefaultShell.resetHistory();
-          deps.getDefaultShell.returns(defaultShell);
-          deps.getShellName.resetHistory();
-          deps.getShellName.returns(shellName);
+          deps.getDefaultShell.mock.mockReturnValue(defaultShell);
+          deps.getShellName.mock.mockReturnValue(shellName);
 
           const env = args.env;
           delete args.options.shell;
 
           const result = parseOptions(args, deps);
-          assert.equal(deps.getDefaultShell.callCount, 1);
-          assert.ok(deps.getDefaultShell.calledWithExactly({ env }));
-          assert.equal(deps.getShellName.callCount, 1);
-          assert.ok(
-            deps.getShellName.calledWithExactly(
-              { env, shell: defaultShell },
-              { resolveExecutable },
-            ),
-          );
           assert.equal(result.shellName, shellName);
+
+          assert.equal(deps.getDefaultShell.mock.callCount(), 1);
+          assert.deepEqual(deps.getDefaultShell.mock.calls[0].arguments, [
+            { env },
+          ]);
+
+          assert.equal(deps.getShellName.mock.callCount(), 1);
+          assert.deepEqual(deps.getShellName.mock.calls[0].arguments, [
+            { env, shell: defaultShell },
+            { resolveExecutable },
+          ]);
         },
       ),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.getDefaultShell.mock.resetCalls();
+            deps.getShellName.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 
@@ -233,27 +247,35 @@ suite("parseOptions", () => {
         fc.string(),
         fc.string(),
         (args, providedShell, defaultShell, shellName) => {
-          deps.getDefaultShell.resetHistory();
-          deps.getDefaultShell.returns(defaultShell);
-          deps.getShellName.resetHistory();
-          deps.getShellName.returns(shellName);
+          deps.getDefaultShell.mock.mockReturnValue(defaultShell);
+          deps.getShellName.mock.mockReturnValue(shellName);
 
           const env = args.env;
           args.options.shell = providedShell;
 
           const result = parseOptions(args, deps);
-          assert.equal(deps.getDefaultShell.callCount, 1);
-          assert.ok(deps.getDefaultShell.calledWithExactly({ env }));
-          assert.equal(deps.getShellName.callCount, 1);
-          assert.ok(
-            deps.getShellName.calledWithExactly(
-              { env, shell: defaultShell },
-              { resolveExecutable },
-            ),
-          );
           assert.equal(result.shellName, shellName);
+
+          assert.equal(deps.getDefaultShell.mock.callCount(), 1);
+          assert.deepEqual(deps.getDefaultShell.mock.calls[0].arguments, [
+            { env },
+          ]);
+
+          assert.equal(deps.getShellName.mock.callCount(), 1);
+          assert.deepEqual(deps.getShellName.mock.calls[0].arguments, [
+            { env, shell: defaultShell },
+            { resolveExecutable },
+          ]);
         },
       ),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.getDefaultShell.mock.resetCalls();
+            deps.getShellName.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 
@@ -265,27 +287,35 @@ suite("parseOptions", () => {
         fc.string(),
         fc.string(),
         (args, providedShell, defaultShell, shellName) => {
-          deps.getDefaultShell.resetHistory();
-          deps.getDefaultShell.returns(defaultShell);
-          deps.getShellName.resetHistory();
-          deps.getShellName.returns(shellName);
+          deps.getDefaultShell.mock.mockReturnValue(defaultShell);
+          deps.getShellName.mock.mockReturnValue(shellName);
 
           const env = args.env;
           args.options.shell = providedShell;
 
           const result = parseOptions(args, deps);
-          assert.equal(deps.getDefaultShell.callCount, 1);
-          assert.ok(deps.getDefaultShell.calledWithExactly({ env }));
-          assert.equal(deps.getShellName.callCount, 1);
-          assert.ok(
-            deps.getShellName.calledWithExactly(
-              { env, shell: defaultShell },
-              { resolveExecutable },
-            ),
-          );
           assert.equal(result.shellName, shellName);
+
+          assert.equal(deps.getDefaultShell.mock.callCount(), 1);
+          assert.deepEqual(deps.getDefaultShell.mock.calls[0].arguments, [
+            { env },
+          ]);
+
+          assert.equal(deps.getShellName.mock.callCount(), 1);
+          assert.deepEqual(deps.getShellName.mock.calls[0].arguments, [
+            { env, shell: defaultShell },
+            { resolveExecutable },
+          ]);
         },
       ),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.getDefaultShell.mock.resetCalls();
+            deps.getShellName.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 
@@ -296,32 +326,37 @@ suite("parseOptions", () => {
         fc.string(),
         fc.string(),
         (args, providedShell, shellName) => {
-          deps.getShellName.resetHistory();
-          deps.getShellName.returns(shellName);
+          deps.getShellName.mock.mockReturnValue(shellName);
 
           const env = args.env;
           args.options.shell = providedShell;
 
           const result = parseOptions(args, deps);
-          assert.equal(deps.getDefaultShell.callCount, 0);
-          assert.equal(deps.getShellName.callCount, 1);
-          assert.ok(
-            deps.getShellName.calledWithExactly(
-              { env, shell: providedShell },
-              { resolveExecutable },
-            ),
-          );
           assert.equal(result.shellName, shellName);
+
+          assert.equal(deps.getDefaultShell.mock.callCount(), 0);
+
+          assert.equal(deps.getShellName.mock.callCount(), 1);
+          assert.deepEqual(deps.getShellName.mock.calls[0].arguments, [
+            { env, shell: providedShell },
+            { resolveExecutable },
+          ]);
         },
       ),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.getDefaultShell.mock.resetCalls();
+            deps.getShellName.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 
   test("shell is not inherited", async () => {
     await fc.assert(
       fc.property(arbitraryInput(), fc.string(), (args, inheritedShell) => {
-        deps.getShellName.resetHistory();
-
         delete args.options.shell;
 
         args.options = Object.assign(
@@ -330,25 +365,41 @@ suite("parseOptions", () => {
         );
 
         parseOptions(args, deps);
-        assert.equal(deps.getShellName.callCount, 1);
-        assert.ok(
-          deps.getShellName.calledWith(sinon.match({ shell: undefined })),
+
+        assert.equal(deps.getShellName.mock.callCount(), 1);
+        assert.equal(
+          deps.getShellName.mock.calls[0].arguments[0].shell,
+          undefined,
         );
       }),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.getShellName.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 
   test("shell is supported", async () => {
     await fc.assert(
       fc.property(arbitraryInput(), (args) => {
-        deps.isShellSupported.resetHistory();
-        deps.isShellSupported.returns(true);
+        deps.isShellSupported.mock.mockReturnValue(true);
 
         assert.doesNotThrow(() => {
           parseOptions(args, deps);
         });
-        assert.equal(deps.isShellSupported.callCount, 1);
+
+        assert.equal(deps.isShellSupported.mock.callCount(), 1);
       }),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.isShellSupported.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 
@@ -359,9 +410,8 @@ suite("parseOptions", () => {
         fc.oneof(fc.string(), fc.constantFrom(true, null, undefined)),
         fc.string(),
         (args, providedShell, shellName) => {
-          deps.isShellSupported.resetHistory();
-          deps.isShellSupported.returns(false);
-          deps.getShellName.returns(shellName);
+          deps.getShellName.mock.mockReturnValue(shellName);
+          deps.isShellSupported.mock.mockReturnValue(false);
 
           args.options.shell = providedShell;
 
@@ -374,9 +424,17 @@ suite("parseOptions", () => {
               message: `Shescape does not support the shell ${shellName}`,
             },
           );
-          assert.equal(deps.isShellSupported.callCount, 1);
+
+          assert.equal(deps.isShellSupported.mock.callCount(), 1);
         },
       ),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.isShellSupported.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 });
