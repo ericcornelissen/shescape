@@ -15,15 +15,12 @@ suite("readlink", () => {
   const deps = {};
 
   beforeEach((t) => {
-    /* eslint-disable test/prefer-mock-method */
     deps.readlinkSync = t.mock.fn();
-    /* eslint-enable test/prefer-mock-method */
   });
 
   test("return value", async () => {
     await fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
-        deps.readlinkSync.mock.resetCalls();
         deps.readlinkSync.mock.mockReturnValue(returnValue);
 
         const result = readlinkSync(path, deps);
@@ -38,7 +35,6 @@ suite("readlink", () => {
         fc.string(),
         fc.string().map((message) => new Error(message)),
         (path, error) => {
-          deps.readlinkSync.mock.resetCalls();
           deps.readlinkSync.mock.mockThrownValue(error);
 
           assert.throws(
@@ -55,13 +51,20 @@ suite("readlink", () => {
   test("fs usage", async () => {
     await fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
-        deps.readlinkSync.mock.resetCalls();
         deps.readlinkSync.mock.mockReturnValue(returnValue);
 
         readlinkSync(path, deps);
+
         assert.equal(deps.readlinkSync.mock.callCount(), 1);
         assert.deepEqual(deps.readlinkSync.mock.calls[0].arguments, [path]);
       }),
+      {
+        plugins: [
+          fc.beforeEach(() => {
+            deps.readlinkSync.mock.resetCalls();
+          }),
+        ],
+      },
     );
   });
 });

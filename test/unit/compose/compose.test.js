@@ -72,7 +72,6 @@ suite("compose", () => {
           const iterations = Math.ceil((flagResult.length - 2) / 2);
 
           const flagFn = t.mock.fn(() => flagResult);
-
           const escapeFn = t.mock.fn(() => {
             if (escapeFn.mock.callCount() < iterations) {
               return "";
@@ -127,7 +126,6 @@ suite("compose", () => {
           const [emptyCnt, fragments] = flagResult;
 
           const flagFn = t.mock.fn(() => fragments);
-
           const escapeFn = t.mock.fn(() => {
             if (escapeFn.mock.callCount() < emptyCnt) {
               return "";
@@ -230,7 +228,6 @@ suite("compose", () => {
 
           const flagFn = t.mock.fn(() => flagResult);
           const quoteFn = t.mock.fn(() => quoteResult);
-
           const escapeFn = t.mock.fn(() => {
             if (escapeFn.mock.callCount() < iterations) {
               return "";
@@ -288,7 +285,6 @@ suite("compose", () => {
 
           const flagFn = t.mock.fn(() => fragments);
           const quoteFn = t.mock.fn(() => quoteResult);
-
           const escapeFn = t.mock.fn(() => {
             if (escapeFn.mock.callCount() < emptyCnt) {
               return "";

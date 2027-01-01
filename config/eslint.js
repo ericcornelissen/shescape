@@ -1438,7 +1438,7 @@ export default [
       "test/prefer-lowercase-title": ["off"],
       "test/prefer-mock-accessor": ["error"],
       "test/prefer-mock-call-count": ["error"],
-      "test/prefer-mock-method": ["error"],
+      "test/prefer-mock-method": ["off"],
       "test/prefer-strict-assert": ["error"],
       "test/prefer-test-context-assert": ["off"],
       "test/prefer-todo": ["error"],
