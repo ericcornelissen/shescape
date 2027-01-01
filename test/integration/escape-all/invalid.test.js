@@ -13,8 +13,8 @@ import { Shescape } from "shescape";
 import { arbitrary, constants } from "../_.js";
 
 suite("invalid inputs", () => {
-  test("non-array input", () => {
-    fc.assert(
+  test("non-array input", async () => {
+    await fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         let shescape;
         try {
@@ -35,8 +35,8 @@ suite("invalid inputs", () => {
     );
   });
 
-  test("individual argument", () => {
-    fc.assert(
+  test("individual argument", async () => {
+    await fc.assert(
       fc.property(arbitrary.shescapeOptions(), (options) => {
         let shescape;
         try {

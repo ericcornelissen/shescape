@@ -20,8 +20,8 @@ suite("readlink", () => {
     /* eslint-enable test/prefer-mock-method */
   });
 
-  test("return value", () => {
-    fc.assert(
+  test("return value", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
         deps.readlinkSync.mock.resetCalls();
         deps.readlinkSync.mock.mockReturnValue(returnValue);
@@ -32,8 +32,8 @@ suite("readlink", () => {
     );
   });
 
-  test("error", () => {
-    fc.assert(
+  test("error", async () => {
+    await fc.assert(
       fc.property(
         fc.string(),
         fc.string().map((message) => new Error(message)),
@@ -52,8 +52,8 @@ suite("readlink", () => {
     );
   });
 
-  test("fs usage", () => {
-    fc.assert(
+  test("fs usage", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (path, returnValue) => {
         deps.readlinkSync.mock.resetCalls();
         deps.readlinkSync.mock.mockReturnValue(returnValue);

@@ -1,6 +1,6 @@
 {
   "name": "shescape",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "simple shell escape library",
   "homepage": "https://github.com/ericcornelissen/shescape#readme",
   "license": "MPL-2.0",
@@ -19,7 +19,7 @@
       "default": "./src/testing.js"
     }
   },
-  "typings": "./src/index.d.ts",
+  "types": "./src/index.d.ts",
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || ^26"
   },
@@ -67,7 +67,7 @@
     "eslint": "10.17.0",
     "eslint-node-test": "1.0.1",
     "eslint-plugin-depend": "1.5.0",
-    "eslint-plugin-jsdoc": "65.6.0",
+    "eslint-plugin-jsdoc": "65.10.3",
     "eslint-plugin-perfectionist": "5.13.0",
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-unicorn": "81.0.2",
@@ -82,9 +82,10 @@
     "prettier": "3.10.1",
     "publint": "0.3.22",
     "secretlint": "15.1.0",
-    "shescape-previous": "npm:shescape@3.1.0",
+    "shescape-previous": "npm:shescape@3.2.0",
     "sinon": "22.1.0",
-    "strip-directives": "2.2.3"
+    "strip-directives": "2.2.3",
+    "tsd": "0.33.0"
   },
   "scripts": {
     "_eslint": "eslint --config config/eslint.js",
@@ -107,6 +108,7 @@
     "check:md:code": "npm run _eslint -- \"**/*.md**\"",
     "check:md:text": "npm run _eslint -- \"**/*.md\"",
     "check:secrets": "secretlint \"**/*\"",
+    "check:types": "tsd --files \"test/types/*.test-d.ts\" .",
     "check:yml": "npm run _eslint -- \"**/*.yml\"",
     "clean": "git clean --force -X .cache/ .temp/ _reports/",
     "coverage": "npm-run-all coverage:*",

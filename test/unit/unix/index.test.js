@@ -50,8 +50,8 @@ suite("unix", () => {
     });
   }
 
-  test("shell helper functions for unsupported shell", () => {
-    fc.assert(
+  test("shell helper functions for unsupported shell", async () => {
+    await fc.assert(
       fc.property(arbitrary.unsupportedUnixShell(), (shellName) => {
         const result = unix.getShellHelpers(shellName);
         assert.equal(result, undefined);
@@ -59,8 +59,8 @@ suite("unix", () => {
     );
   });
 
-  test("get shell name for supported shell", (t) => {
-    fc.assert(
+  test("get shell name for supported shell", async (t) => {
+    await fc.assert(
       fc.property(
         arbitrary.env(),
         arbitrary.unixPath(),
@@ -78,8 +78,8 @@ suite("unix", () => {
     );
   });
 
-  test("get shell name for unsupported shell", (t) => {
-    fc.assert(
+  test("get shell name for unsupported shell", async (t) => {
+    await fc.assert(
       fc.property(
         arbitrary.env(),
         arbitrary.unixPath(),
@@ -97,8 +97,8 @@ suite("unix", () => {
     );
   });
 
-  test("resolving the shell", (t) => {
-    fc.assert(
+  test("resolving the shell", async (t) => {
+    await fc.assert(
       fc.property(
         arbitrary.env(),
         fc.string(),
@@ -134,8 +134,8 @@ suite("unix", () => {
     });
   }
 
-  test("is shell supported for unsupported shell", () => {
-    fc.assert(
+  test("is shell supported for unsupported shell", async () => {
+    await fc.assert(
       fc.property(arbitrary.unsupportedUnixShell(), (shellName) => {
         const result = unix.isShellSupported(shellName);
         assert.ok(!result);
@@ -143,8 +143,8 @@ suite("unix", () => {
     );
   });
 
-  test("flag protection function return type", () => {
-    fc.assert(
+  test("flag protection function return type", async () => {
+    await fc.assert(
       fc.property(fc.string(), (arg) => {
         const flagFn = unix.getFlagFunction();
         const result = flagFn(arg);
@@ -154,8 +154,8 @@ suite("unix", () => {
     );
   });
 
-  test("flag protection function is stateless", () => {
-    fc.assert(
+  test("flag protection function is stateless", async () => {
+    await fc.assert(
       fc.property(fc.string(), (arg) => {
         const flagFn = unix.getFlagFunction();
         const result1 = flagFn(arg);
@@ -165,8 +165,8 @@ suite("unix", () => {
     );
   });
 
-  test("flag protection performance", () => {
-    fc.assert(
+  test("flag protection performance", async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(
           fc.string({ size: "xlarge" }),
@@ -196,8 +196,8 @@ suite("unix", () => {
     );
   });
 
-  test("flag protection result", () => {
-    fc.assert(
+  test("flag protection result", async () => {
+    await fc.assert(
       fc.property(
         fc.stringMatching(/^-+$/),
         fc.string().filter((value) => !value.startsWith("-")),

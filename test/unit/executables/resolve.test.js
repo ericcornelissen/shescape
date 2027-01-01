@@ -44,8 +44,8 @@ suite("resolve", () => {
     /* eslint-enable test/no-constant-assertion */
   });
 
-  test("env.PATH is defined", () => {
-    fc.assert(
+  test("env.PATH is defined", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.env({ keys: ["PATH", "Path"] }),
         fc.string(),
@@ -66,8 +66,8 @@ suite("resolve", () => {
     );
   });
 
-  test("env.Path is defined (not env.PATH)", () => {
-    fc.assert(
+  test("env.Path is defined (not env.PATH)", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.env({ keys: ["PATH", "Path"] }),
         fc.string(),
@@ -89,8 +89,8 @@ suite("resolve", () => {
     );
   });
 
-  test("env.PATH and env.Path are missing", () => {
-    fc.assert(
+  test("env.PATH and env.Path are missing", async () => {
+    await fc.assert(
       fc.property(arbitrary.env(), (env) => {
         deps.which.mock.resetCalls();
 
@@ -108,8 +108,8 @@ suite("resolve", () => {
     );
   });
 
-  test("env.PATH is polluted", () => {
-    fc.assert(
+  test("env.PATH is polluted", async () => {
+    await fc.assert(
       fc.property(
         arbitrary.env({ keys: ["PATH", "Path"] }),
         fc.constantFrom("PATH", "Path"),
@@ -266,8 +266,8 @@ suite("resolve", () => {
     assert.equal(deps.exists.mock.callCount(), 1);
   });
 
-  test("the executable exists but there is a link cycle", () => {
-    fc.assert(
+  test("the executable exists but there is a link cycle", async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.stringMatching(/^\/[a-z]{2,}$/u), {
           minLength: 1,

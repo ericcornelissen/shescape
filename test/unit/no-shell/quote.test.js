@@ -17,8 +17,8 @@ suite("quote", () => {
       message: "Quoting is not supported when no shell is used",
     };
 
-    test("escape", () => {
-      fc.assert(
+    test("escape", async () => {
+      await fc.assert(
         fc.property(fc.string(), (arg) => {
           const [escapeFn] = nosh.getQuoteFunction();
           assert.throws(() => {
@@ -28,8 +28,8 @@ suite("quote", () => {
       );
     });
 
-    test("quote", () => {
-      fc.assert(
+    test("quote", async () => {
+      await fc.assert(
         fc.property(fc.string(), (arg) => {
           const [, quoteFn] = nosh.getQuoteFunction();
           assert.throws(() => {

@@ -10,8 +10,8 @@ import { Stubscape, Throwscape } from "../../../src/testing.js";
 
 import { arbitrary } from "./_.js";
 
-export function testStubscapeEscape() {
-  fc.assert(
+export async function testStubscapeEscape() {
+  await fc.assert(
     fc.property(
       arbitrary.shescapeArg(),
       arbitrary.shescapeOptions(),
@@ -38,8 +38,8 @@ export function testStubscapeEscape() {
   );
 }
 
-export function testStubscapeEscapeAll() {
-  fc.assert(
+export async function testStubscapeEscapeAll() {
+  await fc.assert(
     fc.property(
       fc.array(arbitrary.shescapeArg()),
       arbitrary.shescapeOptions(),
@@ -66,8 +66,8 @@ export function testStubscapeEscapeAll() {
   );
 }
 
-export function testStubscapeQuote() {
-  fc.assert(
+export async function testStubscapeQuote() {
+  await fc.assert(
     fc.property(
       arbitrary.shescapeOptions(),
       arbitrary.shescapeArg(),
@@ -96,8 +96,8 @@ export function testStubscapeQuote() {
   );
 }
 
-export function testStubscapeQuoteAll() {
-  fc.assert(
+export async function testStubscapeQuoteAll() {
+  await fc.assert(
     fc.property(
       arbitrary.shescapeOptions(),
       fc.array(arbitrary.shescapeArg()),
@@ -126,8 +126,8 @@ export function testStubscapeQuoteAll() {
   );
 }
 
-export function testThrowscapeConstructor() {
-  fc.assert(
+export async function testThrowscapeConstructor() {
+  await fc.assert(
     fc.property(arbitrary.shescapeOptions(), (options) => {
       try {
         // eslint-disable-next-line no-new

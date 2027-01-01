@@ -13,8 +13,8 @@ import { ensureArray } from "../../../src/internal/reflection.js";
 import { constants } from "./_.js";
 
 suite("ensureArray", () => {
-  test("arrays", () => {
-    fc.assert(
+  test("arrays", async () => {
+    await fc.assert(
       fc.property(fc.array(fc.anything()), (value) => {
         assert.doesNotThrow(() => ensureArray(value));
       }),

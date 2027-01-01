@@ -20,8 +20,8 @@ suite("exists", () => {
     /* eslint-enable test/prefer-mock-method */
   });
 
-  test("return value", () => {
-    fc.assert(
+  test("return value", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.boolean(), (path, returnValue) => {
         deps.existsSync.mock.resetCalls();
         deps.existsSync.mock.mockReturnValue(returnValue);
@@ -32,8 +32,8 @@ suite("exists", () => {
     );
   });
 
-  test("fs usage", () => {
-    fc.assert(
+  test("fs usage", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.boolean(), (path, returnValue) => {
         deps.existsSync.mock.resetCalls();
         deps.existsSync.mock.mockReturnValue(returnValue);

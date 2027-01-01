@@ -22,7 +22,7 @@ test("fuzz", async () => {
   const shell = common.getFuzzShell();
 
   await fc.assert(
-    fc.asyncProperty(common.arbitaryArg(), async (arg) => {
+    fc.property(common.arbitaryArg(), async (arg) => {
       common.heartbeat();
 
       try {
