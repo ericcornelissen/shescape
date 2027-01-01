@@ -37,8 +37,8 @@ suite("Shescape#constructor", () => {
   });
 
   // eslint-disable-next-line test/require-assertion
-  test("affected by prototype pollution", () => {
-    fc.assert(
+  test("affected by prototype pollution", async () => {
+    await fc.assert(
       fc.property(
         arbitrary
           .shescapeOptions()

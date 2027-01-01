@@ -7,7 +7,7 @@ appreciate your efforts to responsibly disclose your findings. Due to the
 non-funded and open-source nature of the project, we take a best-efforts
 approach when it comes to engaging with security reports.
 
-This document should be considered expired after 2027-01-01. If you are reading
+This document should be considered expired after 2027-06-01. If you are reading
 this after that date, try to find an up-to-date version in the official source
 repository.
 
@@ -99,16 +99,16 @@ user is considered untrusted.
 ## Advisories
 
 An advisory will be created only if a vulnerability affects at least one
-released versions of the project. The affected versions range of an advisory
+released version of the project. The affected version range of an advisory
 will by default include all unsupported versions of the project at the time of
 disclosure.
 
 All advisories are listed in the table below, ordered most to least recent by
 publication date.
 
-| ID                    | Date       | Affected versions          | Patched versions           | Credit    |
+| ID                    | Date       | Affected version(s)        | Patched version(s)         | Credit    |
 | :-------------------- | :--------- | :------------------------- | :------------------------- | :-------- |
-| `GHSA-pq3q-fqqg-72v9` | 2026-12-27 | `<3.1.0`                   | `>=3.2.0`                  | AGIPOO    |
+| `GHSA-pq3q-fqqg-72v9` | 2026-12-27 | `<3.2.0`                   | `>=3.2.0`                  | AGIPOO    |
 | `GHSA-j44h-fqhh-fh28` | 2026-08-01 | `<2.1.15, >=3.0.0 <3.0.2`  | `>=2.1.15 <3.0.0, >=3.0.2` | alimony   |
 | `GHSA-6v4m-fw66-8r4x` | 2026-07-23 | `<2.1.14, =3.0.0`          | `>=2.1.14 <3.0.0, >=3.0.1` | oran-s    |
 | `GHSA-gm3r-q2wp-hw87` | 2026-07-23 | `>=2.1.11 <2.1.14, =3.0.0` | `>=2.1.14 <3.0.0, >=3.0.1` | oran-s    |

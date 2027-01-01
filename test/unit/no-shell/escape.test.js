@@ -24,8 +24,8 @@ suite("escape", () => {
     });
   }
 
-  test("return type", () => {
-    fc.assert(
+  test("return type", async () => {
+    await fc.assert(
       fc.property(fc.string(), (arg) => {
         const escapeFn = nosh.getEscapeFunction();
         const result = escapeFn(arg);
@@ -34,8 +34,8 @@ suite("escape", () => {
     );
   });
 
-  test("is stateless", () => {
-    fc.assert(
+  test("is stateless", async () => {
+    await fc.assert(
       fc.property(fc.string(), (arg) => {
         const escapeFn = nosh.getEscapeFunction();
         const result1 = escapeFn(arg);
@@ -45,8 +45,8 @@ suite("escape", () => {
     );
   });
 
-  test("performance", () => {
-    fc.assert(
+  test("performance", async () => {
+    await fc.assert(
       fc.property(fc.string({ size: "xlarge" }), (arg) => {
         const escape = nosh.getEscapeFunction();
 
