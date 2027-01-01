@@ -4,7 +4,6 @@
  */
 
 import * as assert from "node:assert/strict";
-import * as path from "node:path/posix";
 import { beforeEach, suite, test } from "node:test";
 
 import * as fc from "fast-check";
@@ -17,7 +16,7 @@ import { arbitrary } from "./_.js";
 suite("resolve", () => {
   const executable = "/bin/sh";
   const resolvedExecutable = "/path/to/sh";
-  const linkedExecutable = "/bin/bash";
+  const followedExecutable = "/bin/bash";
 
   const deps = {};
   const env = {
@@ -25,20 +24,16 @@ suite("resolve", () => {
   };
 
   beforeEach((t) => {
-    deps.dirname = path.dirname;
     deps.exists = t.mock.fn(() => true);
-    deps.readlink = t.mock.fn(() => {
-      throw new Error("not a link");
-    });
-    deps.resolve = path.resolve;
+    deps.followLinks = t.mock.fn(() => undefined);
     deps.which = t.mock.fn(() => undefined);
   });
 
   test("pre-condition", () => {
     /* eslint-disable test/no-constant-assertion */
     assert.notEqual(executable, resolvedExecutable);
-    assert.notEqual(executable, linkedExecutable);
-    assert.notEqual(resolvedExecutable, linkedExecutable);
+    assert.notEqual(executable, followedExecutable);
+    assert.notEqual(resolvedExecutable, followedExecutable);
     /* eslint-enable test/no-constant-assertion */
   });
 
@@ -174,11 +169,12 @@ suite("resolve", () => {
       },
     );
 
+    assert.equal(deps.exists.mock.callCount(), 0);
+
+    assert.equal(deps.followLinks.mock.callCount(), 0);
+
     assert.equal(deps.which.mock.callCount(), 1);
     assert.equal(deps.which.mock.calls[0].arguments[0], executable);
-
-    assert.equal(deps.exists.mock.callCount(), 0);
-    assert.equal(deps.readlink.mock.callCount(), 0);
   });
 
   test("the executable doesn't exist", () => {
@@ -200,131 +196,60 @@ suite("resolve", () => {
     assert.equal(deps.exists.mock.callCount(), 1);
     assert.deepEqual(deps.exists.mock.calls[0].arguments, [resolvedExecutable]);
 
-    assert.equal(deps.readlink.mock.callCount(), 0);
+    assert.equal(deps.followLinks.mock.callCount(), 0);
+
     assert.equal(deps.which.mock.callCount(), 1);
+    assert.equal(deps.which.mock.calls[0].arguments[0], executable);
   });
 
-  test("the executable exists and is not a (sym)link", () => {
+  test("the executable couldn't be followed", () => {
     const args = { env, executable };
 
     deps.exists.mock.mockReturnValue(true);
+    deps.followLinks.mock.mockThrownValue(new Error("not found"));
     deps.which.mock.mockReturnValue(resolvedExecutable);
 
-    const result = resolveExecutable(args, deps);
-    assert.equal(result, resolvedExecutable);
+    assert.throws(
+      () => {
+        resolveExecutable(args, deps);
+      },
+      {
+        name: "Error",
+        message: `No executable could be found for ${executable}`,
+      },
+    );
 
-    assert.equal(deps.readlink.mock.callCount(), 1);
+    assert.equal(deps.exists.mock.callCount(), 1);
     assert.deepEqual(deps.exists.mock.calls[0].arguments, [resolvedExecutable]);
 
-    assert.equal(deps.exists.mock.callCount(), 1);
+    assert.equal(deps.followLinks.mock.callCount(), 1);
+    assert.deepEqual(deps.followLinks.mock.calls[0].arguments, [
+      resolvedExecutable,
+    ]);
+
     assert.equal(deps.which.mock.callCount(), 1);
+    assert.equal(deps.which.mock.calls[0].arguments[0], executable);
   });
 
-  test("the executable exists as a (sym)link", () => {
+  test("the executable was found", () => {
     const args = { env, executable };
 
     deps.exists.mock.mockReturnValue(true);
+    deps.followLinks.mock.mockReturnValue(followedExecutable);
     deps.which.mock.mockReturnValue(resolvedExecutable);
 
-    deps.readlink.mock.mockImplementationOnce(() => linkedExecutable, 0);
-
     const result = resolveExecutable(args, deps);
-    assert.equal(result, linkedExecutable);
-
-    assert.equal(deps.readlink.mock.callCount(), 2);
-    assert.deepEqual(
-      [
-        deps.readlink.mock.calls[0].arguments,
-        deps.readlink.mock.calls[1].arguments,
-      ],
-      [[resolvedExecutable], [linkedExecutable]],
-    );
+    assert.equal(result, followedExecutable);
 
     assert.equal(deps.exists.mock.callCount(), 1);
+    assert.deepEqual(deps.exists.mock.calls[0].arguments, [resolvedExecutable]);
+
+    assert.equal(deps.followLinks.mock.callCount(), 1);
+    assert.deepEqual(deps.followLinks.mock.calls[0].arguments, [
+      resolvedExecutable,
+    ]);
+
     assert.equal(deps.which.mock.callCount(), 1);
-  });
-
-  test("the executable exists as a (sym)link to a (sym)link (absolute)", () => {
-    const args = { env, executable };
-    const intermediaryLink = "/path/to/link-to-link";
-
-    deps.exists.mock.mockReturnValue(true);
-    deps.which.mock.mockReturnValue(resolvedExecutable);
-
-    deps.readlink.mock.mockImplementationOnce(() => intermediaryLink, 0);
-    deps.readlink.mock.mockImplementationOnce(() => linkedExecutable, 1);
-
-    const result = resolveExecutable(args, deps);
-    assert.equal(result, linkedExecutable);
-
-    assert.equal(deps.readlink.mock.callCount(), 3);
-    assert.deepEqual(
-      [
-        deps.readlink.mock.calls[0].arguments,
-        deps.readlink.mock.calls[1].arguments,
-        deps.readlink.mock.calls[2].arguments,
-      ],
-      [[resolvedExecutable], [intermediaryLink], [linkedExecutable]],
-    );
-
-    assert.equal(deps.exists.mock.callCount(), 1);
-    assert.equal(deps.which.mock.callCount(), 1);
-  });
-
-  test("the executable exists as a (sym)link to a (sym)link (relative)", () => {
-    const args = { env, executable };
-    const intermediaryLink = "./link-to-link";
-
-    deps.exists.mock.mockReturnValue(true);
-    deps.which.mock.mockReturnValue(resolvedExecutable);
-
-    deps.readlink.mock.mockImplementationOnce(() => intermediaryLink, 0);
-    deps.readlink.mock.mockImplementationOnce(() => linkedExecutable, 1);
-
-    const result = resolveExecutable(args, deps);
-    assert.equal(result, linkedExecutable);
-
-    assert.equal(deps.readlink.mock.callCount(), 3);
-    assert.deepEqual(
-      [
-        deps.readlink.mock.calls[0].arguments,
-        deps.readlink.mock.calls[1].arguments,
-        deps.readlink.mock.calls[2].arguments,
-      ],
-      [[resolvedExecutable], ["/path/to/link-to-link"], [linkedExecutable]],
-    );
-
-    assert.equal(deps.exists.mock.callCount(), 1);
-    assert.equal(deps.which.mock.callCount(), 1);
-  });
-
-  test("the executable exists but there is a link cycle", async () => {
-    await fc.assert(
-      fc.property(
-        fc.array(fc.stringMatching(/^\/[a-z]{2,}$/u), {
-          minLength: 1,
-          maxLength: 64,
-        }),
-        (links) => {
-          const args = { env, executable };
-
-          deps.exists.mock.mockReturnValue(true);
-          deps.readlink.mock.mockImplementation(
-            () => links[deps.readlink.mock.callCount() % links.length],
-          );
-          deps.which.mock.mockReturnValue(resolvedExecutable);
-
-          assert.throws(
-            () => {
-              resolveExecutable(args, deps);
-            },
-            {
-              name: "Error",
-              message: `${executable} points to a link loop, cannot resolve shell`,
-            },
-          );
-        },
-      ),
-    );
+    assert.equal(deps.which.mock.calls[0].arguments[0], executable);
   });
 });
